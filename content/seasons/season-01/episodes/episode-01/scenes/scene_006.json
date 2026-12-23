@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "scene_006",
+  "location": "chess-club",
+  "beats": [
+    {
+      "type": "text",
+      "text": "On Tuesday Sam walked past the library twice before he found the steps."
+    },
+    {
+      "type": "text",
+      "text": "They went down to a green door with no sign on it. From the other side came a sound he didn't know yet: a click, a pause, a click. Dozens of them, all out of time with each other, like rain that was thinking."
+    },
+    {
+      "type": "text",
+      "text": "He had the receipt in his pocket. He had read it so many times that the fold was coming apart."
+    },
+    {
+      "type": "text",
+      "text": "He could still go home. Nobody knew he was here."
+    },
+    {
+      "type": "text",
+      "text": "Sam opened the door."
+    },
+    {
+      "type": "text",
+      "text": "Long tables, bad lighting, every head bent. No one looked up. At the far end, beside a board that was already set, one chair had been pulled out and left empty."
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "You're late. White goes first."
+    }
+  ]
+}

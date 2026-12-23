@@ -1,7 +1,7 @@
 // Player progress. Never store static content here, only references (ids) to it.
 import type { PgnResult } from '../chess/types'
 
-export const CURRENT_SAVE_VERSION = 1
+export const CURRENT_SAVE_VERSION = 2
 
 export type FlagValue = boolean | number | string
 
@@ -45,7 +45,18 @@ export interface SaveDataV1 {
   }
 }
 
-export type SaveData = SaveDataV1
+/** Where the player is inside the current episode. */
+export interface StoryCheckpoint {
+  sceneId: string
+  beat: number
+}
+
+export interface SaveDataV2 extends Omit<SaveDataV1, 'version' | 'story'> {
+  version: 2
+  story: SaveDataV1['story'] & { checkpoint: StoryCheckpoint | null }
+}
+
+export type SaveData = SaveDataV2
 
 export function newSave(now = new Date()): SaveData {
   const ts = now.toISOString()
@@ -53,7 +64,7 @@ export function newSave(now = new Date()): SaveData {
     version: CURRENT_SAVE_VERSION,
     createdAt: ts,
     updatedAt: ts,
-    story: { completedEpisodes: [], currentEpisode: null, flags: {} },
+    story: { completedEpisodes: [], currentEpisode: null, checkpoint: null, flags: {} },
     career: { rating: 800, games: [] },
     relationships: {},
     world: { day: 1, unlockedLocations: [] },

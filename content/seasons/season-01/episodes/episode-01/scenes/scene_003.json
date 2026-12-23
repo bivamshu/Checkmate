@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "id": "scene_003",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "text": "Mike played first. He brought his queen out at once, lost it, laughed, and went to find something to eat."
+    },
+    {
+      "type": "text",
+      "text": "Gared turned the board around so the white pieces faced Sam."
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "And you?"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Don't go easy on me.",
+          "set": {
+            "s01e01.attitude": "bold"
+          },
+          "affinity": {
+            "gared": 5
+          }
+        },
+        {
+          "text": "I'll probably lose.",
+          "set": {
+            "s01e01.attitude": "unsure"
+          },
+          "affinity": {}
+        },
+        {
+          "text": "Can I look at it for a minute first?",
+          "set": {
+            "s01e01.attitude": "careful"
+          },
+          "affinity": {
+            "gared": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "I wouldn't know how.",
+      "if": {
+        "s01e01.attitude": "bold"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Probably. Then you will know something you don't know now.",
+      "if": {
+        "s01e01.attitude": "unsure"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Take two. It isn't going anywhere.",
+      "if": {
+        "s01e01.attitude": "careful"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Gared found a pencil and turned over a shopping receipt, ready to write down the moves."
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "White goes first."
+    },
+    {
+      "type": "match",
+      "opponent": "gared",
+      "level": "hard",
+      "playerColor": "w",
+      "flag": "s01e01.first_game"
+    }
+  ],
+  "next": "scene_004"
+}

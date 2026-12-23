@@ -1,6 +1,6 @@
 .board-wrap {
   position: relative;
-  width: min(92vw, 560px);
+  width: min(92vw, 560px, max(280px, 100svh - 150px));
   aspect-ratio: 1;
 }
 

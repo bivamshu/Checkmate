@@ -4,6 +4,12 @@
   padding: 24px 16px 48px;
 }
 
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
 .top h1 {
   margin: 0;
   font-family: var(--serif);
@@ -90,7 +96,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
-.actions button {
+.app button:not(.sq, .promotion button) {
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -98,10 +104,13 @@
   color: var(--ink);
   cursor: pointer;
 }
-.actions button:hover:not(:disabled) {
+.app button:not(.sq, .promotion button):hover:not(:disabled) {
   border-color: var(--accent);
 }
-.actions button:disabled {
+.app button:not(.sq, .promotion button):disabled {
   opacity: 0.45;
   cursor: default;
+}
+.app button.primary:not(.sq, .promotion button) {
+  border-color: var(--accent);
 }

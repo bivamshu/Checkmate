@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "id": "scene_005",
+  "location": "sams-bedroom",
+  "beats": [
+    {
+      "type": "text",
+      "text": "At eleven that night the rain had stopped and Sam was still awake."
+    },
+    {
+      "type": "text",
+      "text": "He got up, tore a page out of his maths book, and ruled eight lines one way and eight the other."
+    },
+    {
+      "type": "text",
+      "text": "Coins for his own pieces. Bottle caps for Gared's. A button and an eraser for the kings."
+    },
+    {
+      "type": "text",
+      "text": "Then he unfolded the receipt and played it all again. Slowly this time, one move and then the other, with the lamp turned to the wall so nobody would see the light."
+    },
+    {
+      "type": "text",
+      "text": "Partway through, he stopped."
+    },
+    {
+      "type": "text",
+      "text": "Here. It was here. Not at the end, where it had hurt, but much earlier, on a move he hadn't even thought about."
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "I could have stopped it.",
+          "set": {
+            "s01e01.night": "determined"
+          },
+          "affinity": {}
+        },
+        {
+          "text": "How did Gared see that?",
+          "set": {
+            "s01e01.night": "wonder"
+          },
+          "affinity": {
+            "gared": 5
+          }
+        },
+        {
+          "text": "It's kind of beautiful, actually.",
+          "set": {
+            "s01e01.night": "beauty"
+          },
+          "affinity": {}
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "He took the move back and tried another. Then another. The bottle caps stopped looking like bottle caps.",
+      "if": {
+        "s01e01.night": "determined"
+      }
+    },
+    {
+      "type": "text",
+      "text": "He tried to sit where Gared had sat, and see it from that side. From there the whole board looked different.",
+      "if": {
+        "s01e01.night": "wonder"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Every piece had been leaning on some other piece the whole time. He had been too busy to notice.",
+      "if": {
+        "s01e01.night": "beauty"
+      }
+    },
+    {
+      "type": "text",
+      "text": "It was nearly one when he turned the receipt over to fold it, and saw the line at the bottom that wasn't a move."
+    },
+    {
+      "type": "text",
+      "text": "Tuesdays, six o'clock. Under the library. Bring the question."
+    }
+  ],
+  "next": "scene_006"
+}

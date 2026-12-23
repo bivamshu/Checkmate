@@ -5,15 +5,15 @@ export class ContentError extends Error {}
 const STATUSES: ReleaseStatus[] = ['released', 'in-development', 'planned']
 
 type Obj = Record<string, unknown>
-const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v)
+export const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !Array.isArray(v)
 
-function req<T>(src: string, o: Obj, key: string, check: (v: unknown) => boolean, kind: string): T {
+export function req<T>(src: string, o: Obj, key: string, check: (v: unknown) => boolean, kind: string): T {
   if (!check(o[key])) throw new ContentError(`${src}: "${key}" must be ${kind}`)
   return o[key] as T
 }
-const str = (v: unknown) => typeof v === 'string' && v.length > 0
+export const str = (v: unknown) => typeof v === 'string' && v.length > 0
 const int = (v: unknown) => Number.isInteger(v)
-const strArr = (v: unknown) => Array.isArray(v) && v.every(str)
+export const strArr = (v: unknown) => Array.isArray(v) && v.every(str)
 const status = (v: unknown) => STATUSES.includes(v as ReleaseStatus)
 
 export function parseSeason(src: string, raw: unknown): SeasonManifest {

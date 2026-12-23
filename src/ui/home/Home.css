@@ -1,0 +1,23 @@
+.home {
+  max-width: 640px;
+  margin-top: 24px;
+}
+.home h2 {
+  margin: 24px 0 12px;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+}
+.home h3,
+.home p {
+  margin: 0;
+}
+.home ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home .panel {
+  align-items: flex-start;
+}

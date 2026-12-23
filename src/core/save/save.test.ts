@@ -16,6 +16,19 @@ describe('migrate', () => {
     expect(migrate(structuredClone(s))).toEqual(s)
   })
 
+  it('upgrades a v1 save without losing anything', () => {
+    const v1 = {
+      version: 1,
+      createdAt: 'a',
+      updatedAt: 'b',
+      story: { completedEpisodes: ['e0'], currentEpisode: null, flags: { x: true } },
+      career: { rating: 850, games: [{ id: 'g', playedAt: 'p', white: 'Sam', black: 'B', result: '1-0', pgn: '1. e4' }] },
+      relationships: { mike: { affinity: 5, flags: {} } },
+      world: { day: 3, unlockedLocations: ['l'] },
+    }
+    expect(migrate(structuredClone(v1))).toEqual({ ...v1, version: 2, story: { ...v1.story, checkpoint: null } })
+  })
+
   it('applies steps in order up to the target', () => {
     const steps = {
       1: (d: Record<string, unknown>) => ({ ...d, version: 2, a: 1 }),

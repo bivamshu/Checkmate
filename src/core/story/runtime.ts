@@ -1,0 +1,83 @@
+// Pure story state machine. The UI shows currentBeat() and calls one of the transitions.
+import type { FlagValue, SaveData, StoryCheckpoint } from '../save/schema'
+import type { Beat, MatchResult, Story } from './types'
+
+export interface StoryState {
+  position: StoryCheckpoint
+  flags: Record<string, FlagValue>
+  affinity: Record<string, number>
+  done: boolean
+}
+
+const clamp = (n: number) => Math.max(-100, Math.min(100, n))
+
+/** Moves past beats whose conditions fail and across scene ends, until a playable beat or the end. */
+function settle(story: Story, state: StoryState): StoryState {
+  let { sceneId, beat } = state.position
+  const visited = new Set<string>()
+  for (;;) {
+    const scene = story.scenes.get(sceneId)
+    if (!scene) throw new Error(`Unknown scene "${sceneId}"`)
+    for (; beat < scene.beats.length; beat++) {
+      const cond = scene.beats[beat].if ?? {}
+      if (Object.entries(cond).every(([k, v]) => state.flags[k] === v)) return { ...state, position: { sceneId, beat } }
+    }
+    if (!scene.next) {
+      return { ...state, position: { sceneId, beat }, done: true, flags: { ...state.flags, [story.completionEvent]: true } }
+    }
+    if (visited.has(sceneId)) throw new Error(`Scenes loop without a playable beat at "${sceneId}"`)
+    visited.add(sceneId)
+    sceneId = scene.next
+    beat = 0
+  }
+}
+
+/** Starts the episode, or resumes it if the save has a checkpoint in it that still exists. */
+export function begin(story: Story, save: SaveData): StoryState {
+  const cp = save.story.currentEpisode === story.episodeId ? save.story.checkpoint : null
+  const scene = cp && story.scenes.get(cp.sceneId)
+  const position = scene ? { sceneId: scene.id, beat: cp.beat < scene.beats.length ? cp.beat : 0 } : { sceneId: story.entryPoint, beat: 0 }
+  const affinity = Object.fromEntries(Object.entries(save.relationships).map(([id, r]) => [id, r.affinity]))
+  return settle(story, { position, flags: { ...save.story.flags }, affinity, done: false })
+}
+
+export function currentBeat(story: Story, state: StoryState): Beat | null {
+  if (state.done) return null
+  return story.scenes.get(state.position.sceneId)?.beats[state.position.beat] ?? null
+}
+
+function step(story: Story, state: StoryState): StoryState {
+  return settle(story, { ...state, position: { ...state.position, beat: state.position.beat + 1 } })
+}
+
+/** Continues past a text or lesson beat. */
+export function advance(story: Story, state: StoryState): StoryState {
+  const b = currentBeat(story, state)
+  return b?.type === 'text' || b?.type === 'lesson' ? step(story, state) : state
+}
+
+export function choose(story: Story, state: StoryState, index: number): StoryState {
+  const b = currentBeat(story, state)
+  const option = b?.type === 'choice' ? b.options[index] : undefined
+  if (!option) return state
+  const affinity = { ...state.affinity }
+  for (const [id, n] of Object.entries(option.affinity ?? {})) affinity[id] = clamp((affinity[id] ?? 0) + n)
+  return step(story, { ...state, affinity, flags: { ...state.flags, ...option.set } })
+}
+
+export function finishMatch(story: Story, state: StoryState, result: MatchResult): StoryState {
+  const b = currentBeat(story, state)
+  if (b?.type !== 'match') return state
+  return step(story, { ...state, flags: { ...state.flags, [b.flag]: result } })
+}
+
+/** Writes story progress into a save. */
+export function applyToSave(story: Story, state: StoryState, save: SaveData): void {
+  Object.assign(save.story.flags, state.flags)
+  for (const [id, affinity] of Object.entries(state.affinity)) {
+    save.relationships[id] = { ...(save.relationships[id] ?? { flags: {} }), affinity }
+  }
+  save.story.currentEpisode = state.done ? null : story.episodeId
+  save.story.checkpoint = state.done ? null : state.position
+  if (state.done && !save.story.completedEpisodes.includes(story.episodeId)) save.story.completedEpisodes.push(story.episodeId)
+}

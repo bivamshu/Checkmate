@@ -10,6 +10,6 @@
   "entryPoint": "scene_001",
   "completionEvent": "s01e01_completed",
   "characters": ["sam", "mike", "gared"],
-  "locations": ["sams-bedroom", "chess-club"],
+  "locations": ["mikes-house", "sams-bedroom", "chess-club"],
   "contentVersion": 1
 }

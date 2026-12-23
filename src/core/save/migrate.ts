@@ -1,4 +1,4 @@
-import { CURRENT_SAVE_VERSION, type SaveData } from './schema'
+import { CURRENT_SAVE_VERSION, type SaveData, type SaveDataV1 } from './schema'
 
 export class SaveError extends Error {}
 
@@ -10,7 +10,8 @@ export class SaveError extends Error {}
  */
 type Step = (old: Record<string, unknown>) => Record<string, unknown>
 export const MIGRATIONS: Record<number, Step> = {
-  // 1: (v1) => ({ ...v1, version: 2, newField: defaultValue }),
+  // v2 adds the player's place inside the current episode.
+  1: (v1) => ({ ...v1, version: 2, story: { ...(v1.story as SaveDataV1['story']), checkpoint: null } }),
 }
 
 export function migrate(raw: unknown, migrations: Record<number, Step> = MIGRATIONS, target = CURRENT_SAVE_VERSION): SaveData {

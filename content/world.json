@@ -1,0 +1,8 @@
+{
+  "characters": { "sam": "Sam", "mike": "Mike", "gared": "Gared" },
+  "locations": {
+    "mikes-house": "Mike's house",
+    "sams-bedroom": "Sam's bedroom",
+    "chess-club": "The chess club"
+  }
+}

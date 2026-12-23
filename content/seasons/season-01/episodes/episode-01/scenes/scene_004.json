@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "scene_004",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "text": "Sam looked for the way out. He checked every square twice. There wasn't one, and there hadn't been for some time.",
+      "if": {
+        "s01e01.first_game": "loss"
+      }
+    },
+    {
+      "type": "text",
+      "text": "For a while neither of them moved. Then Gared leaned in close to the board, as if it might have made a mistake.",
+      "if": {
+        "s01e01.first_game": "win"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Well. I'll have to stop being polite. Again.",
+      "if": {
+        "s01e01.first_game": "win"
+      }
+    },
+    {
+      "type": "text",
+      "text": "The second game was over before the kettle boiled. Sam never saw it coming, and by the time he did, it had already happened.",
+      "if": {
+        "s01e01.first_game": "win"
+      }
+    },
+    {
+      "type": "text",
+      "text": "There was nothing left to win with. Gared looked at the board, then at Sam, and set the pieces up again without a word.",
+      "if": {
+        "s01e01.first_game": "draw"
+      }
+    },
+    {
+      "type": "text",
+      "text": "The second game was not a draw. It ended quickly, and quietly, and Sam sat there looking for the moment it had gone wrong.",
+      "if": {
+        "s01e01.first_game": "draw"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "Did you win?"
+    },
+    {
+      "type": "text",
+      "speaker": "sam",
+      "text": "No."
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "Cool. It's your turn on the game, if you want."
+    },
+    {
+      "type": "text",
+      "text": "The controller was right there on the carpet. Sam didn't get up."
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Where did I go wrong?",
+          "set": {
+            "s01e01.after": "curious"
+          },
+          "affinity": {
+            "gared": 10
+          }
+        },
+        {
+          "text": "Can we play again?",
+          "set": {
+            "s01e01.after": "again"
+          },
+          "affinity": {
+            "gared": 5
+          }
+        },
+        {
+          "text": "You could've let me win one.",
+          "set": {
+            "s01e01.after": "stung"
+          },
+          "affinity": {}
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Good question. Better than good. Don't let me answer it for you.",
+      "if": {
+        "s01e01.after": "curious"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Not today. Today you go home and be annoyed about it.",
+      "if": {
+        "s01e01.after": "again"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "I could have. You would have known.",
+      "if": {
+        "s01e01.after": "stung"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Gared wrote one last thing at the bottom of the receipt, folded it once, and held it out."
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Your moves and mine. The whole game is in there, if you want to go back in."
+    }
+  ],
+  "next": "scene_005"
+}

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "scene_002",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "text": "The box unfolded into a board. The pieces were worn smooth, and one of the black knights had lost an ear."
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "Chess? Isn't that for old people?"
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Yes. We were all young when we started."
+    },
+    {
+      "type": "text",
+      "text": "Gared cleared the board and put back only a few pieces."
+    },
+    {
+      "type": "lesson",
+      "speaker": "gared",
+      "text": "The rook goes in straight lines, as far as it likes. You are White. My knight on a6 has wandered off alone. Take it.",
+      "fen": "4k3/8/n7/8/8/8/8/R3K3 w - - 0 1",
+      "accept": [
+        "Rxa6"
+      ],
+      "hint": "The rook is the little tower in the corner. Look straight up from it.",
+      "success": "There. It was never safe. It only looked far away."
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "Okay, that's kind of satisfying."
+    },
+    {
+      "type": "lesson",
+      "speaker": "gared",
+      "text": "Now the knight. Two squares one way, one square to the side, and it does not care who is standing in between. Take my rook on e5.",
+      "fen": "6k1/8/8/4r3/4PpP1/5N2/8/6K1 w - - 0 1",
+      "accept": [
+        "Nxe5"
+      ],
+      "hint": "Use the horse. Two up, one across. Jump over whatever you like.",
+      "success": "Good. Everyone else has to go around."
+    },
+    {
+      "type": "text",
+      "text": "Mike made his knight gallop off the edge of the table. Sam put it back on its square."
+    },
+    {
+      "type": "lesson",
+      "speaker": "gared",
+      "text": "Last one. You win by attacking the king so that it has no way out. Not taking it. Only leaving it nowhere to go. My king is behind its own pawns. Finish it.",
+      "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
+      "accept": [
+        "Re8#"
+      ],
+      "hint": "His own pawns have shut him in. What can reach the back row?",
+      "success": "Checkmate. He built that wall himself, you see. He thought it was keeping him safe."
+    },
+    {
+      "type": "text",
+      "text": "Sam looked at the little king behind its three pawns for longer than he needed to."
+    }
+  ],
+  "next": "scene_003"
+}

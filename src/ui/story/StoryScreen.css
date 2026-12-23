@@ -1,0 +1,50 @@
+.story {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.place {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-family: var(--serif);
+  font-style: italic;
+}
+.beat {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.log {
+  display: grid;
+  gap: 14px;
+}
+.beat.past {
+  color: var(--muted);
+}
+.speaker {
+  display: block;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+}
+.story-actions {
+  display: grid;
+  gap: 8px;
+  padding: 24px 0;
+  justify-items: start;
+}
+.story-actions .option {
+  width: 100%;
+  text-align: left;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+.ending {
+  padding: 15vh 0;
+  text-align: center;
+}
+.ending h2 {
+  margin: 0 0 24px;
+  font-family: var(--serif);
+  font-size: 2rem;
+}

@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "id": "scene_001",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "text": "It had been raining since breakfast, and Mike's second controller had finally died."
+    },
+    {
+      "type": "text",
+      "text": "So they took turns. Mike's turns were long. Sam sat on the carpet with his back against the sofa and watched."
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "One more try. Then it's you, I swear."
+    },
+    {
+      "type": "text",
+      "speaker": "sam",
+      "text": "It's fine."
+    },
+    {
+      "type": "text",
+      "text": "He had said that three times now. At the table by the window, someone looked up from a newspaper."
+    },
+    {
+      "type": "text",
+      "text": "Gared was an old friend of Mike's family, and turned up on some Saturdays with bread and stayed until dark. Sam had never heard Gared say more than ten words in a row."
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "You've been watching for an hour. What have you seen?"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "He always jumps too early. Every time, same place.",
+          "set": {
+            "s01e01.watching": "noticed"
+          },
+          "affinity": {
+            "gared": 5
+          }
+        },
+        {
+          "text": "Nothing, really. I'm just waiting.",
+          "set": {
+            "s01e01.watching": "waiting"
+          },
+          "affinity": {}
+        },
+        {
+          "text": "Mike's really good at it.",
+          "set": {
+            "s01e01.watching": "loyal"
+          },
+          "affinity": {
+            "mike": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "I do not jump too early.",
+      "if": {
+        "s01e01.watching": "noticed"
+      }
+    },
+    {
+      "type": "text",
+      "text": "On the screen, Mike jumped too early.",
+      "if": {
+        "s01e01.watching": "noticed"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Waiting is not nothing. Most people are terrible at it.",
+      "if": {
+        "s01e01.watching": "waiting"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "Thank you. Finally, some respect.",
+      "if": {
+        "s01e01.watching": "loyal"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Gared folded the newspaper, reached into a canvas bag, and took out a wooden box. It rattled."
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Come here, both of you. This one needs no controllers."
+    }
+  ],
+  "next": "scene_002"
+}
