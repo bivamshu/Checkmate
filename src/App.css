@@ -1,0 +1,101 @@
+.app {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.top h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+}
+.subtitle {
+  margin: 2px 0 20px;
+  color: var(--muted);
+}
+
+.table {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.panel {
+  flex: 1 1 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.status {
+  margin: 0;
+  min-height: 1.45em;
+  font-weight: 600;
+}
+.status.final {
+  color: var(--accent);
+}
+
+.level {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.level select {
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #3a2f26;
+  color: var(--ink);
+  font: inherit;
+}
+
+.moves {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  font-variant-numeric: tabular-nums;
+}
+.moves li {
+  display: grid;
+  grid-template-columns: 3ch 1fr 1fr;
+  gap: 8px;
+  padding: 2px 4px;
+}
+.moves li:nth-child(odd) {
+  background: rgb(255 255 255 / 0.03);
+}
+.moves .num {
+  color: var(--muted);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.actions button {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #3a2f26;
+  color: var(--ink);
+  cursor: pointer;
+}
+.actions button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

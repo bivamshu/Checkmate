@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-01",
+  "season": "season-01",
+  "number": 1,
+  "title": "The Beginning",
+  "synopsis": "At Mike's house, Gared sets up a board and teaches two boys a game. Sam loses his first game, and can't stop thinking about it.",
+  "status": "in-development",
+  "requires": [],
+  "entryPoint": "scene_001",
+  "completionEvent": "s01e01_completed",
+  "characters": ["sam", "mike", "gared"],
+  "locations": ["sams-bedroom", "chess-club"],
+  "contentVersion": 1
+}
