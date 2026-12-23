@@ -1,9 +1,17 @@
 {
-  "characters": { "sam": "Sam", "mike": "Mike", "gared": "Gared" },
+  "characters": {
+    "sam": "Sam",
+    "mike": "Mike",
+    "gared": "Gared",
+    "soup-and-rooks": "soup_and_rooks",
+    "late-again-lena": "late_again_lena",
+    "bishop-of-bin-day": "bishop_of_bin_day"
+  },
   "locations": {
     "mikes-house": "Mike's house",
     "walk-home": "The walk home",
     "sams-bedroom": "Sam's bedroom",
     "chess-club": "The chess club"
-  }
+  },
+  "onlineSite": "chess.com"
 }

@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "id": "puzzles",
+  "location": "sams-bedroom",
+  "beats": [
+    {
+      "type": "text",
+      "if": {
+        "s01e02.online3": "win"
+      },
+      "text": "bishop_of_bin_day left without saying gg. Sam said it for both of them."
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.online3": "loss"
+      },
+      "text": "*nice defence*, wrote bishop_of_bin_day, who had won. Sam read it four times. He couldn’t work out whether it was a compliment."
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.online3": "draw"
+      },
+      "text": "*you never let me in!!* wrote bishop_of_bin_day. *you never came out either lol*"
+    },
+    {
+      "type": "text",
+      "text": "The site thought he might like a puzzle."
+    },
+    {
+      "type": "board",
+      "online": true,
+      "fen": "5rk1/pp3pp1/7p/3p4/3P4/P1N2p1q/1P1Q1P1P/4R2K w - - 0 1",
+      "steps": [
+        {
+          "text": "White to move. One move holds. Everything else loses.",
+          "expect": "Rg1",
+          "hint": "Black wants to play queen to g2, checkmate. Put the rook on e1 where it guards that square: g1."
+        },
+        {
+          "text": "Two seconds. He didn’t even feel himself look. There was a door open next to the king, somebody was about to come through it, and the rook was the only one who could get there. The screen went green. *Faster than 96% of players.*"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "He sat up. The blanket slid off one shoulder. Ninety-six. He clicked for the next one."
+    },
+    {
+      "type": "board",
+      "online": true,
+      "fen": "2rr2k1/pp3ppp/8/8/3Q4/7P/q4PP1/3R2K1 w - - 0 1",
+      "steps": [
+        {
+          "text": "White to move and win. The black rook was staring straight down the board at his queen."
+        },
+        {
+          "text": "His hand had already done it. Queen out of the way, over to the side, safe. The screen went red. *That’s not it. Try again.*",
+          "move": "Qg4"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "He tried her somewhere else. Red. Further back. Red. He pulled the laptop closer until the board was all there was. The rook was looking at the queen. Fine. He knew that. He’d known that first."
+    },
+    {
+      "type": "text",
+      "text": "What was the queen looking at?"
+    },
+    {
+      "type": "board",
+      "online": true,
+      "fen": "2rr2k1/pp3ppp/8/8/3Q4/7P/q4PP1/3R2K1 w - - 0 1",
+      "steps": [
+        {
+          "text": "Same board. Same rook. She was still standing there, waiting to be told to run.",
+          "expect": "Qxd8+",
+          "hint": "Don’t move the queen away. Move her at him: take the rook on d8."
+        },
+        {
+          "text": "The other rook took her. For a second his stomach dropped, the whole way down, as if he’d broken a plate.",
+          "move": "Rxd8"
+        },
+        {
+          "text": "And then the file was empty, all the way up.",
+          "expect": "Rxd8#",
+          "hint": "Your rook on d1 can see all the way up the file. Take on d8."
+        },
+        {
+          "text": "Green. It had taken him eleven minutes. *Faster than 3% of players.*"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Sam looked at the three for a long time. Then he looked at the ninety-six."
+    },
+    {
+      "type": "text",
+      "text": "He shut the lid and lay in the dark with his eyes open. Gared had left his queen standing there. He hadn’t even looked at her. He’d drunk his coffee."
+    }
+  ],
+  "next": "saturday"
+}

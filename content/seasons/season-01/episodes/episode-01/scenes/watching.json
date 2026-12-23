@@ -5,137 +5,127 @@
   "beats": [
     {
       "type": "text",
-      "text": "Sam knew chess. He knew how all the pieces moved, and that checkmate meant the king had nowhere left to go. He had always assumed that was the whole thing."
+      "text": "Sam knew chess. The horse went in an L. The bishops went slantways. You trapped the king and you said checkmate, and then somebody put the board away."
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "Before we start again, Mike. The last game. Show me where it went wrong."
+      "text": "“Before we go again.” Gared was moving pieces back to somewhere they had already been. “Last game. Show me where it went wrong.”"
     },
     {
       "type": "board",
+      "players": {
+        "w": "gared",
+        "b": "mike"
+      },
       "fen": "r3k2r/pp3ppp/8/3N4/8/8/PPP2PPP/5RK1 w kq - 0 1",
       "steps": [
         {
-          "speaker": "gared",
-          "text": "This was the position. I'm White, and it's my move. What did you miss?"
+          "text": "“Here,” Gared said. “My move. What didn’t you see?”"
         },
         {
-          "speaker": "mike",
-          "text": "The knight thing."
+          "text": "Mike put his forehead on the table. “The knight thing,” he told the wood."
         },
         {
-          "speaker": "gared",
-          "text": "The knight thing has a name. One piece, two targets. Check to your king, and an attack on your rook in the corner. That's a fork.",
+          "text": "“The knight thing has a name.” It landed with a soft click. One of Gared’s fingers rested on the black king, and another on the rook in the corner. “One piece. Two targets. A fork.”",
           "move": "Nc7+"
         },
         {
-          "speaker": "mike",
-          "text": "And I have to move the king, because it's check.",
+          "text": "“And it’s check, so I have to deal with the king.” Mike slid it sideways as if it weighed a great deal.",
           "move": "Kd7"
         },
         {
-          "speaker": "gared",
-          "text": "So I take the rook. You didn't lose it on this move. You lost it when you left your king and rook a knight's jump apart.",
+          "text": "“So I get the rook.” Gared held it up. “But you didn’t lose it now. You lost it three moves ago, when you parked those two a knight’s jump apart and went off to look at something else.”",
           "move": "Nxa8"
         }
       ]
     },
     {
       "type": "text",
-      "text": "Sam looked at the knight. He knew how it moved. He had never once thought of it as attacking two things at the same time."
+      "text": "Sam had stopped chewing. He counted it out with his spoon: two and one to the king. Two and one to the rook. The same horse. He must have moved that horse a hundred times."
     },
     {
       "type": "text",
-      "text": "Gared set the pieces up again. They played the first moves quickly, as if they were reading them aloud."
+      "text": "They set up again. The first moves went down fast, click, click, click, neither of them looking, like people saying grace."
     },
     {
       "type": "board",
+      "players": {
+        "w": "gared",
+        "b": "mike"
+      },
       "fen": "rnbqkbnr/ppp2ppp/3p4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 1 3",
       "steps": [
         {
-          "text": "Gared has White. Mike has Black. It's Mike's turn, and he is trying not to smile."
+          "text": "Then Mike stopped. He sat on his hands. The corners of his mouth were giving him trouble."
         },
         {
-          "speaker": "mike",
-          "text": "Bishop here. That's a pin. If your knight moves, I take your queen.",
+          "text": "“Bishop,” he said. “That’s a pin. You move that knight, I eat your queen.”",
           "move": "Bg4"
         },
         {
-          "speaker": "gared",
-          "text": "Good. That is a pin. The knight is stuck in front of something worth more than itself. What kind of pin?"
+          "text": "“It is a pin.” Gared sounded pleased. “What kind?”"
         },
         {
-          "speaker": "mike",
-          "text": "There are kinds?"
+          "text": "“There’s kinds?”"
         },
         {
-          "speaker": "gared",
-          "text": "If the king is behind it, the knight can't move. That's the law. If it's the queen, the knight can move. It's only expensive. Remember that.",
+          "text": "“If the king’s behind it, the knight can’t move. That’s the law. If it’s the queen...” Gared brought out his other knight. “Then it can move. It’s only expensive. Keep that somewhere.”",
           "move": "Nc3"
         },
         {
-          "text": "Mike nudged a pawn forward. He was already looking at the other side of the board.",
+          "text": "Mike was already nodding, the way he nodded at teachers. He pushed a pawn on the far side of the board. He had plans over there.",
           "move": "g6"
         },
         {
-          "speaker": "gared",
-          "text": "You had a plan, and you stopped checking mine. The knight moves.",
+          "text": "Gared picked up the knight. The pinned one. He put it down in the middle of the board, on top of Mike’s pawn.",
           "move": "Nxe5"
         },
         {
-          "speaker": "mike",
-          "text": "But that's... that's your queen. You just left your queen there. I'm taking it.",
+          "text": "“That’s... Dad. That’s your queen. You just left your queen there.” Mike looked at Sam. Sam shrugged. Mike took the queen, slowly, waiting for somebody to stop him.",
           "move": "Bxd1"
         },
         {
-          "speaker": "gared",
-          "text": "It's called a sacrifice. I give you something big, and you spend a move taking it. I needed that move. Check.",
+          "text": "“It’s called a sacrifice,” Gared said. “I give you something big. You spend a move picking it up. I needed that move. Check.”",
           "move": "Bxf7+"
         },
         {
-          "speaker": "mike",
-          "text": "I can't take it, the knight's guarding it. There's only one square.",
+          "text": "“I’ll just take the... no. Knight’s guarding it. Okay. Okay, so there’s one square.” Mike went to it. His ears had turned pink.",
           "move": "Ke7"
         },
         {
-          "speaker": "gared",
-          "text": "And now the other knight. Checkmate.",
+          "text": "The other knight came down. Gared folded his arms. “Checkmate.”",
           "move": "Nd5#"
         },
         {
-          "text": "Gared had lost his queen. He had two knights and a bishop near the king, and it was over. Sam checked every square around the king. Then he checked them again."
+          "text": "Nobody spoke. The fridge hummed. White’s queen was lying on its side next to the salt, and the black king stood in the middle of all its own pieces with nowhere to go. Sam checked every square around it. Then he checked them again."
         }
       ]
     },
     {
       "type": "text",
-      "speaker": "mike",
-      "text": "What if I don't take the queen?"
+      "text": "“What if I don’t take the queen?” Mike said."
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "Then you take my knight, my queen takes your bishop, and I'm a pawn up. The trick wasn't that you'd fall for it. The trick was that it worked either way."
+      "text": "“Then you take my knight, my queen takes your bishop, and I’ve won a pawn. I never needed you to fall for it.” Gared drank some of the cold coffee and made a face. “It worked either way.”"
     },
     {
       "type": "text",
-      "speaker": "mike",
-      "text": "That's so annoying."
+      "text": "“That’s so annoying.”"
     },
     {
       "type": "text",
-      "text": "Sam hadn't touched his soup. He had watched the same board as Mike, the same pieces, and there had been a whole other game going on underneath it."
+      "text": "Sam’s soup had grown a skin. He was looking at the square where the first knight had stood, stuck, with a bishop staring through it at a queen. Stuck. He’d have sworn it."
     },
     {
       "type": "text",
-      "text": "There were levels to this. He had been standing on the ground floor thinking it was the building."
+      "text": "“Do that again,” he said. It came out louder than he meant."
     },
     {
       "type": "choice",
       "options": [
         {
-          "text": "Can you teach me? Whatever you're teaching him.",
+          "text": "“Can you teach me? Whatever you’re teaching him.”",
           "set": {
             "s01e01.ask": "direct"
           },
@@ -144,7 +134,7 @@
           }
         },
         {
-          "text": "How did you see that?",
+          "text": "“How did you see that?”",
           "set": {
             "s01e01.ask": "wonder"
           },
@@ -153,7 +143,7 @@
           }
         },
         {
-          "text": "I thought I knew how to play this.",
+          "text": "“I thought I knew how to play this.”",
           "set": {
             "s01e01.ask": "honest"
           },
@@ -165,42 +155,36 @@
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "What do you know already?",
       "if": {
         "s01e01.ask": "direct"
-      }
+      },
+      "text": "Gared turned the mug a quarter turn on the table. “What have you got already?”"
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "The same way you read a word without looking at the letters. It takes a while. Do you want to learn?",
       "if": {
         "s01e01.ask": "wonder"
-      }
+      },
+      "text": "“How do you read a word?” Gared said. “You don’t look at the letters any more. But you did once. Somebody sat next to you and pointed at them. What letters have you got?”"
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "You know how to spell. That's not nothing. Now you want to learn to talk?",
       "if": {
         "s01e01.ask": "honest"
-      }
+      },
+      "text": "“You know the alphabet,” Gared said. “Don’t be rude about the alphabet. It’s a start. What have you got?”"
     },
     {
       "type": "text",
-      "speaker": "sam",
-      "text": "I know how they move. And checkmate. That's all. But I want to learn. Properly."
+      "text": "“How they move. And checkmate.” Sam put the spoon down. “That’s it. That’s all I’ve got.”"
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "Good. Tactics later. Tricks don't work for people whose pieces are still asleep. We start at the beginning."
+      "text": "“Then no tricks today. Tricks are for people whose pieces are awake.” Gared was already putting the pawns back in their row. “We start at the start.”"
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "Mike, up. You're playing Sam. I'll talk, and you'll both listen."
+      "text": "“Mike, budge up. You’re playing Sam. I’m going to talk, and you’re both going to pretend to listen.”"
     }
   ],
   "next": "tutorial"

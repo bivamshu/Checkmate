@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "night",
+  "location": "sams-bedroom",
+  "beats": [
+    {
+      "type": "text",
+      "text": "The ceiling only lasted until eleven. Downstairs, somebody on the television was laughing, and somebody on the sofa wasn’t."
+    },
+    {
+      "type": "text",
+      "text": "Sam slid the school laptop out from under the bed. The R key was missing. He pulled the blanket over his head and the screen lit up the inside of it like a tent."
+    },
+    {
+      "type": "text",
+      "text": "He typed *chess* and clicked the first thing with a board on it. It wanted a name."
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "thirdstep",
+          "set": {
+            "online.name": "thirdstep"
+          }
+        },
+        {
+          "text": "knight_shift",
+          "set": {
+            "online.name": "knight_shift"
+          }
+        },
+        {
+          "text": "not_asleep_ok",
+          "set": {
+            "online.name": "not_asleep_ok"
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "It gave him a number, too. 400. He didn’t know if that was a lot. He looked up what Mike had, and Mike had 910."
+    },
+    {
+      "type": "text",
+      "text": "There was a big green button, and under it a clock with ten minutes on it. He turned the volume down to nothing, checked it, and checked it again. Then he pressed the button, and somewhere in the world somebody called soup_and_rooks pushed a chair in."
+    },
+    {
+      "type": "match",
+      "opponent": "soup-and-rooks",
+      "level": "beginner",
+      "playerColor": "w",
+      "flag": "s01e02.online1",
+      "online": {
+        "rating": 380,
+        "minutes": 10
+      }
+    }
+  ],
+  "next": "game_two"
+}

@@ -1,6 +1,6 @@
 .board-wrap {
   position: relative;
-  width: min(92vw, 560px, max(280px, 100svh - 150px));
+  width: min(92vw, 560px, max(280px, 100svh - 240px));
   aspect-ratio: 1;
 }
 
@@ -90,3 +90,54 @@
   background: var(--panel);
   color: var(--ink);
 }
+
+.piece-flat {
+  width: 88%;
+  height: 88%;
+  pointer-events: none;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.piece-flat.white { fill: #fbfbfa; stroke: #55524e; }
+.piece-flat.black { fill: #55524f; stroke: #2a2826; }
+.piece-flat .eye { fill: #55524e; stroke: none; }
+.piece-flat.black .eye { fill: #fbfbfa; }
+
+.board-col {
+  display: grid;
+  gap: 6px;
+}
+.player-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+}
+.player-name { font-weight: 600; }
+.rating { color: var(--muted); font-weight: 400; }
+.taken {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.taken .piece {
+  margin-right: -3px;
+  font-size: 20px;
+  -webkit-text-stroke-width: 0.6px;
+}
+/* Dark pieces would vanish against the dark page. */
+.taken .piece.black { -webkit-text-stroke-color: #b9a78f; }
+.taken .piece-flat { width: 20px; height: 20px; margin-right: -6px; }
+.taken .piece-flat.black { stroke: #b5b2ad; }
+.lead { margin-left: 10px; color: var(--muted); font-size: 0.85rem; }
+.clock {
+  margin-left: auto;
+  padding: 2px 10px;
+  border-radius: 4px;
+  background: #262421;
+  color: #8f8c88;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.clock.running { background: #fff; color: #262421; }

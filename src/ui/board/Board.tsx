@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import type { ChessMatch } from '../../core/chess/ChessMatch'
 import type { Color, MoveInput, Piece, PromotionPiece, Square } from '../../core/chess/types'
+import { PieceIcon, type PieceSet } from './PieceIcon'
 import './Board.css'
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const
-const GLYPH: Record<Piece['type'], string> = { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' }
 const NAME: Record<Piece['type'], string> = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' }
 const PROMOTIONS: PromotionPiece[] = ['q', 'r', 'b', 'n']
 
@@ -14,9 +14,10 @@ interface BoardProps {
   /** Which side(s) the human may move. */
   interactive: Color | 'both' | 'none'
   onMove: (move: MoveInput) => void
+  pieces?: PieceSet
 }
 
-export function Board({ match, orientation, interactive, onMove }: BoardProps) {
+export function Board({ match, orientation, interactive, onMove, pieces = 'classic' }: BoardProps) {
   const [selected, setSelected] = useState<Square | null>(null)
   const [pendingPromotion, setPendingPromotion] = useState<{ from: Square; to: Square } | null>(null)
 
@@ -66,7 +67,7 @@ export function Board({ match, orientation, interactive, onMove }: BoardProps) {
                 aria-label={piece ? `${sq}, ${piece.color === 'w' ? 'white' : 'black'} ${NAME[piece.type]}` : sq}
                 aria-pressed={sq === selected}
               >
-                {piece && <span className={`piece ${piece.color === 'w' ? 'white' : 'black'}`}>{GLYPH[piece.type]}</span>}
+                {piece && <PieceIcon piece={piece} set={pieces} />}
                 {f === 0 && <span className="coord rank">{rank}</span>}
                 {r === 7 && <span className="coord file">{file}</span>}
               </button>
@@ -85,7 +86,7 @@ export function Board({ match, orientation, interactive, onMove }: BoardProps) {
                 setPendingPromotion(null)
               }}
             >
-              <span className={`piece ${match.turn === 'w' ? 'white' : 'black'}`}>{GLYPH[p]}</span>
+              <PieceIcon piece={{ type: p, color: match.turn }} set={pieces} />
             </button>
           ))}
           <button className="cancel" onClick={() => setPendingPromotion(null)}>

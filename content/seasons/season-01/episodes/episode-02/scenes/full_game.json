@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "id": "full_game",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "text": "“Second chair. The Italian bishop. And we’ll play it right to the end, because you should see where the road goes.” Gared set his knuckles on the table. “An Italian wrote this game down four hundred years ago. He was about twenty. Mike, you’re the poor man he was playing.”"
+    },
+    {
+      "type": "text",
+      "text": "“Why am I the poor man?”"
+    },
+    {
+      "type": "text",
+      "text": "“Because you’d enjoy the other one too much.”"
+    },
+    {
+      "type": "board",
+      "players": {
+        "w": "sam",
+        "b": "mike"
+      },
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "steps": [
+        {
+          "text": "“So. Bishop to the same place as his. Now he’s looking at *your* soft spot, Sam.”",
+          "move": "Bc5"
+        },
+        {
+          "text": "“Tiny move. c3. Looks like nothing. It’s a man rolling up his sleeves.”",
+          "expect": "c3",
+          "hint": "The pawn in front of the queen’s bishop. One small square, c2 to c3.",
+          "note": "If he plays bishop to c5: pawn to c3, then pawn to d4."
+        },
+        {
+          "text": "“Mike hits your pawn. Before you look after it: what were the sleeves for?”",
+          "move": "Nf6"
+        },
+        {
+          "text": "Sam’s hand had gone to d3, to the small safe square. Gared didn’t say anything. He looked at the square above it.",
+          "expect": "d4",
+          "hint": "Push the queen’s pawn two squares, d2 to d4, right at his bishop and his pawn."
+        },
+        {
+          "text": "“*There* he is. Mike takes.”",
+          "move": "exd4"
+        },
+        {
+          "text": "“And that’s why you rolled them up. Take back.”",
+          "expect": "cxd4",
+          "hint": "Take back with the pawn on c3."
+        },
+        {
+          "text": "Two white pawns, side by side in the very middle, and Mike’s bishop scrambling out of the way. “Check, though,” said Mike. “On my way past.”",
+          "move": "Bb4+"
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "players": {
+        "w": "sam",
+        "b": "mike"
+      },
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+      "steps": [
+        {
+          "text": "“There’s a sensible way,” said Gared. “Learn this one for every day.”"
+        },
+        {
+          "text": "“Bishop in the way. Swap them off, if he likes.”",
+          "expect": "Bd2",
+          "hint": "Block the check with the bishop on c1. Move it to d2.",
+          "note": "If he checks on b4, bishop to d2 is safe."
+        },
+        {
+          "text": "“He likes,” said Mike.",
+          "move": "Bxd2+"
+        },
+        {
+          "text": "“Take with the knight. The other one was still in bed.”",
+          "expect": "Nbxd2",
+          "hint": "Take back with the knight on b1."
+        },
+        {
+          "text": "“And Mike has to break up your middle, or he’ll never breathe.”",
+          "move": "d5"
+        },
+        {
+          "text": "“Level. Good. Go home and sleep well.” Gared put the bishops back where they’d been. “The boy who wrote it down didn’t fancy sleeping.”"
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "players": {
+        "w": "sam",
+        "b": "mike"
+      },
+      "fen": "r1bqk2r/pppp1ppp/2n2n2/8/1bBPP3/5N2/PP3PPP/RNBQK2R w KQkq - 1 7",
+      "steps": [
+        {
+          "text": "“Knight in the way instead. And count your pawns, Sam, because you’re about to have fewer.”",
+          "expect": "Nc3",
+          "hint": "Block with the other knight: b1 to c3."
+        },
+        {
+          "text": "“Mine,” said Mike, and took one. His knight was on Sam’s knight now, and so was his bishop. Sam’s fingers were already on the queen, to go and stand behind it.",
+          "move": "Nxe4"
+        },
+        {
+          "text": "“What’s he want?” said Gared. “The knight,” said Sam. “You always know that one. Now ask me the other one. What do *you* want?” Sam looked at the black king, out in the road. He took his hand off the queen. “I want to go first,” he said.",
+          "note": "When he attacks something, look at what you could attack.",
+          "expect": "O-O",
+          "hint": "Don’t guard anything. Castle: king from e1 to g1."
+        },
+        {
+          "text": "“Mine,” said Mike.",
+          "move": "Nxc3"
+        },
+        {
+          "text": "“Take that one back, at least. We’re not a charity.”",
+          "expect": "bxc3",
+          "hint": "Take the knight back with the pawn on b2."
+        },
+        {
+          "text": "“*Mine*. Dad, I’m winning this. Why’s he always lose?” Now the bishop was looking at the rook in the corner.",
+          "move": "Bxc3"
+        },
+        {
+          "text": "Sam reached for the rook. He got as far as touching it. Gared was watching the birds outside the window with great interest. Sam’s hand came back, and went to the queen, and put her down where she could see the soft spot. The rook sat in its corner with its back to the wall.",
+          "expect": "Qb3",
+          "hint": "Leave the rook. Bring the queen from d1 to b3, behind the bishop, aiming at f7."
+        },
+        {
+          "text": "Mike took it, and held it up to the light. “A whole *rook*, Sam.”",
+          "move": "Bxa1"
+        },
+        {
+          "text": "“Is anybody at home?” said Gared. “Knock.”",
+          "expect": "Bxf7+",
+          "hint": "The bishop on c4 takes the pawn beside his king, on f7."
+        },
+        {
+          "text": "The king shuffled over. Behind it, Mike’s rook and his queen’s bishop hadn’t moved all game.",
+          "move": "Kf8"
+        },
+        {
+          "text": "“Now, who’s still in bed? No, not him. *You*. Get him up, and have him shout at somebody.”",
+          "expect": "Bg5",
+          "hint": "Your other bishop, c1 to g5, straight at his queen."
+        },
+        {
+          "text": "“I block,” said Mike. He’d put the rook down.",
+          "move": "Ne7"
+        },
+        {
+          "text": "“More.”",
+          "expect": "Ne5",
+          "hint": "The knight on f3 jumps in to e5."
+        },
+        {
+          "text": "“I take that and I hit your horse,” said Mike, a bit fast.",
+          "move": "Bxd4"
+        },
+        {
+          "text": "Sam didn’t look at the horse. He slid the bishop one square, and behind it, all the way back on the other side of the board, his queen opened her eyes.",
+          "expect": "Bg6",
+          "hint": "The bishop on f7 steps back to g6, and opens the line from your queen to f7."
+        },
+        {
+          "text": "Mike shut the diagonal. He was sitting on his hands.",
+          "move": "d5"
+        },
+        {
+          "text": "“There’s another road,” said Gared.",
+          "expect": "Qf3+",
+          "hint": "Swing the queen along the row, b3 to f3. Check."
+        },
+        {
+          "text": "“Block.”",
+          "move": "Bf5"
+        },
+        {
+          "text": "Nobody was telling Sam to hurry. He was leaning so far over the table that his hair touched the pawns.",
+          "expect": "Bxf5",
+          "hint": "Take the bishop on f5 with the bishop on g6."
+        },
+        {
+          "text": "“I’ve got your horse, though.”",
+          "move": "Bxe5"
+        },
+        {
+          "text": "He could have the horse. Sam moved the bishop aside, like a curtain.",
+          "expect": "Be6+",
+          "hint": "Move the bishop out of the queen’s way, f5 to e6. That uncovers a check."
+        },
+        {
+          "text": "“Block. Block, block, block.” Mike was laughing. “This poor man.”",
+          "move": "Bf6"
+        },
+        {
+          "text": "“Two more people at the door.”",
+          "expect": "Bxf6",
+          "hint": "Take on f6 with the bishop on g5."
+        },
+        {
+          "text": "Mike took back, and the last pawn came away from in front of his king.",
+          "move": "gxf6"
+        },
+        {
+          "text": "“Mind your fingers, Mike.”",
+          "expect": "Qxf6+",
+          "hint": "Take the pawn on f6 with your queen."
+        },
+        {
+          "text": "The king ran for the road. The road was full.",
+          "move": "Ke8"
+        },
+        {
+          "text": "Sam had already seen it. He’d seen it before the king got there. For the first time in his life his hand wasn’t on its way back from something.",
+          "expect": "Qf7#",
+          "hint": "One more step: the queen to f7, with the bishop on e6 behind her."
+        },
+        {
+          "text": "The click was very loud. “I’ve got a rook,” Mike said, after a while. He laid the pieces he’d taken in a row along the edge of the table, all of them, like a man counting change on a sinking ship. “I’ve got *all this stuff*.”"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Gared didn’t say well done. He got up and put another two slices of bread under the grill."
+    }
+  ],
+  "next": "rematch"
+}

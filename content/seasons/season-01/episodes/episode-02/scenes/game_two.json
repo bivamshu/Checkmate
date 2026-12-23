@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "game_two",
+  "location": "sams-bedroom",
+  "beats": [
+    {
+      "type": "text",
+      "if": {
+        "s01e02.online1": "win"
+      },
+      "text": "The board went still, and a box came up to tell him he’d won. Sam put his fist in his mouth. Under the blanket, with nobody watching, he did a very small dance with only his elbows."
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.online1": "loss"
+      },
+      "text": "A box came up. It wasn’t unkind about it. It said the other name had won, and it asked if he’d like to play again, as if that was all there was to losing."
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.online1": "draw"
+      },
+      "text": "Half a point each, said the box. Sam hadn’t known you could cut a point in half."
+    },
+    {
+      "type": "text",
+      "text": "*gg*, wrote soup_and_rooks. Sam had to look up what it meant. *gg*, he wrote back, and felt as if he’d shaken hands through a letterbox."
+    },
+    {
+      "type": "text",
+      "text": "He was reaching for the button again when the television stopped."
+    },
+    {
+      "type": "text",
+      "text": "He shut the lid to a crack. The light under the blanket went down to a line. Sofa springs. Six steps to the kitchen. The fridge. Four steps back, slow ones, and then the foot of the stairs, and a hand on the rail."
+    },
+    {
+      "type": "text",
+      "text": "Sam breathed through his nose. One. Two. The third step talked."
+    },
+    {
+      "type": "text",
+      "text": "It talked again. Going down. The springs. The television, louder."
+    },
+    {
+      "type": "text",
+      "text": "He counted to sixty anyway. Then he opened the lid. His hand was perfectly steady. It was only the arrow on the screen that shook."
+    },
+    {
+      "type": "match",
+      "opponent": "late-again-lena",
+      "level": "easy",
+      "playerColor": "b",
+      "flag": "s01e02.online2",
+      "online": {
+        "rating": 430,
+        "minutes": 10
+      }
+    }
+  ],
+  "next": "game_three"
+}

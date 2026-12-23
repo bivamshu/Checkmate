@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { loadCatalog, loadStory } from '../content/loadContent'
 import { newSave } from '../save/schema'
 import { buildStory, parseScene } from './parse'
-import { advance, applyToSave, begin, choose, currentBeat, finishMatch, type StoryState } from './runtime'
+import { advance, applyToSave, begin, choose, currentBeat, finishMatch, onlineRating, ratingAfter, type StoryState } from './runtime'
 import type { EpisodeManifest } from '../content/types'
 import type { MatchResult, Story } from './types'
 
@@ -10,7 +10,7 @@ const ep: EpisodeManifest = {
   schema: 1, id: 'e1', season: 's1', number: 1, title: 'T', status: 'released', requires: [],
   entryPoint: 'a', completionEvent: 'e1_done', characters: ['sam', 'gared'], locations: ['room'], contentVersion: 1,
 }
-const world = { characters: { sam: 'Sam', gared: 'Gared' }, locations: { room: 'Room' } }
+const world = { characters: { sam: 'Sam', gared: 'Gared' }, locations: { room: 'Room' }, onlineSite: 'site' }
 const scene = (id: string, beats: unknown[], next?: string) => parseScene(id, { schema: 1, id, location: 'room', beats, next })
 const story = buildStory(ep, [
   scene('a', [
@@ -55,6 +55,17 @@ describe('story runtime', () => {
     expect(save.story).toMatchObject({ currentEpisode: null, checkpoint: null, completedEpisodes: ['e1'] })
   })
 
+  it('moves the online rating with results', () => {
+    expect(ratingAfter(400, 400, 'win')).toBe(420)
+    expect(ratingAfter(400, 400, 'draw')).toBe(400)
+    expect(ratingAfter(100, 100, 'loss')).toBe(100)
+    const online = buildStory(ep, [scene('a', [
+      { type: 'match', opponent: 'gared', level: 'easy', playerColor: 'w', flag: 'g', online: { rating: 400, minutes: 10 } },
+      { type: 'text', text: 'x' },
+    ])], world)
+    expect(onlineRating(finishMatch(online, begin(online, newSave()), 'loss'))).toBe(380)
+  })
+
   it('restarts the episode if the saved scene no longer exists', () => {
     const save = newSave()
     save.story.currentEpisode = 'e1'
@@ -69,6 +80,8 @@ describe('story runtime', () => {
     expect(board({ text: 't', move: 'e4' }, { text: 't', move: 'e4' })).toThrow(/step 1: "e4" is not legal/)
     expect(board({ text: 't', expect: 'e4' }, { text: 't' })).toThrow(/"hint"/)
     expect(board({ text: 't', expect: 'e4', hint: 'h' })).toThrow(/last step/)
+    const match = { type: 'match', opponent: 'gared', level: 'easy', playerColor: 'w', flag: 'g' }
+    expect(() => scene('x', [{ ...match, book: ['e4 e5', 'e4 Ke3'] }])).toThrow(/"Ke3" is not legal/)
     expect(() => buildStory(ep, [scene('a', [], 'zzz')], world)).toThrow(/unknown scene/)
     expect(() => buildStory(ep, [scene('a', [{ type: 'text', speaker: 'bob', text: 'x' }])], world)).toThrow(/unlisted character/)
   })
@@ -81,13 +94,23 @@ describe('shipped episodes', () => {
     const s = loadStory(id)
     const seen = new Set<string>()
     const results: MatchResult[] = ['win', 'loss', 'draw']
-    // Explore every distinct state; flags matter because beats depend on them.
+    // Explore every distinct situation. Only flags that a later beat checks can make a difference,
+    // so states that differ in anything else are the same one.
+    const checkedFrom = (sceneId: string, beat: number) => {
+      const flags = new Set<string>()
+      let from = beat
+      for (let sc = s.scenes.get(sceneId); sc; sc = sc.next ? s.scenes.get(sc.next) : undefined) {
+        sc.beats.slice(from).forEach((b) => Object.keys(b.if ?? {}).forEach((f) => flags.add(f)))
+        from = 0
+      }
+      return [...flags]
+    }
     const visited = new Set<string>()
     const todo = [begin(s, newSave())]
     let endings = 0
     while (todo.length > 0) {
       const st = todo.pop()!
-      const key = JSON.stringify([st.position, st.flags])
+      const key = JSON.stringify([st.position, checkedFrom(st.position.sceneId, st.position.beat).map((f) => st.flags[f])])
       if (visited.has(key)) continue
       visited.add(key)
       const b = currentBeat(s, st)

@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "id": "scoreboard",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "if": {
+        "s01e02.italian_game": "win"
+      },
+      "text": "“Best of three,” said Mike, before the king had finished falling over."
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.italian_game": "win"
+      },
+      "text": "He took the next one without a word, and the one after that with a great many. By the end Sam’s pieces were all still on the board, nearly, packed around his king like people in a lift."
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.italian_game": "draw"
+      },
+      "text": "“Nope,” said Mike. “I don’t accept that. Again.”"
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.italian_game": "draw"
+      },
+      "text": "He got the next one. He got it slowly, a square at a time, and every time he took a step, Sam’s pieces took one too. Backwards."
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.italian_game": "loss"
+      },
+      "text": "Mike put his last piece down with one finger and left the finger on top of it. “And that,” he said, “is mate.”"
+    },
+    {
+      "type": "text",
+      "text": "Then he took the tea towel off the oven door, tied it around his neck, and did a lap of the kitchen."
+    },
+    {
+      "type": "text",
+      "text": "“The champion!” He did the crowd as well, with his hands around his mouth. “Haaaah! He’s *so* handsome! He’s done it on only two videos!” He high-fived the fridge. He tried to high-five his father, who gave him a plate."
+    },
+    {
+      "type": "text",
+      "text": "There was a whiteboard on the fridge, under MILK and DENTIST TUES. Mike rubbed out DENTIST TUES with the tea towel. He drew a podium. He put himself on top of it, with muscles. He drew Sam on the second step, and then, after some thought, his dad in the car park."
+    },
+    {
+      "type": "text",
+      "text": "“I beat you with no queen yesterday,” said Gared."
+    },
+    {
+      "type": "text",
+      "text": "“Car park,” said Mike."
+    },
+    {
+      "type": "text",
+      "text": "Sam was laughing. It had got out before he could look at it. He put his hand over his mouth, and then he took it away again, because nobody had turned around."
+    },
+    {
+      "type": "text",
+      "text": "Mike dropped into the chair next to his, still in the cape. He nudged the toast into the middle, where they could both reach. “You do this thing,” he said, with his mouth full. “Look.” He set up a knight, and he looked at it with big frightened eyes, and he moved it back. He moved it back again. He moved it off the table and into his lap, and patted it."
+    },
+    {
+      "type": "text",
+      "text": "“I don’t do that.”"
+    },
+    {
+      "type": "text",
+      "text": "“You had me in the middle. I was *sweating*. I’m sweating now, feel my neck. You had this lovely horse, and I went boo, and you took it home.” He put the knight back on the board, on a square right up near his own king, and turned it to face forwards. “I didn’t have anything, Sam. It was just boo.”"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "“How do you know when it’s just boo?”",
+          "set": {
+            "s01e02.scoreboard": "ask"
+          },
+          "affinity": {
+            "mike": 5,
+            "gared": 5
+          }
+        },
+        {
+          "text": "“I’ll get you next time.”",
+          "set": {
+            "s01e02.scoreboard": "bold"
+          },
+          "affinity": {
+            "mike": 5
+          }
+        },
+        {
+          "text": "Sam looked at the knight, and left it where it was.",
+          "set": {
+            "s01e02.scoreboard": "quiet"
+          },
+          "affinity": {
+            "gared": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.scoreboard": "ask"
+      },
+      "text": "Mike opened his mouth, and shut it. “Dad,” he said, “how do you know when it’s just boo?” Gared took so long to answer that the grill went out. “You stay put once,” he said, “and see.”"
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.scoreboard": "bold"
+      },
+      "text": "“You will,” said Mike. “Not next time, though. Next time I’m going to win again. But, like, *a* time.”"
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.scoreboard": "quiet"
+      },
+      "text": "Nobody moved it for the rest of the afternoon. When Gared wiped the table, he wiped around it."
+    },
+    {
+      "type": "text",
+      "text": "At six Sam started looking at the clock, and then at the door, and then at the clock."
+    },
+    {
+      "type": "text",
+      "text": "“Four plates, Mike,” said Gared, with his head in a cupboard. “Three. I can’t count. Three plates.” He put a third one on the pile, which already had three."
+    }
+  ],
+  "next": "rook_forward"
+}

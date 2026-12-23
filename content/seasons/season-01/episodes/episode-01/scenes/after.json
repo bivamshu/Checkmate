@@ -5,81 +5,77 @@
   "beats": [
     {
       "type": "text",
-      "text": "Sam looked at his king for a while. Then he laid it down on its side, the way he'd seen Gared do once, and held out his hand.",
       "if": {
         "s01e01.mike_game": "loss"
-      }
+      },
+      "text": "Sam looked at his king until it stopped being any use. Then he laid it on its side, the way he’d seen Gared do, and held out his hand."
     },
     {
       "type": "text",
-      "speaker": "mike",
-      "text": "Good game. No, seriously. You had me worried for a bit.",
       "if": {
         "s01e01.mike_game": "loss"
-      }
+      },
+      "text": "Mike shook it. His palm was damp. “I thought you had me,” he said. “In the middle bit. I was doing my calm face, but I thought you had me.”"
     },
     {
       "type": "text",
-      "text": "Mike stared at the board. Then at Sam. Then at his dad, who was drying the same mug he'd been drying for ten minutes.",
       "if": {
         "s01e01.mike_game": "win"
-      }
+      },
+      "text": "Mike stared at the board. He stared at Sam. He stared at his dad, who had been drying the same mug for ten minutes."
     },
     {
       "type": "text",
-      "speaker": "mike",
-      "text": "Nope. No. Again. Right now.",
       "if": {
         "s01e01.mike_game": "win"
-      }
+      },
+      "text": "“Nope,” he said. “No. Again. Sit down.”"
     },
     {
       "type": "text",
-      "text": "They played again. This time Mike stopped talking, and leaned in, and didn't miss anything. It took him twenty moves. Sam saw the fork one move too late.",
       "if": {
         "s01e01.mike_game": "win"
-      }
+      },
+      "text": "This time he didn’t talk. He sat on his hands between moves, and he looked at the whole board, corner to corner, before he let one of them out. The fork came on move twenty. Sam saw it as Mike’s fingers left the knight."
     },
     {
       "type": "text",
-      "text": "Neither of them could finish it. They looked at each other across a nearly empty board.",
       "if": {
         "s01e01.mike_game": "draw"
-      }
+      },
+      "text": "They looked at each other over an almost empty board. Two kings, and nothing left to say to each other."
     },
     {
       "type": "text",
-      "speaker": "mike",
-      "text": "A draw doesn't count. One more.",
       "if": {
         "s01e01.mike_game": "draw"
-      }
+      },
+      "text": "“Doesn’t count,” said Mike. “One more.”"
     },
     {
       "type": "text",
-      "text": "The next one counted. Mike set something up on the side of the board Sam wasn't watching, and by the time Sam asked what he wanted, he already had it.",
       "if": {
         "s01e01.mike_game": "draw"
-      }
+      },
+      "text": "The next one counted. Something was happening on the left side of the board, and Sam was busy on the right. By the time he asked what Mike wanted, Mike had it."
     },
     {
       "type": "text",
-      "text": "He had lost. He waited for the feeling that usually came with getting something wrong, the one that sat in his stomach and listened for footsteps."
+      "text": "Sam pulled his hands into his sleeves and waited."
     },
     {
       "type": "text",
-      "text": "It didn't come. Nobody was angry. Mike was already putting the pieces back, and Gared had sat down again."
+      "text": "The tap dripped. Mike was lining up pawns, humming something from an advert. Gared pulled out his chair, and it scraped, and Sam’s shoulders jumped, and all that happened was that Gared sat down in it."
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "What did you learn?"
+      "text": "“So,” said Gared. “What did you find out?”"
     },
     {
       "type": "choice",
       "options": [
         {
-          "text": "I stopped asking what he wanted.",
+          "text": "“I stopped asking what he wanted.”",
           "set": {
             "s01e01.lesson": "threat"
           },
@@ -88,7 +84,7 @@
           }
         },
         {
-          "text": "I want to know how he did that.",
+          "text": "“I want to know how he did that.”",
           "set": {
             "s01e01.lesson": "curious"
           },
@@ -98,51 +94,45 @@
           }
         },
         {
-          "text": "That I'm bad at this.",
+          "text": "“That I’m bad at this.”",
           "set": {
             "s01e01.lesson": "hard"
-          },
-          "affinity": {}
+          }
         }
       ]
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "Everyone does. The good ones notice when they stopped.",
       "if": {
         "s01e01.lesson": "threat"
-      }
+      },
+      "text": "“When?” said Gared. Sam pointed at the board, at a square with nothing on it any more. Gared nodded slowly. “Most people can’t find the place,” he said."
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "Then ask him. He'll be unbearable about it, but he'll show you.",
       "if": {
         "s01e01.lesson": "curious"
-      }
+      },
+      "text": "“Ask him,” said Gared. Mike was already sitting up straighter. “He’ll be unbearable about it. But he’ll show you.”"
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "You're new at this. That's a different thing, and it goes away.",
       "if": {
         "s01e01.lesson": "hard"
-      }
+      },
+      "text": "“You’ve been doing it for an hour,” said Gared. “I’ve been bad at it for thirty years. Get in the queue.”"
     },
     {
       "type": "text",
-      "speaker": "sam",
-      "text": "Can I come back tomorrow?"
+      "text": "Sam put his bowl in the sink. He rinsed it, and dried it, and put it away, and folded the cloth. Then there wasn’t anything else to do. “Are you playing tomorrow?”"
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "The board's always out. So is the chair."
+      "text": "“The board’s always out,” said Gared."
     },
     {
       "type": "text",
-      "text": "He said it to the chessmen, not to Sam, as if it was a thing about chess."
+      "text": "He was looking at the pieces when he said it, turning a knight so that it faced the right way. “So’s the chair,” he told the knight."
     }
   ],
   "next": "walk_home"

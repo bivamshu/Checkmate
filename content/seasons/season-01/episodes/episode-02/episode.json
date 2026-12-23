@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-02",
+  "season": "season-01",
+  "number": 2,
+  "title": "Boo",
+  "synopsis": "Sam stays up playing strangers online. The next day Mike has a new trick, Gared has an old one, and Sam learns an opening with a name.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-01"
+  ],
+  "entryPoint": "night",
+  "completionEvent": "s01e02_completed",
+  "characters": [
+    "sam",
+    "mike",
+    "gared",
+    "soup-and-rooks",
+    "late-again-lena",
+    "bishop-of-bin-day"
+  ],
+  "locations": [
+    "sams-bedroom",
+    "mikes-house"
+  ],
+  "contentVersion": 1
+}

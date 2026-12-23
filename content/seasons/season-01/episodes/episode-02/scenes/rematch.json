@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "id": "rematch",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "text": "“That was Dad’s game, though,” said Mike. “And some dead guy’s.” He was putting the pieces back twice as fast as usual. “Now do me.”"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "“I’ll do you,” Sam said, and was surprised to hear it.",
+          "set": {
+            "s01e02.rematch": "bold"
+          },
+          "affinity": {
+            "mike": 5
+          }
+        },
+        {
+          "text": "“You’ve got the answers written on your hand.”",
+          "set": {
+            "s01e02.rematch": "tease"
+          },
+          "affinity": {
+            "mike": 5
+          }
+        },
+        {
+          "text": "Sam pushed his king’s pawn two squares and looked up.",
+          "set": {
+            "s01e02.rematch": "quiet"
+          },
+          "affinity": {
+            "gared": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.rematch": "bold"
+      },
+      "text": "“*Ooh*,” said Mike, delighted. He turned to the grill. “Dad. Did you hear that? He’s gone feral.”"
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.rematch": "tease"
+      },
+      "text": "Mike looked at the back of his hand. He licked his thumb, rubbed at it, and made it worse. “Had,” he said."
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.rematch": "quiet"
+      },
+      "text": "Mike stopped talking. He put both elbows on the table and his chin on his fists."
+    },
+    {
+      "type": "text",
+      "text": "From the grill came the smell of toast, and Gared’s back, saying nothing, very loudly."
+    },
+    {
+      "type": "match",
+      "opponent": "mike",
+      "level": "medium",
+      "playerColor": "w",
+      "flag": "s01e02.italian_game",
+      "notes": [
+        "Pawn to e4, knight to f3, bishop to c4. That’s the Italian.",
+        "If he plays bishop to c5: pawn to c3, then pawn to d4. If he checks on b4, bishop to d2 is safe.",
+        "If he plays knight to f6: pawn to d3, castle, and take your time.",
+        "When he attacks something, look at what you could attack."
+      ],
+      "book": [
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7 O-O O-O",
+        "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3 e4",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5 Nxd5",
+        "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6 d3 d6"
+      ]
+    }
+  ],
+  "next": "scoreboard"
+}

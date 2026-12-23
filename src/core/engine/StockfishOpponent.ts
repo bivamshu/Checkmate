@@ -25,7 +25,8 @@ export type EngineWorker = Pick<Worker, 'postMessage' | 'terminate' | 'onmessage
 
 export interface StockfishOptions {
   createWorker?: () => EngineWorker
-  minThinkMs?: number
+  /** Shortest time a move may take; a function is asked before every move. */
+  minThinkMs?: number | (() => number)
   /** How long to wait for any single engine reply before giving up. */
   timeoutMs?: number
   rng?: () => number
@@ -55,7 +56,7 @@ export class StockfishOpponent implements Opponent {
 
   private readonly level: StockfishLevel
   private readonly createWorker: () => EngineWorker
-  private readonly minThinkMs: number
+  private readonly minThinkMs: () => number
   private readonly timeoutMs: number
   private readonly rng: () => number
 
@@ -69,13 +70,14 @@ export class StockfishOpponent implements Opponent {
     this.id = `stockfish-${level.id}`
     this.displayName = `Stockfish (${level.label})`
     this.createWorker = opts.createWorker ?? createBrowserWorker
-    this.minThinkMs = opts.minThinkMs ?? 400
+    const think = opts.minThinkMs ?? 400
+    this.minThinkMs = typeof think === 'function' ? think : () => think
     this.timeoutMs = opts.timeoutMs ?? 20_000
     this.rng = opts.rng ?? Math.random
   }
 
   async chooseMove(fen: string, signal?: AbortSignal): Promise<MoveInput> {
-    const minThink = new Promise((resolve) => setTimeout(resolve, this.minThinkMs))
+    const minThink = new Promise((resolve) => setTimeout(resolve, this.minThinkMs()))
     const search = this.queue.then(() => {
       if (signal?.aborted) throw aborted()
       return this.pickMove(fen, signal)

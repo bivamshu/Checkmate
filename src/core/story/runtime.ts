@@ -9,6 +9,27 @@ export interface StoryState {
   done: boolean
 }
 
+const RATING_FLAG = 'online.rating'
+const NAME_FLAG = 'online.name'
+const START_RATING = 400
+
+export function onlineRating(state: StoryState): number {
+  const r = state.flags[RATING_FLAG]
+  return typeof r === 'number' ? r : START_RATING
+}
+
+/** Sam's username on the online site, chosen in the story. */
+export function onlineName(state: StoryState): string {
+  const n = state.flags[NAME_FLAG]
+  return typeof n === 'string' ? n : 'Sam'
+}
+
+/** Elo update with K = 40, like a new account whose rating still moves quickly. */
+export function ratingAfter(mine: number, theirs: number, result: MatchResult): number {
+  const score = { win: 1, draw: 0.5, loss: 0 }[result]
+  return Math.max(100, Math.round(mine + 40 * (score - 1 / (1 + 10 ** ((theirs - mine) / 400)))))
+}
+
 const clamp = (n: number) => Math.max(-100, Math.min(100, n))
 
 /** Moves past beats whose conditions fail and across scene ends, until a playable beat or the end. */
@@ -68,7 +89,9 @@ export function choose(story: Story, state: StoryState, index: number): StorySta
 export function finishMatch(story: Story, state: StoryState, result: MatchResult): StoryState {
   const b = currentBeat(story, state)
   if (b?.type !== 'match') return state
-  return step(story, { ...state, flags: { ...state.flags, [b.flag]: result } })
+  const flags = { ...state.flags, [b.flag]: result }
+  if (b.online) flags[RATING_FLAG] = ratingAfter(onlineRating(state), b.online.rating, result)
+  return step(story, { ...state, flags })
 }
 
 /** Writes story progress into a save. */

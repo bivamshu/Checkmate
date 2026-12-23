@@ -43,6 +43,10 @@ export interface BoardBeat extends BeatBase {
   type: 'board'
   /** Starting position; the normal one if omitted. */
   fen?: string
+  /** Who is playing, by character id; shown with the pieces they have taken. */
+  players?: { w: string; b: string }
+  /** Shown on the online chess site instead of a real board. */
+  online?: boolean
   steps: BoardStep[]
 }
 
@@ -55,6 +59,10 @@ export interface MatchBeat extends BeatBase {
   playerColor: 'w' | 'b'
   /** Lessons listed beside the board as a reminder. */
   notes?: string[]
+  /** Prepared opening lines for the opponent, as SAN moves from the start. */
+  book?: string[]
+  /** Played on the online chess site, for rating points. */
+  online?: { rating: number; minutes: number }
   flag: string
 }
 
@@ -79,4 +87,6 @@ export interface Story {
 export interface World {
   characters: Record<string, string>
   locations: Record<string, string>
+  /** Name of the online chess site. */
+  onlineSite: string
 }

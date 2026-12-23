@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "id": "italian",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "“That wasn’t fair,” Sam said. “I didn’t even do anything wrong.”",
+          "set": {
+            "s01e02.italian": "stung"
+          }
+        },
+        {
+          "text": "“Show me what I should’ve done.”",
+          "set": {
+            "s01e02.italian": "ask"
+          },
+          "affinity": {
+            "gared": 5
+          }
+        },
+        {
+          "text": "“Do it again,” Sam said. “Slower.”",
+          "set": {
+            "s01e02.italian": "again"
+          },
+          "affinity": {
+            "mike": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.italian": "stung"
+      },
+      "text": "“You did one thing wrong,” said Gared. “One. He had to learn nine moves to punish it. I’d be flattered.”"
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.italian": "ask"
+      },
+      "text": "“In a minute,” said Gared. “First, what you did right.”"
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.italian": "again"
+      },
+      "text": "“I could do it all *day*,” said Mike. “Slower,” said Gared, “is exactly what we’re going to do.”"
+    },
+    {
+      "type": "text",
+      "text": "He put everything back and turned the board so that Sam had white. “You played this yesterday. Nobody told you what it was called. Go on. First three.”"
+    },
+    {
+      "type": "board",
+      "players": {
+        "w": "sam",
+        "b": "mike"
+      },
+      "steps": [
+        {
+          "text": "“Centre,” said Gared.",
+          "expect": "e4",
+          "hint": "King’s pawn, two squares: e2 to e4.",
+          "note": "Pawn to e4, knight to f3, bishop to c4. That’s the Italian."
+        },
+        {
+          "text": "Mike yawned enormously and matched it.",
+          "move": "e5"
+        },
+        {
+          "text": "“Little ones first.”",
+          "expect": "Nf3",
+          "hint": "The knight on g1, out to f3, looking at his pawn."
+        },
+        {
+          "text": "Mike guarded it.",
+          "move": "Nc6"
+        },
+        {
+          "text": "“And the bishop. The one that points at the soft spot.”",
+          "expect": "Bc4",
+          "hint": "The bishop on f1, out to c4."
+        },
+        {
+          "text": "“That,” said Gared, “is the Italian Game. People were playing it when this whole street was a field. It’s a good first opening, because there’s nothing up its sleeve. Every move does what I told you to do anyway.”"
+        },
+        {
+          "text": "“So what do *I* do?” said Mike. “When I’m him?”"
+        },
+        {
+          "text": "“You,” said Gared, “have two good chairs to sit in. Watch, both of you. You’re going to need each other’s.”"
+        }
+      ]
+    },
+    {
+      "type": "board",
+      "players": {
+        "w": "sam",
+        "b": "mike"
+      },
+      "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+      "steps": [
+        {
+          "text": "“First chair. Knight out. It’s called the Two Knights, and it’s yours, Mike. It hits his pawn.”",
+          "move": "Nf6"
+        },
+        {
+          "text": "“Now Sam can be horrible, like you just were.” Gared jumped the white knight in.",
+          "move": "Ng5"
+        },
+        {
+          "text": "“Block the bishop. You found this one yourself, Sam.”",
+          "move": "d5"
+        },
+        {
+          "text": "“He takes. And now.” Gared caught Mike’s wrist, halfway to the pawn. “This is where everybody dies. You do *not* take back.”",
+          "move": "exd5"
+        },
+        {
+          "text": "He moved Mike’s hand, with the knight in it, to the edge of the board. “You go and hit the bishop. Let him have his pawn.”",
+          "note": "Against the Fried Liver, don’t take back on d5. Knight to a5, and hit the bishop.",
+          "move": "Na5"
+        },
+        {
+          "text": "“Check, he says. Big voice.”",
+          "move": "Bb5+"
+        },
+        {
+          "text": "“And you block.”",
+          "move": "c6"
+        },
+        {
+          "text": "“He takes that, too.”",
+          "move": "dxc6"
+        },
+        {
+          "text": "“And look at him. He’s a pawn up, and that bishop’s going to be moving house for the rest of the morning.”",
+          "move": "bxc6"
+        },
+        {
+          "text": "“So the Fried Liver doesn’t work?” Mike’s voice had gone up at the end."
+        },
+        {
+          "text": "“It works on people who take back.” Gared glanced at Sam. “Did it work on you?” “Once,” said Sam."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Mike wrote *Na5!!!* on the back of his hand in biro."
+    },
+    {
+      "type": "board",
+      "players": {
+        "w": "sam",
+        "b": "mike"
+      },
+      "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+      "steps": [
+        {
+          "text": "“Same chair. But say Sam doesn’t fancy a punch-up.” Gared put the knights back. “You’ve got a quiet one, Sam. You know it already.”"
+        },
+        {
+          "text": "“What does his knight want? Your pawn. So?”",
+          "expect": "d3",
+          "hint": "Give the pawn on e4 a friend: the queen’s pawn, one square, d2 to d3.",
+          "note": "If he plays knight to f6: pawn to d3, castle, and take your time."
+        },
+        {
+          "text": "“There. Nothing on fire. Mike tucks his bishop in.”",
+          "move": "Be7"
+        },
+        {
+          "text": "“And you go indoors.”",
+          "expect": "O-O",
+          "hint": "Castle: click the king on e1, then g1."
+        },
+        {
+          "text": "“Him too. That’s a whole afternoon’s chess, that is. Nobody’s ever lost a friend over it.”",
+          "move": "O-O"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "“What’s the other chair?” said Sam."
+    },
+    {
+      "type": "text",
+      "text": "Gared scratched his jaw. He looked at the clock over the cooker, and then he took his watch off and put it in his shirt pocket. “How long have you got?”"
+    }
+  ],
+  "next": "full_game"
+}

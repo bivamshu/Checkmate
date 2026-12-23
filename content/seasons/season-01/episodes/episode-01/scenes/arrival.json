@@ -5,33 +5,31 @@
   "beats": [
     {
       "type": "text",
-      "text": "Sam knew the sound of his father's car. He knew the sound of the door after it, and what kind of evening it would be from how hard it closed."
+      "text": "Tires on gravel. A car door. Then the clink of the bag being set down on the hood, which meant he had stopped on the way home."
     },
     {
       "type": "text",
-      "text": "Tonight he was over the back fence before the keys hit the table."
+      "text": "Sam already had one shoe on. By the time the keys scratched at the front door he was over the back fence, tying the other one in the alley."
     },
     {
       "type": "text",
-      "text": "Mike's house was four streets away. Sam had never needed a reason to turn up there, and nobody had ever asked him for one."
+      "text": "Four streets. He ran the first two and walked the last two, so that he wouldn’t be out of breath when somebody asked."
     },
     {
       "type": "text",
-      "speaker": "mike",
-      "text": "Hey. It's open. You okay?"
+      "text": "“It’s open!” Mike yelled, before Sam had knocked. Then he came around the corner in odd socks and saw him. “Hey. You okay?”"
     },
     {
       "type": "choice",
       "options": [
         {
-          "text": "Yeah. Just bored.",
+          "text": "“Yeah. Just bored.”",
           "set": {
             "s01e01.door": "hide"
-          },
-          "affinity": {}
+          }
         },
         {
-          "text": "Can I stay here for a bit?",
+          "text": "“Can I stay here for a bit?”",
           "set": {
             "s01e01.door": "ask"
           },
@@ -40,7 +38,7 @@
           }
         },
         {
-          "text": "My dad's home early.",
+          "text": "“My dad’s home early.”",
           "set": {
             "s01e01.door": "tell"
           },
@@ -52,39 +50,36 @@
     },
     {
       "type": "text",
-      "text": "Mike looked at him a second longer than usual, and let it go.",
       "if": {
         "s01e01.door": "hide"
-      }
+      },
+      "text": "Mike looked at the untied lace, and at the grass stains on Sam’s knee. “Cool,” he said. “Bored’s good. We’ve got loads of bored.”"
     },
     {
       "type": "text",
-      "speaker": "mike",
-      "text": "You don't have to ask. You know that, right?",
       "if": {
         "s01e01.door": "ask"
-      }
+      },
+      "text": "“You say that every time,” Mike said, “like one day I’m going to check a list.”"
     },
     {
       "type": "text",
-      "text": "Mike didn't say anything. He just opened the door wider.",
       "if": {
         "s01e01.door": "tell"
-      }
+      },
+      "text": "Mike didn’t say anything. He reached past Sam, pushed the door shut, and turned the lock."
     },
     {
       "type": "text",
-      "speaker": "mike",
-      "text": "Come on, I'm playing my dad. I'm losing, but, like, in an interesting way."
+      "text": "“Come on. I’m playing my dad. I’m losing, but, like, in an interesting way.”"
     },
     {
       "type": "text",
-      "text": "Gared was at the kitchen table with a chessboard in front of him and a mug going cold beside it. He pushed out a third chair with his foot."
+      "text": "There was a chessboard on the kitchen table, between the salt and a pile of unopened post. Gared sat behind the white pieces with a mug going cold at his elbow. He didn’t get up. He hooked a third chair with his foot and slid it out."
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "Sam. There's soup on the stove. Sit where you can see."
+      "text": "“Soup’s on the stove, Sam,” he said. “Sit on this side. You’ll see better.”"
     }
   ],
   "next": "watching"

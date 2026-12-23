@@ -3,6 +3,8 @@ import { ChessMatch } from '../../core/chess/ChessMatch'
 import type { MoveInput } from '../../core/chess/types'
 import type { BoardBeat } from '../../core/story/types'
 import { Board } from '../board/Board'
+import { Prose } from './Prose'
+import { PlayerBar } from '../board/PlayerBar'
 
 const MOVE_DELAY_MS = 500
 
@@ -53,13 +55,27 @@ export function BoardScene({ beat, nameOf, onDone }: BoardSceneProps) {
     else setWrong(true)
   }
 
+  const pieces = beat.online ? 'flat' : 'classic'
+  const bar = (color: 'w' | 'b') =>
+    beat.players && <PlayerBar match={match} color={color} name={nameOf(beat.players[color])} pieces={pieces} />
+
   return (
     <div className="table">
-      <Board match={match} orientation="w" interactive={step.expect ? match.turn : 'none'} onMove={tryMove} />
+      <div className="board-col">
+        {bar('b')}
+        <Board
+          match={match}
+          orientation="w"
+          interactive={step.expect ? match.turn : 'none'}
+          onMove={tryMove}
+          pieces={pieces}
+        />
+        {bar('w')}
+      </div>
       <aside className="panel">
         <p className="beat" aria-live="polite">
           {step.speaker && <strong className="speaker">{nameOf(step.speaker)}</strong>}
-          {step.text}
+          <Prose text={step.text} />
         </p>
         {step.expect && (
           <p className="your-move" role="status">

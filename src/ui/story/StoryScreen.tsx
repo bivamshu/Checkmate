@@ -4,10 +4,12 @@ import type { EpisodeManifest } from '../../core/content/types'
 import { STOCKFISH_LEVELS } from '../../core/engine/StockfishOpponent'
 import type { SaveStore } from '../../core/save/SaveStore'
 import { readSave, updateSave } from '../../core/save/updateSave'
-import { advance, applyToSave, begin, choose, currentBeat, finishMatch, type StoryState } from '../../core/story/runtime'
+import { advance, applyToSave, begin, choose, currentBeat, finishMatch, onlineName, onlineRating, type StoryState } from '../../core/story/runtime'
 import type { MatchBeat, MatchResult, Story, World } from '../../core/story/types'
+import { OnlineFrame } from '../online/OnlineFrame'
 import { ChessGame } from '../play/ChessGame'
 import { BoardScene, Notes } from './BoardScene'
+import { Prose } from './Prose'
 import './StoryScreen.css'
 
 interface Line {
@@ -61,7 +63,7 @@ export function StoryScreen({ episode, story, world, store, onExit }: StoryScree
   const renderLine = (line: Line) => (
     <>
       {line.speaker && <strong className="speaker">{world.characters[line.speaker]}</strong>}
-      {line.text}
+      <Prose text={line.text} />
     </>
   )
 
@@ -86,45 +88,72 @@ export function StoryScreen({ episode, story, world, store, onExit }: StoryScree
   )
 
   if (beat.type === 'board') {
+    const scene = (
+      <BoardScene
+        key={beatKey}
+        beat={beat}
+        nameOf={(id) => world.characters[id]}
+        onDone={() => go(advance(story, state))}
+      />
+    )
     return (
       <>
         {place}
         {noticeLine}
-        <BoardScene
-          key={beatKey}
-          beat={beat}
-          nameOf={(id) => world.characters[id]}
-          onDone={() => go(advance(story, state))}
-        />
+        {beat.online ? <OnlineFrame site={world.onlineSite} mode="Puzzles">{scene}</OnlineFrame> : scene}
       </>
     )
   }
 
   if (beat.type === 'match') {
-    const name = world.characters[beat.opponent]
+    const rating = onlineRating(state)
+    const game = (
+      <ChessGame
+        key={beatKey}
+        level={STOCKFISH_LEVELS.find((l) => l.id === beat.level)!}
+        human={beat.playerColor}
+        playerName={beat.online ? onlineName(state) : undefined}
+        opponentName={world.characters[beat.opponent]}
+        book={beat.book}
+        online={beat.online && { minutes: beat.online.minutes, playerRating: rating, opponentRating: beat.online.rating }}
+        eventName={episode.title}
+        allowUndo={false}
+        settings={beat.notes && <Notes notes={beat.notes} />}
+        onRecord={
+          replay
+            ? undefined
+            : (record) => updateSave(store, (s) => void s.career.games.push({ ...record, episodeId: episode.id }))
+        }
+        afterGame={(outcome) => {
+          const next = finishMatch(story, state, resultFor(beat, outcome))
+          const change = onlineRating(next) - rating
+          return (
+            <>
+              {beat.online && (
+                <p className="rating-change">
+                  Rating: {onlineRating(next)} ({change < 0 ? '−' : '+'}
+                  {Math.abs(change)})
+                </p>
+              )}
+              <button className="primary" autoFocus onClick={() => go(next)}>
+                Continue
+              </button>
+            </>
+          )
+        }}
+      />
+    )
     return (
       <>
         {place}
         {noticeLine}
-        <ChessGame
-          key={beatKey}
-          level={STOCKFISH_LEVELS.find((l) => l.id === beat.level)!}
-          human={beat.playerColor}
-          opponentName={name}
-          eventName={episode.title}
-          allowUndo={false}
-          settings={beat.notes && <Notes notes={beat.notes} />}
-          onRecord={
-            replay
-              ? undefined
-              : (game) => updateSave(store, (s) => void s.career.games.push({ ...game, episodeId: episode.id }))
-          }
-          afterGame={(outcome) => (
-            <button className="primary" autoFocus onClick={() => go(finishMatch(story, state, resultFor(beat, outcome)))}>
-              Continue
-            </button>
-          )}
-        />
+        {beat.online ? (
+          <OnlineFrame site={world.onlineSite} mode={`Rapid · ${beat.online.minutes} min`}>
+            {game}
+          </OnlineFrame>
+        ) : (
+          game
+        )}
       </>
     )
   }
@@ -151,9 +180,9 @@ export function StoryScreen({ episode, story, world, store, onExit }: StoryScree
             <button
               key={`${beatKey}:${i}`}
               className="option"
-              onClick={() => go(choose(story, state, i), { speaker: 'sam', text: o.text })}
+              onClick={() => go(choose(story, state, i), { text: o.text })}
             >
-              {o.text}
+              <Prose text={o.text} />
             </button>
           ))
         )}

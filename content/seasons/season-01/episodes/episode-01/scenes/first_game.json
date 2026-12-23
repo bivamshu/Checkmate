@@ -5,28 +5,25 @@
   "beats": [
     {
       "type": "text",
-      "text": "Gared picked up his cold mug and carried it to the sink."
+      "text": "Gared carried the mug to the sink. “Now a real one,” he said over the water. “I won’t say a word.”"
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "Now play a real one. I'm not going to say a word."
+      "text": "“He’s going to say so many words,” said Mike."
     },
     {
       "type": "text",
-      "speaker": "mike",
-      "text": "He's going to say so many words."
+      "text": "“Not one.”"
     },
     {
       "type": "text",
-      "speaker": "gared",
-      "text": "Not one. You're on your own, Sam. That's the point of it."
+      "text": "Mike put the last pawn on its square and cracked his knuckles, or tried to. Only one of them went."
     },
     {
       "type": "choice",
       "options": [
         {
-          "text": "Don't go easy on me.",
+          "text": "“Don’t go easy on me.”",
           "set": {
             "s01e01.ready": "bold"
           },
@@ -35,14 +32,13 @@
           }
         },
         {
-          "text": "I'm going to forget all of it.",
+          "text": "“I’m going to forget all of it.”",
           "set": {
             "s01e01.ready": "nervous"
-          },
-          "affinity": {}
+          }
         },
         {
-          "text": "What does he want. What does he want.",
+          "text": "“What does he want,” Sam said under his breath. “What does he want.”",
           "set": {
             "s01e01.ready": "focused"
           },
@@ -54,44 +50,42 @@
     },
     {
       "type": "text",
-      "speaker": "mike",
-      "text": "I lost to a guy with no queen today. I'm not going easy on anybody.",
       "if": {
         "s01e01.ready": "bold"
-      }
+      },
+      "text": "“I just got beaten by a man with no queen,” said Mike. “I’ve got no easy left.”"
     },
     {
       "type": "text",
-      "speaker": "mike",
-      "text": "I forget it every time. You just forget a bit less.",
       "if": {
         "s01e01.ready": "nervous"
-      }
+      },
+      "text": "“I forget it every time,” said Mike. “You just forget it a bit slower.”"
     },
     {
       "type": "text",
-      "text": "At the sink, with his back to them, Gared smiled.",
       "if": {
         "s01e01.ready": "focused"
-      }
+      },
+      "text": "At the sink the washing-up stopped for a second, and then went on."
     },
     {
       "type": "text",
-      "text": "Mike set up the pieces. Nobody told Sam where to put his hand."
+      "text": "Sam’s hand went out over the white pieces and stayed there. Nobody told it where to go."
     },
     {
       "type": "match",
       "opponent": "mike",
       "level": "medium",
       "playerColor": "w",
+      "flag": "s01e01.mike_game",
       "notes": [
         "Take the centre.",
         "Bring out knights and bishops first. Leave the queen at home.",
         "Castle early.",
         "Ask what their last move wants.",
         "Get every piece into the game before you attack."
-      ],
-      "flag": "s01e01.mike_game"
+      ]
     }
   ],
   "next": "after"

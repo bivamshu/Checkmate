@@ -30,6 +30,8 @@ function checkBeat(src: string, raw: unknown): Beat {
     }
     case 'board': {
       req(src, raw, 'fen', optional(str), 'a FEN string')
+      req(src, raw, 'players', optional((v) => isObj(v) && str(v.w) && str(v.b)), 'an object with "w" and "b" character ids')
+      req(src, raw, 'online', optional((v) => typeof v === 'boolean'), 'true or false')
       const steps = req<unknown[]>(src, raw, 'steps', (v) => Array.isArray(v) && v.length > 0, 'a non-empty array')
       let game: ChessMatch
       try {
@@ -58,6 +60,17 @@ function checkBeat(src: string, raw: unknown): Beat {
       req(src, raw, 'playerColor', (v) => v === 'w' || v === 'b', '"w" or "b"')
       req(src, raw, 'flag', str, 'a flag name')
       req(src, raw, 'notes', optional(strArr), 'an array of strings')
+      req(
+        src, raw, 'online',
+        optional((v) => isObj(v) && Number.isInteger(v.rating) && Number(v.minutes) > 0),
+        'an object with "rating" and "minutes"',
+      )
+      for (const line of req<string[] | undefined>(src, raw, 'book', optional(strArr), 'an array of move lines') ?? []) {
+        const game = new ChessMatch()
+        for (const san of line.split(' ')) {
+          if (game.moveSan(san)?.san !== san) throw new ContentError(`${src}: "${san}" is not legal in book line "${line}"`)
+        }
+      }
       break
     default:
       throw new ContentError(`${src}: unknown beat type "${String(raw.type)}"`)
@@ -82,6 +95,7 @@ export function parseWorld(src: string, raw: unknown): World {
   return {
     characters: req(src, raw, 'characters', recordOf(str), 'an object of names'),
     locations: req(src, raw, 'locations', recordOf(str), 'an object of names'),
+    onlineSite: req(src, raw, 'onlineSite', str, 'a non-empty string'),
   }
 }
 
@@ -106,7 +120,7 @@ export function buildStory(ep: EpisodeManifest, list: Scene[], world: World): St
       const cast: string[] = []
       if (b.type === 'match') cast.push(b.opponent)
       else if (b.type === 'choice') cast.push(...b.options.flatMap((o) => Object.keys(o.affinity ?? {})))
-      else if (b.type === 'board') cast.push(...b.steps.flatMap((st) => st.speaker ?? []))
+      else if (b.type === 'board') cast.push(...b.steps.flatMap((st) => st.speaker ?? []), ...Object.values(b.players ?? {}))
       else if (b.speaker) cast.push(b.speaker)
       for (const c of cast) if (!ep.characters.includes(c)) fail(`scene "${s.id}" uses unlisted character "${c}"`)
     }

@@ -1,0 +1,109 @@
+{
+  "schema": 1,
+  "id": "saturday",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "text": "“You look terrible,” said Mike happily. He had the door open and the board under his arm, and half a toasted cheese sandwich in his mouth. “I’ve been *studying*.”"
+    },
+    {
+      "type": "text",
+      "text": "“He’s watched a video,” Gared called from the kitchen."
+    },
+    {
+      "type": "text",
+      "text": "“I’ve watched a video *twice*.” Mike pulled Sam in by the sleeve, sat him behind the black pieces, and put the other half of the sandwich in front of him without mentioning it. “Okay. Just play normal. Do what you’d do.”"
+    },
+    {
+      "type": "board",
+      "players": {
+        "w": "mike",
+        "b": "sam"
+      },
+      "steps": [
+        {
+          "text": "Mike’s pawn went out. He was bouncing one knee under the table, and all the pieces were shivering.",
+          "move": "e4"
+        },
+        {
+          "text": "Sam put his in the way. So far, so Gared.",
+          "move": "e5"
+        },
+        {
+          "text": "Knight. “Normal,” said Mike. “Totally normal.”",
+          "move": "Nf3"
+        },
+        {
+          "text": "Sam covered his pawn. One move, two jobs.",
+          "move": "Nc6"
+        },
+        {
+          "text": "The bishop slid out and pointed at the soft pawn beside Sam’s king.",
+          "move": "Bc4"
+        },
+        {
+          "text": "Sam brought out his other knight. Everybody up.",
+          "move": "Nf6"
+        },
+        {
+          "text": "Mike picked up a knight he’d already moved. Sam opened his mouth to say so, and then saw what it was looking at. The same pawn. Two of them on it now.",
+          "move": "Ng5"
+        },
+        {
+          "text": "He shoved a pawn out to block the bishop. It was the right move. He saw Gared, at the stove, stop stirring.",
+          "move": "d5"
+        },
+        {
+          "text": "Mike took it. “Now you take back,” he said. He was trying to sound as if he didn’t care either way.",
+          "move": "exd5"
+        },
+        {
+          "text": "Sam took back. Mike made a noise like a kettle.",
+          "move": "Nxd5"
+        },
+        {
+          "text": "And the knight went in. It sat down between Sam’s queen and Sam’s rook, right in the king’s lap.",
+          "move": "Nxf7"
+        },
+        {
+          "text": "It was a fork, so there was nothing to do but take the thing. His king came out of its house and into the road.",
+          "move": "Kxf7"
+        },
+        {
+          "text": "“Check,” said Mike, “*and* I’m looking at your horse.”",
+          "move": "Qf3+"
+        },
+        {
+          "text": "If the king ran home, the horse was gone. So the king stayed and held its hand. It stood out in the middle of the board, in its socks, with the whole street looking at it.",
+          "move": "Ke6"
+        },
+        {
+          "text": "Another one got out of bed and came to see. Sam looked for somewhere to go. He looked for quite a while.",
+          "move": "Nc3"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "It took Mike nine more moves. He narrated all of them."
+    },
+    {
+      "type": "text",
+      "text": "“It’s called the Fried Liver,” he said. “That’s its real name. I didn’t make that up. Dad, tell him I didn’t make that up.”"
+    },
+    {
+      "type": "text",
+      "text": "“He didn’t make it up.” Gared turned off the gas and wiped his hands. “Four hundred years old, and still ruining people’s breakfast. Shift over. What do you do when he hasn’t seen the video?”"
+    },
+    {
+      "type": "text",
+      "text": "Mike’s knee stopped bouncing."
+    },
+    {
+      "type": "text",
+      "text": "“Thought so,” said Gared, and pulled up the chair."
+    }
+  ],
+  "next": "italian"
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "id": "game_three",
+  "location": "sams-bedroom",
+  "beats": [
+    {
+      "type": "text",
+      "if": {
+        "s01e02.online2": "win"
+      },
+      "text": "He’d won that with the black pieces, moving second, answering everything. She’d set three traps. He had stepped around every one, like the stairs."
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.online2": "loss"
+      },
+      "text": "She’d set trap after trap, and he had seen them coming, one after another, and stepped around them, and stepped around them, until he’d stepped all the way back to the edge of the board."
+    },
+    {
+      "type": "text",
+      "if": {
+        "s01e02.online2": "draw"
+      },
+      "text": "She’d set trap after trap and he’d stepped around them all. In the end there was nobody left on the board to set one, or to step in it."
+    },
+    {
+      "type": "text",
+      "text": "He went back through it with the arrow keys. Every time she pointed something at him, his piece was gone before it could be hit. He was good at that. He clicked, and clicked. Move twelve, bishop back. Move fifteen, queen back. Move sixteen, knight back."
+    },
+    {
+      "type": "text",
+      "text": "He clicked a bit slower."
+    },
+    {
+      "type": "text",
+      "text": "Ten past midnight."
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "One more, he thought.",
+          "set": {
+            "s01e02.night": "more"
+          }
+        },
+        {
+          "text": "One more, and this time go forwards.",
+          "set": {
+            "s01e02.night": "forwards"
+          }
+        },
+        {
+          "text": "He should sleep. He pressed the button.",
+          "set": {
+            "s01e02.night": "sleep"
+          }
+        }
+      ]
+    },
+    {
+      "type": "match",
+      "opponent": "bishop-of-bin-day",
+      "level": "easy",
+      "playerColor": "w",
+      "flag": "s01e02.online3",
+      "online": {
+        "rating": 470,
+        "minutes": 10
+      }
+    }
+  ],
+  "next": "puzzles"
+}

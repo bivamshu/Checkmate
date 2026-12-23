@@ -3,9 +3,12 @@ import { ChessMatch } from '../../core/chess/ChessMatch'
 import { opposite, outcomeToPgnResult, type Color, type GameOutcome, type MoveInput } from '../../core/chess/types'
 import { StockfishOpponent, type StockfishLevel } from '../../core/engine/StockfishOpponent'
 import type { GameRecord } from '../../core/save/schema'
+import { bookMove } from '../../core/engine/book'
 import { Board } from '../board/Board'
+import { PlayerBar } from '../board/PlayerBar'
 
-const PLAYER_NAME = 'Sam'
+/** Online opponents take a believable amount of time over a move. */
+const onlineThinkMs = () => 1200 + Math.random() * 2600
 
 function describeOutcome(o: GameOutcome, human: Color): string {
   const side = (c: Color) => (c === 'w' ? 'White' : 'Black')
@@ -27,6 +30,11 @@ interface ChessGameProps {
   level: StockfishLevel
   human: Color
   opponentName: string
+  playerName?: string
+  /** Prepared opening lines the opponent follows while it can. */
+  book?: readonly string[]
+  /** Online look: ratings, clocks and flat pieces. */
+  online?: { minutes: number; playerRating: number; opponentRating: number }
   eventName: string
   allowUndo?: boolean
   /** Called once when the game ends. May return a message to show the player. */
@@ -40,13 +48,21 @@ interface ChessGameProps {
 
 /** One game against Stockfish. Give it a new `key` to start another. */
 export function ChessGame(props: ChessGameProps) {
-  const { level, human, opponentName, eventName, allowUndo = true, onRecord, settings, actions, afterGame } = props
-  const opponent = useMemo(() => new StockfishOpponent(level), [level])
+  const { level, human, opponentName, playerName = 'Sam', book, online, eventName } = props
+  const { allowUndo = true, onRecord, settings, actions, afterGame } = props
+  const isOnline = !!online
+  const opponent = useMemo(
+    () => new StockfishOpponent(level, isOnline ? { minThinkMs: onlineThinkMs } : {}),
+    [level, isOnline],
+  )
   const [match] = useState(() => new ChessMatch())
   const [, setVersion] = useState(0)
   const [engineError, setEngineError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
   const [saveNotice, setSaveNotice] = useState<string | null>(null)
+  const startMs = (online?.minutes ?? 0) * 60_000
+  const [clocks, setClocks] = useState({ w: startMs, b: startMs })
+  const remaining = useRef({ w: startMs, b: startMs })
   const recorded = useRef(false)
   const rerender = useCallback(() => setVersion((v) => v + 1), [])
 
@@ -61,11 +77,14 @@ export function ChessGame(props: ChessGameProps) {
   useEffect(() => {
     if (!thinking) return
     const ctrl = new AbortController()
-    opponent
-      .chooseMove(match.fen, ctrl.signal)
-      .then((mv) => {
+    const prepared = book && bookMove(book, match.history.map((m) => m.san))
+    const play = prepared
+      ? new Promise((resolve) => setTimeout(resolve, 600)).then(() => () => match.moveSan(prepared))
+      : opponent.chooseMove(match.fen, ctrl.signal).then((mv) => () => match.move(mv))
+    play
+      .then((makeMove) => {
         if (ctrl.signal.aborted) return
-        match.move(mv)
+        makeMove()
         rerender()
       })
       .catch((err) => {
@@ -75,14 +94,34 @@ export function ChessGame(props: ChessGameProps) {
       })
     return () => ctrl.abort()
     // match.history.length changes on every move/undo, re-arming the effect.
-  }, [thinking, match, opponent, rerender, match.history.length, attempt])
+  }, [thinking, match, opponent, book, rerender, match.history.length, attempt])
+
+  // Run the clock of whoever is to move, once both sides have made a move.
+  const clockRunning = isOnline && !over && !engineError && match.history.length >= 2
+  const turn = match.turn
+  useEffect(() => {
+    if (!clockRunning) return
+    const left = remaining.current
+    let last = performance.now()
+    const t = setInterval(() => {
+      const now = performance.now()
+      left[turn] = Math.max(0, left[turn] - (now - last))
+      last = now
+      if (left[turn] === 0) match.flagFall(turn)
+      setClocks({ ...left })
+    }, 200)
+    return () => {
+      clearInterval(t)
+      left[turn] = Math.max(0, left[turn] - (performance.now() - last))
+    }
+  }, [clockRunning, turn, match])
 
   // Record the finished game once.
   useEffect(() => {
     if (!over || recorded.current) return
     recorded.current = true
-    const white = human === 'w' ? PLAYER_NAME : opponentName
-    const black = human === 'b' ? PLAYER_NAME : opponentName
+    const white = human === 'w' ? playerName : opponentName
+    const black = human === 'b' ? playerName : opponentName
     const playedAt = new Date().toISOString()
     const notice = onRecord?.({
       id: crypto.randomUUID(),
@@ -95,7 +134,7 @@ export function ChessGame(props: ChessGameProps) {
     // Runs once per finished game, reporting the result of the storage write.
     // oxlint-disable-next-line react/set-state-in-effect
     if (notice) setSaveNotice(notice)
-  }, [over, outcome, match, human, opponentName, eventName, onRecord])
+  }, [over, outcome, match, human, playerName, opponentName, eventName, onRecord])
 
   function handleMove(mv: MoveInput) {
     if (match.move(mv)) rerender()
@@ -128,9 +167,30 @@ export function ChessGame(props: ChessGameProps) {
   else if (thinking) status = `${opponentName} is thinking…`
   else status = match.inCheck ? 'Your move. You are in check!' : 'Your move.'
 
+  const bar = (color: Color) => (
+    <PlayerBar
+      match={match}
+      color={color}
+      name={color === human ? playerName : opponentName}
+      rating={color === human ? online?.playerRating : online?.opponentRating}
+      clockMs={online && clocks[color]}
+      pieces={isOnline ? 'flat' : 'classic'}
+    />
+  )
+
   return (
     <div className="table">
-      <Board match={match} orientation={human} interactive={over || thinking ? 'none' : human} onMove={handleMove} />
+      <div className="board-col">
+        {bar(opposite(human))}
+        <Board
+          match={match}
+          orientation={human}
+          interactive={over || thinking ? 'none' : human}
+          onMove={handleMove}
+          pieces={isOnline ? 'flat' : 'classic'}
+        />
+        {bar(human)}
+      </div>
 
       <aside className="panel">
         <p className={`status ${over ? 'final' : ''}`} role="status" aria-live="polite">
