@@ -4,12 +4,19 @@
   "season": "season-01",
   "number": 1,
   "title": "The Beginning",
-  "synopsis": "At Mike's house, Gared sets up a board and teaches two boys a game. Sam loses his first game, and can't stop thinking about it.",
+  "synopsis": "Sam goes to Mike's house to get away from his own. Mike's dad, Gared, is teaching Mike chess, and Sam finds out how much of the game he has never seen.",
   "status": "in-development",
   "requires": [],
-  "entryPoint": "scene_001",
+  "entryPoint": "arrival",
   "completionEvent": "s01e01_completed",
-  "characters": ["sam", "mike", "gared"],
-  "locations": ["mikes-house", "sams-bedroom", "chess-club"],
-  "contentVersion": 1
+  "characters": [
+    "sam",
+    "mike",
+    "gared"
+  ],
+  "locations": [
+    "mikes-house",
+    "walk-home"
+  ],
+  "contentVersion": 2
 }

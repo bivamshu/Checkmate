@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "id": "after",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "text": "Sam looked at his king for a while. Then he laid it down on its side, the way he'd seen Gared do once, and held out his hand.",
+      "if": {
+        "s01e01.mike_game": "loss"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "Good game. No, seriously. You had me worried for a bit.",
+      "if": {
+        "s01e01.mike_game": "loss"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Mike stared at the board. Then at Sam. Then at his dad, who was drying the same mug he'd been drying for ten minutes.",
+      "if": {
+        "s01e01.mike_game": "win"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "Nope. No. Again. Right now.",
+      "if": {
+        "s01e01.mike_game": "win"
+      }
+    },
+    {
+      "type": "text",
+      "text": "They played again. This time Mike stopped talking, and leaned in, and didn't miss anything. It took him twenty moves. Sam saw the fork one move too late.",
+      "if": {
+        "s01e01.mike_game": "win"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Neither of them could finish it. They looked at each other across a nearly empty board.",
+      "if": {
+        "s01e01.mike_game": "draw"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "A draw doesn't count. One more.",
+      "if": {
+        "s01e01.mike_game": "draw"
+      }
+    },
+    {
+      "type": "text",
+      "text": "The next one counted. Mike set something up on the side of the board Sam wasn't watching, and by the time Sam asked what he wanted, he already had it.",
+      "if": {
+        "s01e01.mike_game": "draw"
+      }
+    },
+    {
+      "type": "text",
+      "text": "He had lost. He waited for the feeling that usually came with getting something wrong, the one that sat in his stomach and listened for footsteps."
+    },
+    {
+      "type": "text",
+      "text": "It didn't come. Nobody was angry. Mike was already putting the pieces back, and Gared had sat down again."
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "What did you learn?"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "I stopped asking what he wanted.",
+          "set": {
+            "s01e01.lesson": "threat"
+          },
+          "affinity": {
+            "gared": 10
+          }
+        },
+        {
+          "text": "I want to know how he did that.",
+          "set": {
+            "s01e01.lesson": "curious"
+          },
+          "affinity": {
+            "gared": 5,
+            "mike": 5
+          }
+        },
+        {
+          "text": "That I'm bad at this.",
+          "set": {
+            "s01e01.lesson": "hard"
+          },
+          "affinity": {}
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Everyone does. The good ones notice when they stopped.",
+      "if": {
+        "s01e01.lesson": "threat"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Then ask him. He'll be unbearable about it, but he'll show you.",
+      "if": {
+        "s01e01.lesson": "curious"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "You're new at this. That's a different thing, and it goes away.",
+      "if": {
+        "s01e01.lesson": "hard"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "sam",
+      "text": "Can I come back tomorrow?"
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "The board's always out. So is the chair."
+    },
+    {
+      "type": "text",
+      "text": "He said it to the chessmen, not to Sam, as if it was a thing about chess."
+    }
+  ],
+  "next": "walk_home"
+}

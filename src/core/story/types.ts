@@ -26,16 +26,24 @@ export interface ChoiceBeat extends BeatBase {
   options: ChoiceOption[]
 }
 
-/** One position, one move to find. */
-export interface LessonBeat extends BeatBase {
-  type: 'lesson'
-  speaker: string
+export interface BoardStep {
+  speaker?: string
   text: string
-  fen: string
-  /** Accepted moves in SAN; the first is the one demonstrated by "Show me". */
-  accept: string[]
-  hint: string
-  success: string
+  /** SAN move that plays itself when the step appears. */
+  move?: string
+  /** SAN move the player has to make to go on. Needs a `hint`. */
+  expect?: string
+  hint?: string
+  /** Lesson added to the "What Gared taught you" list. */
+  note?: string
+}
+
+/** A scripted game or position, told one step at a time. */
+export interface BoardBeat extends BeatBase {
+  type: 'board'
+  /** Starting position; the normal one if omitted. */
+  fen?: string
+  steps: BoardStep[]
 }
 
 /** A full game. Stores 'win' | 'loss' | 'draw' in `flag`. */
@@ -45,10 +53,12 @@ export interface MatchBeat extends BeatBase {
   /** Stockfish level id. */
   level: string
   playerColor: 'w' | 'b'
+  /** Lessons listed beside the board as a reminder. */
+  notes?: string[]
   flag: string
 }
 
-export type Beat = TextBeat | ChoiceBeat | LessonBeat | MatchBeat
+export type Beat = TextBeat | ChoiceBeat | BoardBeat | MatchBeat
 export type MatchResult = 'win' | 'loss' | 'draw'
 
 export interface Scene {

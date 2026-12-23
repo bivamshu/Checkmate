@@ -7,7 +7,7 @@ import { readSave, updateSave } from '../../core/save/updateSave'
 import { advance, applyToSave, begin, choose, currentBeat, finishMatch, type StoryState } from '../../core/story/runtime'
 import type { MatchBeat, MatchResult, Story, World } from '../../core/story/types'
 import { ChessGame } from '../play/ChessGame'
-import { Lesson } from './Lesson'
+import { BoardScene, Notes } from './BoardScene'
 import './StoryScreen.css'
 
 interface Line {
@@ -85,15 +85,15 @@ export function StoryScreen({ episode, story, world, store, onExit }: StoryScree
     </p>
   )
 
-  if (beat.type === 'lesson') {
+  if (beat.type === 'board') {
     return (
       <>
         {place}
         {noticeLine}
-        <Lesson
+        <BoardScene
           key={beatKey}
           beat={beat}
-          speakerName={world.characters[beat.speaker]}
+          nameOf={(id) => world.characters[id]}
           onDone={() => go(advance(story, state))}
         />
       </>
@@ -113,6 +113,7 @@ export function StoryScreen({ episode, story, world, store, onExit }: StoryScree
           opponentName={name}
           eventName={episode.title}
           allowUndo={false}
+          settings={beat.notes && <Notes notes={beat.notes} />}
           onRecord={
             replay
               ? undefined

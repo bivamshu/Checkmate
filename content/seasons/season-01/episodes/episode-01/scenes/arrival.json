@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "id": "arrival",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "text": "Sam knew the sound of his father's car. He knew the sound of the door after it, and what kind of evening it would be from how hard it closed."
+    },
+    {
+      "type": "text",
+      "text": "Tonight he was over the back fence before the keys hit the table."
+    },
+    {
+      "type": "text",
+      "text": "Mike's house was four streets away. Sam had never needed a reason to turn up there, and nobody had ever asked him for one."
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "Hey. It's open. You okay?"
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Yeah. Just bored.",
+          "set": {
+            "s01e01.door": "hide"
+          },
+          "affinity": {}
+        },
+        {
+          "text": "Can I stay here for a bit?",
+          "set": {
+            "s01e01.door": "ask"
+          },
+          "affinity": {
+            "mike": 5
+          }
+        },
+        {
+          "text": "My dad's home early.",
+          "set": {
+            "s01e01.door": "tell"
+          },
+          "affinity": {
+            "mike": 10
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Mike looked at him a second longer than usual, and let it go.",
+      "if": {
+        "s01e01.door": "hide"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "You don't have to ask. You know that, right?",
+      "if": {
+        "s01e01.door": "ask"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Mike didn't say anything. He just opened the door wider.",
+      "if": {
+        "s01e01.door": "tell"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "Come on, I'm playing my dad. I'm losing, but, like, in an interesting way."
+    },
+    {
+      "type": "text",
+      "text": "Gared was at the kitchen table with a chessboard in front of him and a mug going cold beside it. He pushed out a third chair with his foot."
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Sam. There's soup on the stove. Sit where you can see."
+    }
+  ],
+  "next": "watching"
+}

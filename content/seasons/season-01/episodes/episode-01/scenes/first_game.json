@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "id": "first_game",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "text": "Gared picked up his cold mug and carried it to the sink."
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Now play a real one. I'm not going to say a word."
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "He's going to say so many words."
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Not one. You're on your own, Sam. That's the point of it."
+    },
+    {
+      "type": "choice",
+      "options": [
+        {
+          "text": "Don't go easy on me.",
+          "set": {
+            "s01e01.ready": "bold"
+          },
+          "affinity": {
+            "mike": 5
+          }
+        },
+        {
+          "text": "I'm going to forget all of it.",
+          "set": {
+            "s01e01.ready": "nervous"
+          },
+          "affinity": {}
+        },
+        {
+          "text": "What does he want. What does he want.",
+          "set": {
+            "s01e01.ready": "focused"
+          },
+          "affinity": {
+            "gared": 5
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "I lost to a guy with no queen today. I'm not going easy on anybody.",
+      "if": {
+        "s01e01.ready": "bold"
+      }
+    },
+    {
+      "type": "text",
+      "speaker": "mike",
+      "text": "I forget it every time. You just forget a bit less.",
+      "if": {
+        "s01e01.ready": "nervous"
+      }
+    },
+    {
+      "type": "text",
+      "text": "At the sink, with his back to them, Gared smiled.",
+      "if": {
+        "s01e01.ready": "focused"
+      }
+    },
+    {
+      "type": "text",
+      "text": "Mike set up the pieces. Nobody told Sam where to put his hand."
+    },
+    {
+      "type": "match",
+      "opponent": "mike",
+      "level": "medium",
+      "playerColor": "w",
+      "notes": [
+        "Take the centre.",
+        "Bring out knights and bishops first. Leave the queen at home.",
+        "Castle early.",
+        "Ask what their last move wants.",
+        "Get every piece into the game before you attack."
+      ],
+      "flag": "s01e01.mike_game"
+    }
+  ],
+  "next": "after"
+}

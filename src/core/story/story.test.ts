@@ -64,8 +64,11 @@ describe('story runtime', () => {
 
   it('rejects broken content', () => {
     expect(() => scene('x', [{ type: 'dance' }])).toThrow(/unknown beat type/)
-    const lesson = { type: 'lesson', speaker: 'gared', text: 't', hint: 'h', success: 's', fen: '4k3/8/8/8/8/8/8/R3K3 w - - 0 1' }
-    expect(() => scene('x', [{ ...lesson, accept: ['Qa8'] }])).toThrow(/not legal/)
+    const board = (...steps: unknown[]) => () => scene('x', [{ type: 'board', steps }])
+    expect(board({ text: 't', move: 'e4' }, { text: 't', move: 'e5' })).not.toThrow()
+    expect(board({ text: 't', move: 'e4' }, { text: 't', move: 'e4' })).toThrow(/step 1: "e4" is not legal/)
+    expect(board({ text: 't', expect: 'e4' }, { text: 't' })).toThrow(/"hint"/)
+    expect(board({ text: 't', expect: 'e4', hint: 'h' })).toThrow(/last step/)
     expect(() => buildStory(ep, [scene('a', [], 'zzz')], world)).toThrow(/unknown scene/)
     expect(() => buildStory(ep, [scene('a', [{ type: 'text', speaker: 'bob', text: 'x' }])], world)).toThrow(/unlisted character/)
   })

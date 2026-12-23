@@ -50,10 +50,10 @@ function step(story: Story, state: StoryState): StoryState {
   return settle(story, { ...state, position: { ...state.position, beat: state.position.beat + 1 } })
 }
 
-/** Continues past a text or lesson beat. */
+/** Continues past a text or board beat. */
 export function advance(story: Story, state: StoryState): StoryState {
   const b = currentBeat(story, state)
-  return b?.type === 'text' || b?.type === 'lesson' ? step(story, state) : state
+  return b?.type === 'text' || b?.type === 'board' ? step(story, state) : state
 }
 
 export function choose(story: Story, state: StoryState, index: number): StoryState {

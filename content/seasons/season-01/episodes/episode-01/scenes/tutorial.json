@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "id": "tutorial",
+  "location": "mikes-house",
+  "beats": [
+    {
+      "type": "text",
+      "text": "Mike turned the board so the white pieces faced Sam. Gared stood behind neither of them, halfway down the table, where he could see both sides."
+    },
+    {
+      "type": "board",
+      "steps": [
+        {
+          "speaker": "gared",
+          "text": "First thing. The four squares in the middle. A piece that stands there can go anywhere. So put a pawn there before he does. Sam, king's pawn, two squares.",
+          "expect": "e4",
+          "hint": "The pawn in front of your king. Push it two squares, from e2 to e4.",
+          "note": "Take the centre."
+        },
+        {
+          "speaker": "gared",
+          "text": "Now look what else it did. Your queen and your bishop can both see daylight. Mike, don't let him have the middle for free. Same move.",
+          "move": "e5"
+        },
+        {
+          "speaker": "mike",
+          "text": "Can he bring his queen out now? I always want to bring my queen out."
+        },
+        {
+          "speaker": "gared",
+          "text": "I know you do. And then everyone chases her, and gets their pieces out while you run. Second thing: knights and bishops first. The queen stays home. Sam, bring a knight out, towards the middle, and make it threaten something.",
+          "expect": "Nf3",
+          "hint": "The knight next to your king's bishop, on g1. Jump to f3, where it attacks his pawn on e5.",
+          "note": "Bring out knights and bishops first. Leave the queen at home."
+        },
+        {
+          "speaker": "gared",
+          "text": "See? It came out and it asked a question. Mike, your pawn's in trouble. Defend it, and bring something out while you do it. One move, two jobs.",
+          "move": "Nc6"
+        },
+        {
+          "speaker": "gared",
+          "text": "Now a bishop, Sam. Put it on the long diagonal that points at f7, next to his king. That pawn is the softest spot he has. Only the king guards it.",
+          "expect": "Bc4",
+          "hint": "The bishop on f1. Slide it out to c4."
+        },
+        {
+          "speaker": "gared",
+          "text": "Mike, the same. Notice that nobody has moved a piece twice. Every move, somebody new wakes up.",
+          "move": "Bc5"
+        },
+        {
+          "speaker": "gared",
+          "text": "Sam, your pawn on e4 is standing alone. Give it a friend. A small step with the queen's pawn, and your other bishop can get out too.",
+          "expect": "d3",
+          "hint": "The pawn in front of your queen. Just one square, from d2 to d3."
+        },
+        {
+          "speaker": "gared",
+          "text": "Solid. Mike, other knight. Look at his centre while you do it.",
+          "move": "Nf6"
+        },
+        {
+          "speaker": "gared",
+          "text": "Third thing. Your king is in the middle, and the middle is where the fighting will be. Get him out. King two squares towards the rook, and the rook hops over. That's castling.",
+          "expect": "O-O",
+          "hint": "Click your king on e1, then g1, two squares to the right. The rook moves by itself.",
+          "note": "Castle early."
+        },
+        {
+          "text": "The king tucked itself in behind three pawns. Sam felt his shoulders come down a little, and wasn't sure why."
+        },
+        {
+          "speaker": "gared",
+          "text": "Mike, open the door for your last bishop.",
+          "move": "d6"
+        },
+        {
+          "speaker": "gared",
+          "text": "Sam, who's still asleep? Your other knight. Towards the middle.",
+          "expect": "Nc3",
+          "hint": "The knight on b1. Bring it to c3."
+        },
+        {
+          "speaker": "mike",
+          "text": "Bishop here. Ha.",
+          "move": "Bg4"
+        },
+        {
+          "speaker": "gared",
+          "text": "Stop. Hands off the board, both of you. Fourth thing, and it's the one that matters most. Every time he moves, before you think about your own plan, you ask: what does he want?",
+          "note": "Ask what their last move wants."
+        },
+        {
+          "speaker": "sam",
+          "text": "It's a pin. It's what he did to you. My knight can't move or I lose my queen."
+        },
+        {
+          "speaker": "gared",
+          "text": "You saw that quickly."
+        },
+        {
+          "text": "Sam didn't say that he was used to it. Working out what someone was about to do, from across a room, before they did it. He had just never known it could be useful for anything."
+        },
+        {
+          "speaker": "gared",
+          "text": "So ask the bishop to make up its mind. Little pawn, one step.",
+          "expect": "h3",
+          "hint": "The pawn in front of your king's rook. One square, from h2 to h3, so it attacks the bishop."
+        },
+        {
+          "speaker": "mike",
+          "text": "Fine. I'm taking the knight.",
+          "move": "Bxf3"
+        },
+        {
+          "speaker": "gared",
+          "text": "Take back. And look who's allowed out now that there's a good reason for it.",
+          "expect": "Qxf3",
+          "hint": "Take the bishop on f3 with your queen."
+        },
+        {
+          "speaker": "gared",
+          "text": "Mike, your king is still in the middle. What did I say?",
+          "move": "O-O"
+        },
+        {
+          "speaker": "gared",
+          "text": "Last thing. Before you attack anybody, everybody plays. You have one piece that hasn't moved. Bring it out, Sam, and do to Mike what he just did to you.",
+          "expect": "Bg5",
+          "hint": "Your last bishop, on c1. Slide it to g5, where it pins his knight to his queen.",
+          "note": "Get every piece into the game before you attack."
+        },
+        {
+          "speaker": "mike",
+          "text": "Oh, come on."
+        },
+        {
+          "speaker": "gared",
+          "text": "There. Look at the board, Sam. Every piece is out. Your king is safe. There's nothing left between your rooks. Nobody's winning. But you're ready, and that's what an opening is for."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Sam looked. Ten minutes ago it had been a box of pieces that each did a different trick. Now they were all holding on to each other."
+    },
+    {
+      "type": "text",
+      "speaker": "gared",
+      "text": "Centre. Pieces. King. What does he want. Everybody plays. That's five things. Forget the rest for now."
+    }
+  ],
+  "next": "first_game"
+}

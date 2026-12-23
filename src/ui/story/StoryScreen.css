@@ -48,3 +48,23 @@
   font-family: var(--serif);
   font-size: 2rem;
 }
+.your-move {
+  margin: 0;
+  color: var(--accent);
+}
+.notes {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.notes h3 {
+  margin: 0 0 6px;
+  font-size: 0.9rem;
+}
+.notes ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 1.4em;
+  color: var(--muted);
+  font-size: 0.95rem;
+}

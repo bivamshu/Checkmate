@@ -2,6 +2,7 @@
   "characters": { "sam": "Sam", "mike": "Mike", "gared": "Gared" },
   "locations": {
     "mikes-house": "Mike's house",
+    "walk-home": "The walk home",
     "sams-bedroom": "Sam's bedroom",
     "chess-club": "The chess club"
   }
