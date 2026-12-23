@@ -16,6 +16,8 @@ export type LoadResult =
 /**
  * One save slot with a backup of the previous good write.
  * If the main entry is corrupt (e.g. an interrupted write), loading falls back to the backup.
+ * Entries this build cannot read (corrupt, or from a newer version) are never overwritten:
+ * save() first copies them to a separate `.unreadable.` key.
  */
 export class SaveStore {
   private readonly storage: KeyValueStorage
@@ -54,9 +56,31 @@ export class SaveStore {
   save(data: SaveData, now = new Date()): SaveData {
     const stamped = { ...data, updatedAt: now.toISOString() }
     const prev = this.storage.getItem(this.key)
-    if (prev !== null) this.storage.setItem(this.backupKey, prev)
+    if (prev !== null) {
+      if (this.isReadable(prev)) {
+        const bak = this.storage.getItem(this.backupKey)
+        if (bak !== null && !this.isReadable(bak)) this.preserve(this.backupKey, bak, now)
+        this.storage.setItem(this.backupKey, prev)
+      } else {
+        // Keep the existing backup: it may be the last good save.
+        this.preserve(this.key, prev, now)
+      }
+    }
     this.storage.setItem(this.key, JSON.stringify(stamped))
     return stamped
+  }
+
+  private isReadable(raw: string): boolean {
+    try {
+      migrate(JSON.parse(raw))
+      return true
+    } catch {
+      return false
+    }
+  }
+
+  private preserve(key: string, raw: string, now: Date): void {
+    this.storage.setItem(`${key}.unreadable.${now.toISOString()}`, raw)
   }
 
   clear(): void {

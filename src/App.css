@@ -43,6 +43,12 @@
   color: var(--accent);
 }
 
+.notice {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .level {
   display: grid;
   gap: 4px;

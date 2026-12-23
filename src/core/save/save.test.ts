@@ -58,4 +58,32 @@ describe('SaveStore', () => {
       expect(r.data.career.rating).toBe(900)
     }
   })
+
+  const KEY = 'checkmate.save.main'
+  const kept = (mem: MemoryStorage) => [...mem.map].filter(([k]) => k.includes('.unreadable.')).map(([, v]) => v)
+
+  it('keeps an unreadable main and backup through repeated saves', () => {
+    const mem = new MemoryStorage()
+    const store = new SaveStore(mem)
+    const newer = JSON.stringify({ version: 99, precious: true })
+    mem.setItem(KEY, newer)
+    mem.setItem(`${KEY}.bak`, 'broken backup')
+    expect(store.load().status).toBe('error')
+    store.save(newSave())
+    store.save(newSave())
+    store.save(newSave())
+    expect(kept(mem).sort()).toEqual([newer, 'broken backup'].sort())
+    expect(store.load()).toMatchObject({ status: 'ok', recoveredFromBackup: false })
+  })
+
+  it('does not replace a good backup with a corrupt main', () => {
+    const mem = new MemoryStorage()
+    const store = new SaveStore(mem)
+    const good = JSON.stringify(newSave())
+    mem.setItem(KEY, 'broken')
+    mem.setItem(`${KEY}.bak`, good)
+    store.save(newSave())
+    expect(mem.getItem(`${KEY}.bak`)).toBe(good)
+    expect(kept(mem)).toEqual(['broken'])
+  })
 })

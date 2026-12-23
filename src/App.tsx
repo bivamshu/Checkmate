@@ -3,7 +3,7 @@ import { ChessMatch } from './core/chess/ChessMatch'
 import { opposite, outcomeToPgnResult, type Color, type GameOutcome, type MoveInput } from './core/chess/types'
 import { STOCKFISH_LEVELS, StockfishOpponent } from './core/engine/StockfishOpponent'
 import { SaveStore } from './core/save/SaveStore'
-import { newSave } from './core/save/schema'
+import { newSave, type GameRecord } from './core/save/schema'
 import { Board } from './ui/board/Board'
 import './App.css'
 
@@ -25,12 +25,34 @@ function describeOutcome(o: GameOutcome, human: Color): string {
   }
 }
 
+/** Adds a finished game to the player's career. Returns a message if the player should know about a problem. */
+function recordGame(store: SaveStore, game: GameRecord): string | null {
+  try {
+    const loaded = store.load()
+    const save = loaded.status === 'ok' ? loaded.data : newSave()
+    save.career.games.push(game)
+    store.save(save)
+    if (loaded.status === 'error') {
+      console.warn('Unreadable save kept aside:', loaded.message)
+      return 'Your previous save could not be read, so a new one was started. The old one has been kept.'
+    }
+    if (loaded.status === 'ok' && loaded.recoveredFromBackup) {
+      return 'Your latest save could not be read, so your progress was restored from the backup.'
+    }
+    return null
+  } catch (err) {
+    console.error(err)
+    return 'This game could not be saved: browser storage is full or unavailable.'
+  }
+}
+
 export default function App() {
   const store = useMemo(() => new SaveStore(window.localStorage), [])
   const [level, setLevel] = useState(STOCKFISH_LEVELS[0])
   const opponent = useMemo(() => new StockfishOpponent(level), [level])
   const [engineError, setEngineError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
+  const [saveNotice, setSaveNotice] = useState<string | null>(null)
   const [human, setHuman] = useState<Color>('w')
   const [match, setMatch] = useState(() => new ChessMatch())
   const [, setVersion] = useState(0)
@@ -69,12 +91,10 @@ export default function App() {
   useEffect(() => {
     if (!over || recorded.current) return
     recorded.current = true
-    const loaded = store.load()
-    const save = loaded.status === 'ok' ? loaded.data : newSave()
     const white = human === 'w' ? PLAYER_NAME : opponent.displayName
     const black = human === 'b' ? PLAYER_NAME : opponent.displayName
     const playedAt = new Date().toISOString()
-    save.career.games.push({
+    const notice = recordGame(store, {
       id: crypto.randomUUID(),
       playedAt,
       white,
@@ -82,12 +102,15 @@ export default function App() {
       result: outcomeToPgnResult(outcome),
       pgn: match.pgn({ Event: 'Casual game', White: white, Black: black, Date: playedAt.slice(0, 10).replace(/-/g, '.') }),
     })
-    store.save(save)
+    // Runs once per finished game, reporting the result of the storage write.
+    // oxlint-disable-next-line react/set-state-in-effect
+    if (notice) setSaveNotice(notice)
   }, [over, outcome, match, human, opponent, store])
 
   function startNew(side: Color = human) {
     recorded.current = false
     setEngineError(null)
+    setSaveNotice(null)
     setHuman(side)
     setMatch(new ChessMatch())
   }
@@ -147,6 +170,12 @@ export default function App() {
           <p className={`status ${over ? 'final' : ''}`} role="status" aria-live="polite">
             {status}
           </p>
+
+          {saveNotice && (
+            <p className="notice" role="status">
+              {saveNotice}
+            </p>
+          )}
 
           {engineError && (
             <div className="actions">
