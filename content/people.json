@@ -1,0 +1,930 @@
+{
+ "mike": {
+  "met": 1,
+  "kind": "Aggressor",
+  "rating": [
+   [
+    1,
+    950
+   ],
+   [
+    5,
+    1080
+   ],
+   [
+    9,
+    1150
+   ],
+   [
+    15,
+    1190
+   ]
+  ],
+  "level": [
+   [
+    1,
+    "medium"
+   ]
+  ],
+  "style": {
+   "attack": 1,
+   "safety": 0.1,
+   "trades": 0.1,
+   "tricks": 0.4,
+   "leeway": 55
+  },
+  "openings": {
+   "w": [
+    "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5",
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5",
+    "e4 c5 Bc4 e6 Nf3"
+   ],
+   "b": [
+    "e4 e5 Nf3 Nc6 Bc4 Nf6",
+    "e4 e5 Bc4 Bc5",
+    "d4 d5 c4 dxc4",
+    "c4 e5"
+   ]
+  },
+  "notes": [
+   {
+    "after": 1,
+    "text": "Sam's best friend. He's known him since they were six. He talks all the way through, and he's never once left anybody out of a sandwich."
+   },
+   {
+    "after": 5,
+    "text": "He can do a football match, and the tides, and Mr. Okoro ringing the bell. He can't play a boring move. It hurts him."
+   },
+   {
+    "after": 8,
+    "text": "They gave him a microphone, on the library green. It howled. After that it didn't."
+   },
+   {
+    "after": 14,
+    "text": "He walked past the launderette every Saturday from November to May. He had the jacket on a hanger."
+   },
+   {
+    "after": 20,
+    "text": "He's got a pass on a proper ribbon. It says COMENTATOR."
+   }
+  ],
+  "weakness": "He always goes for the king by move ten. If you've got your king indoors by then, and nothing's loose, there's usually a piece of his left out in the rain.",
+  "say": {
+   "start": "\"Right,\" said Mike. \"No crying.\"",
+   "win": "\"And the crowd goes WILD,\" said Mike. He did the crowd.",
+   "lose": "\"That's fine,\" said Mike. \"I'm fine. Best of three.\""
+  },
+  "look": {
+   "hair": "#7a4a26",
+   "hairStyle": "mess",
+   "skin": "#e8b892",
+   "top": "#5a7d5a",
+   "extra": [
+    "ears"
+   ]
+  }
+ },
+ "gared": {
+  "met": 1,
+  "kind": "Universal player",
+  "rating": [
+   [
+    1,
+    2440
+   ]
+  ],
+  "level": [
+   [
+    1,
+    "master"
+   ]
+  ],
+  "style": {
+   "attack": 0.4,
+   "safety": 0.5,
+   "trades": 0.4,
+   "tricks": 0.3,
+   "leeway": 18
+  },
+  "openings": {
+   "w": [
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+",
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7",
+    "Nf3 d5 g3 Nf6 Bg2 e6 O-O"
+   ],
+   "b": [
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7",
+    "d4 Nf6 c4 e6 Nc3 Bb4",
+    "c4 e5 Nc3 Nf6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 1,
+    "text": "Mike's dad. He asks what they want. He never says what he thinks they want."
+   },
+   {
+    "after": 3,
+    "text": "He's a grandmaster. It's got a word, like being left-handed."
+   },
+   {
+    "after": 5,
+    "text": "There's a filing cabinet with four hundred and twelve games in. He played one of them through while he was washing up. The board was on the table, and he didn't look at it."
+   },
+   {
+    "after": 8,
+    "text": "He used to be somebody people stood up for. He'd rather have a look at a first aid poster."
+   },
+   {
+    "after": 17,
+    "text": "He had a ticket, once, for a very long way away. Mike was four, and in hospital. He's still got the ticket."
+   },
+   {
+    "after": 22,
+    "text": "He couldn't count plates."
+   }
+  ],
+  "weakness": "Nobody's found one. Jason's looking.",
+  "say": {
+   "start": "\"Is the light all right?\" said Gared.",
+   "win": "\"I enjoyed that,\" said Gared. \"What did you want, about there?\"",
+   "lose": "\"Oh, well *played*,\" said Gared. \"Would you show me?\""
+  },
+  "look": {
+   "hair": "#8d8378",
+   "hairStyle": "short",
+   "skin": "#dcae8a",
+   "top": "#8a5a44",
+   "extra": [
+    "cardigan"
+   ]
+  }
+ },
+ "mary": {
+  "met": 3,
+  "kind": "Strategist",
+  "rating": [
+   [
+    3,
+    1480
+   ],
+   [
+    8,
+    1560
+   ],
+   [
+    16,
+    1650
+   ],
+   [
+    19,
+    1840
+   ]
+  ],
+  "level": [
+   [
+    3,
+    "hard"
+   ]
+  ],
+  "style": {
+   "attack": 0.4,
+   "safety": 0.3,
+   "trades": 0.5,
+   "tricks": 0.3,
+   "leeway": 25
+  },
+  "openings": {
+   "w": [
+    "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7",
+    "d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O",
+    "d4 d5 c4 c6 Nf3 Nf6"
+   ],
+   "b": [
+    "e4 c6 d4 d5 e5 Bf5",
+    "d4 Nf6 c4 e6 Nc3 Bb4",
+    "Nf3 d5 g3 Nf6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 3,
+    "text": "She was under a table, looking for a pawn. She'd been there since the early bus."
+   },
+   {
+    "after": 4,
+    "text": "She's got an endgame made of buttons. She wanted to know if she was wrong to say no, or only wrong afterwards. It's a completely different mistake."
+   },
+   {
+    "after": 5,
+    "text": "She's got the infants on a Thursday. She sits on a chair their size."
+   },
+   {
+    "after": 8,
+    "text": "She drew with a grandmaster. She lay down flat on the grass."
+   },
+   {
+    "after": 16,
+    "text": "She's gone to a school in Hungary that's only chess. She wrote *yes* on her hand so she'd not forget."
+   },
+   {
+    "after": 19,
+    "text": "She lost a hundred and four games and won thirty-one. She's had her hair cut off. She talks louder; it's the corridors."
+   },
+   {
+    "after": 20,
+    "text": "She sat on her hands. Then she won it."
+   }
+  ],
+  "weakness": "She used to run at things when the clock was low. She doesn't now. You'd have to be very patient, and so is she.",
+  "say": {
+   "start": "\"Come and lose this,\" said Mary.",
+   "win": "\"That was a good one,\" said Mary. \"You were nearly horrible.\"",
+   "lose": "\"*Huh*,\" said Mary. She was already putting them back. \"No. Show me again.\""
+  },
+  "look": {
+   "hair": "#3b2a24",
+   "hairStyle": "tied",
+   "skin": "#c98f68",
+   "top": "#7c4a5c",
+   "extra": [
+    "pin"
+   ],
+   "later": {
+    "after": 19,
+    "hairStyle": "crop"
+   }
+  }
+ },
+ "jason": {
+  "met": 3,
+  "kind": "Technician",
+  "rating": [
+   [
+    3,
+    1890
+   ],
+   [
+    10,
+    1960
+   ],
+   [
+    18,
+    2080
+   ],
+   [
+    22,
+    2140
+   ]
+  ],
+  "level": [
+   [
+    3,
+    "hard"
+   ],
+   [
+    18,
+    "master"
+   ]
+  ],
+  "style": {
+   "attack": 0.3,
+   "safety": 0.5,
+   "trades": 0.6,
+   "tricks": 0.1,
+   "leeway": 15
+  },
+  "openings": {
+   "w": [
+    "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7",
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6"
+   ],
+   "b": [
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6",
+    "d4 d5 c4 e6 Nc3 Nf6",
+    "c4 c5 Nf3 Nf6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 3,
+    "text": "He eats out of a tub, with a label on. He put a very small dot by one of Sam's moves, and wouldn't say why."
+   },
+   {
+    "after": 5,
+    "text": "The dot was because it was interesting. He'd lost to it, in his head, all the way home."
+   },
+   {
+    "after": 10,
+    "text": "He's at the college. He sits with his back to the atlases. He asked about Sam's arm, and nobody else had."
+   },
+   {
+    "after": 18,
+    "text": "What he wanted for Christmas was to lose move eleven properly. He's going abroad in August, to a university."
+   },
+   {
+    "after": 22,
+    "text": "He came second, and shook hands with Gared, and hasn't blinked since."
+   }
+  ],
+  "weakness": "He doesn't like a mess. When nobody knows what's going on he starts to use his clock.",
+  "say": {
+   "start": "\"Good luck,\" said Jason. He straightened his pencil.",
+   "win": "\"Thank you,\" said Jason. \"There was something at move fourteen. I'll write it down for you.\"",
+   "lose": "\"Oh,\" said Jason. He looked at the board with great happiness. \"Oh, that's *good*.\""
+  },
+  "look": {
+   "hair": "#1f1b1b",
+   "hairStyle": "neat",
+   "skin": "#a86f48",
+   "top": "#26344f",
+   "extra": []
+  }
+ },
+ "wilf": {
+  "met": 3,
+  "kind": "Beginner",
+  "rating": [
+   [
+    3,
+    520
+   ],
+   [
+    16,
+    780
+   ]
+  ],
+  "level": [
+   [
+    3,
+    "beginner"
+   ]
+  ],
+  "style": {
+   "attack": 0.9,
+   "safety": 0,
+   "trades": 0,
+   "tricks": 0.4,
+   "leeway": 60
+  },
+  "openings": {
+   "w": [
+    "e4 e5 Qh5 Nc6 Bc4"
+   ],
+   "b": [
+    "e4 e5 Nf3 Qf6",
+    "d4 d5"
+   ]
+  },
+  "notes": [
+   {
+    "after": 3,
+    "text": "He's got a crisp for everybody he plays. They aren't all fair-sized."
+   },
+   {
+    "after": 16,
+    "text": "He took a queen with a knight, and the whole room heard it."
+   }
+  ],
+  "weakness": "He brings his queen out to say hello. She gets lonely.",
+  "say": {
+   "start": "\"I'm going to do *checkmate*,\" said Wilf.",
+   "win": "\"That's CHECKMATE,\" said Wilf. \"Do you want a crisp?\"",
+   "lose": "Wilf looked at the board with his lip out. \"Again,\" he said."
+  },
+  "look": {
+   "hair": "#d9a54a",
+   "hairStyle": "mess",
+   "skin": "#f0c6a0",
+   "top": "#c2553f",
+   "extra": [
+    "small"
+   ]
+  }
+ },
+ "len": {
+  "met": 5,
+  "kind": "Defender",
+  "rating": [
+   [
+    5,
+    1130
+   ]
+  ],
+  "level": [
+   [
+    5,
+    "easy"
+   ],
+   [
+    15,
+    "medium"
+   ]
+  ],
+  "style": {
+   "attack": 0.1,
+   "safety": 1,
+   "trades": 0.4,
+   "tricks": 0,
+   "leeway": 45
+  },
+  "openings": {
+   "w": [
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3",
+    "d4 d5 Nf3 Nf6 e3 e6"
+   ],
+   "b": [
+    "e4 e5 Nf3 Nc6 Bc4 Bc5",
+    "d4 d5 c4 e6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 5,
+    "text": "He's seventy-one. He drove the number 6 for thirty years, and plays at one speed."
+   },
+   {
+    "after": 6,
+    "text": "He built a bridge, on a minibus, out of a rook. *They all want to run, son.*"
+   },
+   {
+    "after": 21,
+    "text": "He came sixty miles to sit in the third row, with cough sweets."
+   }
+  ],
+  "weakness": "He won't attack you. He'll just still be there. You have to make him choose between two things.",
+  "say": {
+   "start": "\"Hold tight,\" said Len.",
+   "win": "\"All change,\" said Len. He offered Sam a cough sweet.",
+   "lose": "\"Well, I never,\" said Len. \"Missed my stop.\""
+  },
+  "look": {
+   "hair": "#d8d4cc",
+   "hairStyle": "bald",
+   "skin": "#e2b497",
+   "top": "#4b5a68",
+   "extra": [
+    "moustache"
+   ]
+  }
+ },
+ "moira": {
+  "met": 6,
+  "kind": "Trickster",
+  "rating": [
+   [
+    6,
+    1040
+   ]
+  ],
+  "level": [
+   [
+    6,
+    "easy"
+   ],
+   [
+    16,
+    "medium"
+   ]
+  ],
+  "style": {
+   "attack": 0.3,
+   "safety": 0.3,
+   "trades": 0.1,
+   "tricks": 1,
+   "leeway": 60
+  },
+  "openings": {
+   "w": [
+    "b3 e5 Bb2 Nc6 e3",
+    "g4 d5 Bg2 c6",
+    "f4 d5 Nf3 Nf6"
+   ],
+   "b": [
+    "e4 b6 d4 Bb7",
+    "d4 e6 c4 b6",
+    "e4 a6 d4 b5"
+   ]
+  },
+  "notes": [
+   {
+    "after": 6,
+    "text": "She keeps pigs. She knits while it's your go, and she never looks up when she takes something."
+   },
+   {
+    "after": 14,
+    "text": "The rows of knitting are how she counts. She won't say what."
+   }
+  ],
+  "weakness": "None of it's a mistake. But she does leave her king till last, like the washing-up.",
+  "say": {
+   "start": "\"Mind the wool,\" said Moira.",
+   "win": "\"There,\" said Moira. She turned the knitting round, and started the next row.",
+   "lose": "\"You're as bad as the pigs,\" said Moira. She seemed to mean it nicely."
+  },
+  "look": {
+   "hair": "#a9a29b",
+   "hairStyle": "bun",
+   "skin": "#e6bfa0",
+   "top": "#5f6b4a",
+   "extra": [
+    "wool"
+   ]
+  }
+ },
+ "cold-boy": {
+  "met": 6,
+  "kind": "Aggressor",
+  "rating": [
+   [
+    6,
+    1010
+   ],
+   [
+    16,
+    1150
+   ]
+  ],
+  "level": [
+   [
+    6,
+    "easy"
+   ]
+  ],
+  "style": {
+   "attack": 0.8,
+   "safety": 0.2,
+   "trades": 0.2,
+   "tricks": 0.2,
+   "leeway": 45
+  },
+  "openings": {
+   "w": [
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 O-O Nf6"
+   ],
+   "b": [
+    "e4 e5 Nf3 Nc6 Bc4 Bc5",
+    "d4 f5"
+   ]
+  },
+  "notes": [
+   {
+    "after": 6,
+    "text": "He's got a cold. It's possible that he's always had it."
+   }
+  ],
+  "weakness": "He sneezes when he's seen something. You get about a second's warning.",
+  "say": {
+   "start": "\"Good lug,\" said the boy with the cold.",
+   "win": "\"Dice game,\" said the boy with the cold.",
+   "lose": "\"Oh, *do*,\" said the boy with the cold."
+  },
+  "look": {
+   "hair": "#b5532c",
+   "hairStyle": "short",
+   "skin": "#f1cbb0",
+   "top": "#6a7fa0",
+   "extra": [
+    "rednose"
+   ]
+  }
+ },
+ "colin": {
+  "met": 12,
+  "kind": "Trickster",
+  "rating": [
+   [
+    12,
+    600
+   ]
+  ],
+  "level": [
+   [
+    12,
+    "beginner"
+   ]
+  ],
+  "style": {
+   "attack": 0.2,
+   "safety": 0,
+   "trades": 0.1,
+   "tricks": 1,
+   "leeway": 80
+  },
+  "openings": {
+   "w": [
+    "a4 e5 h4 d5 Ra3"
+   ],
+   "b": [
+    "e4 a5 d4 h5",
+    "d4 a5 e4 h5"
+   ]
+  },
+  "notes": [
+   {
+    "after": 12,
+    "text": "He does the floors at the services. He's got one opening, and it's called Colin's. It's never let him down, except in terms of results."
+   }
+  ],
+  "weakness": "It's all in the preparation.",
+  "say": {
+   "start": "\"Colin's,\" said Colin, and moved the rook's pawn.",
+   "win": "\"Psychological,\" said Colin.",
+   "lose": "\"You're a proper player, you are,\" said Colin."
+  },
+  "look": {
+   "hair": "#6b5a4a",
+   "hairStyle": "bald",
+   "skin": "#e0ab88",
+   "top": "#d8a53a",
+   "extra": [
+    "gloves"
+   ]
+  }
+ },
+ "accountant": {
+  "met": 13,
+  "kind": "Technician",
+  "rating": [
+   [
+    13,
+    1330
+   ]
+  ],
+  "level": [
+   [
+    13,
+    "medium"
+   ]
+  ],
+  "style": {
+   "attack": 0.1,
+   "safety": 0.6,
+   "trades": 1,
+   "tricks": 0,
+   "leeway": 35
+  },
+  "openings": {
+   "w": [
+    "d4 d5 Nf3 Nf6 e3 e6 Bd3",
+    "d4 Nf6 Nf3 g6 e3 Bg7"
+   ],
+   "b": [
+    "e4 e6 d4 d5 exd5 exd5",
+    "d4 d5 Nf3 Nf6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 13,
+    "text": "He adds it up as he goes along. He ran down a stairwell after Sam without his coat."
+   }
+  ],
+  "weakness": "He's happy to swap everything. So don't, until you want to.",
+  "say": {
+   "start": "\"Shall we?\" said the accountant.",
+   "win": "\"That appears to balance,\" said the accountant.",
+   "lose": "\"I was out by one,\" said the accountant. He sounded almost pleased."
+  },
+  "look": {
+   "hair": "#4a3a30",
+   "hairStyle": "neat",
+   "skin": "#d6a27c",
+   "top": "#59606b",
+   "extra": [
+    "tie",
+    "glasses"
+   ]
+  }
+ },
+ "viktor": {
+  "met": 13,
+  "kind": "Universal player",
+  "rating": [
+   [
+    13,
+    2190
+   ]
+  ],
+  "level": [
+   [
+    13,
+    "master"
+   ]
+  ],
+  "style": {
+   "attack": 0.5,
+   "safety": 0.4,
+   "trades": 0.3,
+   "tricks": 0.6,
+   "leeway": 25
+  },
+  "openings": {
+   "w": [
+    "d4 Nf6 c4 e6 Nf3 d5",
+    "e4 e5 Nf3 Nc6 Bc4 Bc5"
+   ],
+   "b": [
+    "e4 e5 Nf3 Nc6 Bc4 Bc5",
+    "d4 Nf6 c4 e6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 13,
+    "text": "He doesn't look at the board. He looks at you. He stood next to Sam, and waited for him to do it."
+   },
+   {
+    "after": 18,
+    "text": "He's going to be at the City Open. It's only a name, in capitals, the same size as the others."
+   },
+   {
+    "after": 21,
+    "text": "There was a man in his house, as well. He'd thought there was only one thing to be done with it."
+   }
+  ],
+  "weakness": "He says things that are true. You can just say yes. Then he has to play chess.",
+  "say": {
+   "start": "\"How well you look,\" said Viktor.",
+   "win": "\"You will sleep on it,\" said Viktor. \"Or you won't.\"",
+   "lose": "Viktor looked at the board for some time. \"Which book did you have it from?\" he said."
+  },
+  "look": {
+   "hair": "#9a9a9c",
+   "hairStyle": "neat",
+   "skin": "#d9b59b",
+   "top": "#6d7078",
+   "extra": [
+    "suit"
+   ]
+  }
+ },
+ "priya": {
+  "met": 16,
+  "kind": "Aggressor",
+  "rating": [
+   [
+    16,
+    820
+   ],
+   [
+    20,
+    1010
+   ]
+  ],
+  "level": [
+   [
+    16,
+    "beginner"
+   ],
+   [
+    20,
+    "easy"
+   ]
+  ],
+  "style": {
+   "attack": 0.9,
+   "safety": 0.2,
+   "trades": 0.1,
+   "tricks": 0.5,
+   "leeway": 50
+  },
+  "openings": {
+   "w": [
+    "e4 e5 Nf3 Nc6 d4 exd4 Bc4"
+   ],
+   "b": [
+    "e4 c5 Nf3 d6",
+    "d4 Nf6 c4 g6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 16,
+    "text": "She won the cup. There were forty-one girls. She asked what it was for, and Mary said buttons."
+   }
+  ],
+  "weakness": "She'd give up a queen for a good story. Check that it isn't one.",
+  "say": {
+   "start": "\"I've got a plan,\" said Priya. \"You won't like it.\"",
+   "win": "\"I *told* you,\" said Priya.",
+   "lose": "\"What would have happened,\" said Priya, \"if I'd done the other thing?\""
+  },
+  "look": {
+   "hair": "#1e1716",
+   "hairStyle": "plaits",
+   "skin": "#8f5b3a",
+   "top": "#3d7c7a",
+   "extra": [
+    "small"
+   ]
+  }
+ },
+ "brick-girl": {
+  "met": 20,
+  "kind": "Trickster",
+  "rating": [
+   [
+    20,
+    1700
+   ]
+  ],
+  "level": [
+   [
+    20,
+    "hard"
+   ]
+  ],
+  "style": {
+   "attack": 0.6,
+   "safety": 0.2,
+   "trades": 0.2,
+   "tricks": 0.8,
+   "leeway": 40
+  },
+  "openings": {
+   "w": [
+    "e4 e5 f4 exf4 Nf3",
+    "e4 e5 Nf3 Nc6 Bb5"
+   ],
+   "b": [
+    "e4 c5 Nf3 Nc6",
+    "d4 f5 g3 Nf6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 20,
+    "text": "She's got silver nails, and a mascot. It's a brick."
+   }
+  ],
+  "weakness": "While you're looking at the brick, she's looking at your king.",
+  "say": {
+   "start": "\"It's lucky,\" she said. She put the brick down.",
+   "win": "\"See?\" she said, to the brick.",
+   "lose": "\"What's the *point* of you?\" she said, to the brick."
+  },
+  "look": {
+   "hair": "#c9c4d6",
+   "hairStyle": "long",
+   "skin": "#ecc3a6",
+   "top": "#4a3f66",
+   "extra": []
+  }
+ },
+ "ilse": {
+  "met": 15,
+  "kind": "Strategist",
+  "rating": [
+   [
+    15,
+    2010
+   ]
+  ],
+  "level": [
+   [
+    15,
+    "hard"
+   ]
+  ],
+  "style": {
+   "attack": 0.2,
+   "safety": 0.5,
+   "trades": 0.6,
+   "tricks": 0.2,
+   "leeway": 20
+  },
+  "openings": {
+   "w": [
+    "c4 e5 Nc3 Nf6 g3 d5",
+    "Nf3 d5 g3 Nf6 Bg2 e6"
+   ],
+   "b": [
+    "e4 e6 d4 d5 Nc3 Nf6",
+    "d4 d5 c4 e6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 15,
+    "text": "She played Gared eleven times in the nineties. She's brought him back his umbrella."
+   }
+  ],
+  "weakness": "She'd sooner win slowly. If you hurry, she's delighted.",
+  "say": {
+   "start": "\"So you're the one,\" said Ilse. She'd put her good glasses on for it.",
+   "win": "\"He used to make that one as well,\" said Ilse, kindly.",
+   "lose": "Ilse took off her good glasses, and put on her ordinary ones. \"Well,\" she said, to Gared. \"You might have *warned* me.\""
+  },
+  "look": {
+   "hair": "#e6e1d8",
+   "hairStyle": "bun",
+   "skin": "#e9c7ae",
+   "top": "#3f5b73",
+   "extra": [
+    "glasses"
+   ]
+  },
+  "metBy": "enc.umbrella"
+ }
+}

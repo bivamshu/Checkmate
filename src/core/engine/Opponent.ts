@@ -4,8 +4,8 @@ import { ChessMatch } from '../chess/ChessMatch'
 /**
  * Anything that can choose a move for a position.
  *
- * The game uses StockfishOpponent. Still planned: a personality layer (opening book, aggression,
- * think time) driven by an OpponentProfile from content. Callers only ever see this interface.
+ * The game uses StockfishOpponent, whose choice between similar moves is bent by a character's Style.
+ * Callers only ever see this interface.
  */
 export interface Opponent {
   readonly id: string

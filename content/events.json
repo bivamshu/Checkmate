@@ -1,0 +1,110 @@
+[
+ {
+  "id": "thursday",
+  "title": "The Thursday Swiss",
+  "text": "Four rounds, ten minutes each. Mr. Okoro has a clipboard for it.",
+  "place": "chess-club",
+  "from": 5,
+  "rounds": 4,
+  "minutes": 10,
+  "prize": "First prize is the good chair.",
+  "players": [
+   {
+    "id": "len"
+   },
+   {
+    "id": "wilf"
+   },
+   {
+    "id": "jason",
+    "from": 5,
+    "to": 8
+   },
+   {
+    "id": "jason",
+    "from": 18
+   },
+   {
+    "id": "mike",
+    "from": 5,
+    "to": 8
+   },
+   {
+    "id": "mike",
+    "from": 15
+   },
+   {
+    "id": "mary",
+    "from": 5,
+    "to": 15
+   },
+   {
+    "id": "mary",
+    "from": 19
+   },
+   {
+    "id": "moira",
+    "from": 6
+   },
+   {
+    "id": "cold-boy",
+    "from": 6
+   },
+   {
+    "id": "priya",
+    "from": 16
+   },
+   {
+    "id": "accountant",
+    "from": 14,
+    "to": 18
+   }
+  ]
+ },
+ {
+  "id": "biscuit",
+  "title": "The Biscuit Cup",
+  "text": "Five rounds, fifteen minutes each. People come from the other side of the ring road.",
+  "place": "chess-club",
+  "from": 18,
+  "rounds": 5,
+  "minutes": 15,
+  "prize": "The cup is a tin. There's a list of names on the bottom.",
+  "players": [
+   {
+    "id": "len"
+   },
+   {
+    "id": "jason"
+   },
+   {
+    "id": "mike"
+   },
+   {
+    "id": "moira"
+   },
+   {
+    "id": "accountant"
+   },
+   {
+    "id": "cold-boy"
+   },
+   {
+    "id": "mary",
+    "from": 19
+   },
+   {
+    "id": "brick-girl",
+    "from": 20
+   },
+   {
+    "id": "ilse",
+    "from": 18
+   },
+   {
+    "id": "priya",
+    "from": 18
+   }
+  ]
+ }
+]

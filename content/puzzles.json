@@ -1,0 +1,224 @@
+[
+ {
+  "id": "openings",
+  "title": "The way he always starts",
+  "after": 2,
+  "text": "Gared wrote these out on the back of a gas bill. You play your side, and the bill plays the other one.",
+  "puzzles": [
+   {
+    "id": "italian",
+    "line": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3",
+    "hint": "King's pawn, knight, bishop. Then make a bit of room, and hold it."
+   },
+   {
+    "id": "italian-knight",
+    "line": "e4 e5 Nf3 Nc6 Bc4 Nf6 d3",
+    "hint": "He's come out to look at your pawn. Look after it."
+   },
+   {
+    "id": "black-italian",
+    "start": "e4",
+    "line": "e5 Nf3 Nc6 Bc4 Bc5",
+    "hint": "The same thing, from the other side of the table."
+   },
+   {
+    "id": "early-queen",
+    "start": "e4 e5 Qh5",
+    "line": "Nc6 Bc4 g6 Qf3 Nf6",
+    "hint": "She's come out early. Look after what she's looking at, and then ask her to move."
+   }
+  ]
+ },
+ {
+  "id": "finish",
+  "title": "It's got a word",
+  "after": 2,
+  "text": "They're all checkmate. Mike did them on the back of a cereal box, and he's drawn a trophy by each one.",
+  "puzzles": [
+   {
+    "id": "scholar",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+    "line": "Qxf7#",
+    "hint": "There's one little pawn that only the king's looking after."
+   },
+   {
+    "id": "corner",
+    "fen": "4k3/8/4K3/8/8/8/8/7R w - - 0 1",
+    "line": "Rh8#",
+    "hint": "The kings are looking straight at each other. Who can use the back row?"
+   },
+   {
+    "id": "undefended",
+    "fen": "3r2k1/5ppp/8/8/8/8/3Q1PPP/6K1 w - - 0 1",
+    "line": "Qxd8#",
+    "hint": "He's got no window. And who's guarding the back door?"
+   },
+   {
+    "id": "smothered",
+    "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+    "line": "Nf7#",
+    "hint": "His own furniture's in the way. Which of yours can jump?"
+   },
+   {
+    "id": "give-it-away",
+    "fen": "k7/ppQ3pp/3r2q1/3P1b2/1P2pP2/P3B3/6PP/2R3K1 w - - 1 34",
+    "line": "Qc8+ Bxc8 Rxc8#",
+    "hint": "She doesn't mind going first, if somebody's coming in behind her."
+   },
+   {
+    "id": "walk-him",
+    "fen": "rnb1r2k/pp2qppB/8/3p3Q/2p2P2/2p5/PP4PP/R1B1K1NR w KQ - 0 16",
+    "line": "Be4+ Kg8 Qh7+ Kf8 Qh8#",
+    "hint": "Knock first. Keep knocking. Don't stop to pick anything up."
+   }
+  ]
+ },
+ {
+  "id": "two-things",
+  "title": "One move, two things",
+  "after": 4,
+  "text": "They're in Mary's writing, with a pin through the corner. One move can do two things.",
+  "puzzles": [
+   {
+    "id": "knight-both",
+    "fen": "r2q3k/6pp/8/4N3/8/8/6PP/3Q2K1 w - - 0 1",
+    "line": "Nf7+ Kg8 Nxd8",
+    "hint": "The horse can talk to the king and the queen at once."
+   },
+   {
+    "id": "pawn-both",
+    "fen": "rnbqk2r/1p3ppp/2pbpn2/8/3PP3/p1N2NP1/PP2QP1P/R1B1KB1R w KQkq - 0 10",
+    "line": "e5 Be7 exf6",
+    "hint": "It's only a little one. But there are two of them standing next to each other."
+   },
+   {
+    "id": "queen-both",
+    "fen": "r1bqk2r/ppp1nppp/4p3/5nB1/1bPPB3/2N2N2/PP3PPP/R2QK2R w KQkq - 9 10",
+    "line": "Qa4+ Bd7 Qxb4",
+    "hint": "That bishop's a long way from home, and so's his king."
+   },
+   {
+    "id": "knock-and-look",
+    "fen": "r3kbnr/ppqnpppp/2p5/8/2BPb3/2B1PN1P/PP2QPP1/RN2K2R w KQkq - 3 10",
+    "line": "Bxf7+ Kxf7 Ng5+ Ke8 Nxe4",
+    "hint": "Get him out of the house first. What's left standing on its own?"
+   },
+   {
+    "id": "half-a-point",
+    "fen": "r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1",
+    "line": "Nc7+ Kd7 Nxa8",
+    "hint": "You've only got a horse. You can't win it. You needn't lose it, though."
+   }
+  ]
+ },
+ {
+  "id": "eleven",
+  "title": "Move eleven",
+  "after": 4,
+  "text": "It's in the red book. There's a dot by it.",
+  "puzzles": [
+   {
+    "id": "dot",
+    "start": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Nc3 d6 O-O O-O Bg5 h6 Bh4 a6 a3 b5 Ba2 g5",
+    "line": "Nxg5",
+    "hint": "He came at you with a pawn. What did it leave behind?"
+   },
+   {
+    "id": "busy",
+    "start": "e4 e5 Nf3 Nc6 Bc4 Bc5 d3 Nf6 Nc3 d6 O-O O-O Bg5 h6 Bh4 a6 a3 b5 Ba2 g5 Nxg5 hxg5 Bxg5 Kg7",
+    "line": "Nd5",
+    "hint": "Everybody's busy on f6. Who isn't there yet?"
+   }
+  ]
+ },
+ {
+  "id": "stuck",
+  "title": "He can't move that",
+  "after": 5,
+  "text": "Jason left them in the biscuit tin, in an envelope. It says *IN CASE OF INTEREST*.",
+  "puzzles": [
+   {
+    "id": "pile-on",
+    "fen": "r1bqk2r/1p1p1pbp/2n2np1/p1pNp1B1/2P1P3/3P2P1/PP3P1P/R2QKBNR w KQkq - 3 8",
+    "line": "Qf3 Nxd5 Bxd8",
+    "hint": "That knight on f6 is stuck. Who else would like to look at it?"
+   },
+   {
+    "id": "both-rooks",
+    "fen": "2r2rk1/pp3pp1/2n4p/2n5/4PB2/P1P2N1P/b1B2PP1/3RK2R w K - 0 23",
+    "line": "Bd6",
+    "hint": "One bishop. Two rooks, in a line."
+   },
+   {
+    "id": "queen-steps",
+    "fen": "r3r1k1/5pp1/pq5p/2ppP3/2nQ3P/P5P1/1PP1N1B1/2KR3R w - - 0 25",
+    "line": "Qc3",
+    "hint": "She's being looked at. Where could she stand, so that somebody else has to worry?"
+   },
+   {
+    "id": "calm",
+    "fen": "4r1k1/1pp2pp1/4b2p/1N2p3/rPP4P/1PQ2P2/2BR4/2K3q1 w - - 1 24",
+    "line": "Rd1 Ra1+ Qxa1",
+    "hint": "You're in check. You don't have to run. Put somebody in front of it who's looking at something."
+   },
+   {
+    "id": "behind-you",
+    "fen": "4r1k1/p7/1b5p/1P6/P3b1p1/1N1p2R1/1P1B3P/5B1K w - - 4 43",
+    "line": "Bg2",
+    "hint": "That's a horrible bishop, looking at your king. Offer him yours."
+   }
+  ]
+ },
+ {
+  "id": "endings",
+  "title": "Hardly anybody left",
+  "after": 6,
+  "text": "Len did these in his head, on the number 6. There are only a few pieces, so there's nowhere to hide.",
+  "puzzles": [
+   {
+    "id": "race",
+    "fen": "8/8/8/8/P4k2/8/8/6K1 w - - 0 1",
+    "line": "a5",
+    "hint": "Can he catch it? Count. Then don't stop to ask your king."
+   },
+   {
+    "id": "in-front",
+    "fen": "4k3/8/3K4/4P3/8/8/8/8 w - - 0 1",
+    "line": "Ke6",
+    "hint": "Get your king in *front* of the pawn. Let the other one have to move."
+   },
+   {
+    "id": "reels",
+    "fen": "8/8/4p1k1/2K1P3/p7/P7/8/8 w - - 0 1",
+    "line": "Kc6 Kf5 Kd6",
+    "hint": "Whoever has to move loses. Don't get there first."
+   },
+   {
+    "id": "bridge",
+    "fen": "8/6P1/3k4/6K1/4R3/8/6r1/8 w - - 0 1",
+    "line": "Rg4",
+    "hint": "He's knocking again. You built a bridge for this. Which piece has been standing about doing nothing?"
+   },
+   {
+    "id": "no-thank-you",
+    "fen": "8/k1P5/2K5/8/8/8/8/8 w - - 0 1",
+    "line": "c8=R Ka6 Ra8#",
+    "hint": "If you ask for a queen he's got nowhere to go, and it isn't even his fault. Ask for something smaller."
+   }
+  ]
+ },
+ {
+  "id": "ticket",
+  "title": "Two places at once",
+  "after": 17,
+  "text": "It was in the drawer, with the ticket.",
+  "puzzles": [
+   {
+    "id": "reti",
+    "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+    "line": "Kg7 h4 Kf6",
+    "hint": "You can't catch it. Go anyway. Go somewhere that's on the way to two things."
+   }
+  ]
+ }
+]

@@ -1,0 +1,954 @@
+[
+ {
+  "id": "sams-bedroom",
+  "from": 1,
+  "to": 10,
+  "training": true,
+  "looks": [
+   {
+    "from": 1,
+    "to": 2,
+    "text": "A bed, a window, and a door that doesn't quite shut. You can hear everything from here. That's the good thing about it."
+   },
+   {
+    "from": 3,
+    "to": 8,
+    "text": "There's a red exercise book under the mattress. The bed's got a dent in it, where he sits up."
+   },
+   {
+    "from": 9,
+    "to": 10,
+    "text": "The bulb's still gone on the landing."
+   }
+  ],
+  "things": [
+   {
+    "id": "phone",
+    "label": "His phone",
+    "looks": [
+     {
+      "from": 1,
+      "to": 2,
+      "text": "It's got a crack across one corner. There's a chess site on it. The sound's off. The sound's always off."
+     },
+     {
+      "from": 3,
+      "text": "There are people on it called things like soup_and_rooks. They never ask what time it is where he is."
+     }
+    ]
+   },
+   {
+    "id": "window",
+    "label": "The window",
+    "looks": [
+     {
+      "from": 1,
+      "to": 3,
+      "text": "You can see the postbox, if you lean. After that there are four streets, and then there's a kitchen."
+     },
+     {
+      "from": 4,
+      "to": 8,
+      "text": "It's four streets. He's got it down to six minutes."
+     },
+     {
+      "from": 9,
+      "to": 10,
+      "text": "He doesn't look out of it so much."
+     }
+    ]
+   },
+   {
+    "id": "book",
+    "label": "The red book",
+    "looks": [
+     {
+      "from": 3,
+      "text": "It says MATHS on the front. It isn't maths. He's started at the back, and he's working forwards."
+     }
+    ]
+   }
+  ],
+  "people": [],
+  "activities": [
+   {
+    "id": "read",
+    "label": "Play through an old game",
+    "lines": [
+     "It was from 1851. Somebody had given away both his rooks, and a bishop, and then his queen, and he'd won. Sam went back and counted the pieces. It was true.",
+     "It was one of Gared's, copied out on the back of a gas bill. He got as far as move twenty before he stopped knowing what it was for. The last time it had been fourteen.",
+     "He played both sides. He tried to be fair about it. He found that he always knew what the other one wanted."
+    ],
+    "from": 2,
+    "to": 10
+   }
+  ]
+ },
+ {
+  "id": "sams-room",
+  "from": 11,
+  "training": true,
+  "looks": [
+   {
+    "from": 11,
+    "to": 13,
+    "text": "It's got a bed, and a ring to cook on. It's warm till ten. There's a lock."
+   },
+   {
+    "from": 14,
+    "to": 14,
+    "text": "There's a stack of postcards on the windowsill. He's put them face down."
+   },
+   {
+    "from": 15,
+    "text": "There's a red book on the windowsill, and a short pencil next to it. The floor hums."
+   }
+  ],
+  "things": [
+   {
+    "id": "quilt",
+    "label": "The quilt",
+    "looks": [
+     {
+      "text": "It's made out of the insides of coats. One of the squares has still got a pocket in it. There's a sweet in the pocket. He's never said."
+     }
+    ]
+   },
+   {
+    "id": "key",
+    "label": "The key",
+    "looks": [
+     {
+      "from": 11,
+      "to": 14,
+      "text": "It's an ordinary key. He's checked that it works. He's checked quite a lot."
+     },
+     {
+      "from": 15,
+      "text": "There are two of them, now. One's got red wool on."
+     }
+    ]
+   },
+   {
+    "id": "wall",
+    "label": "The view",
+    "looks": [
+     {
+      "text": "It's a wall. It's quite a good one. There's a bit in the middle, where the sun gets to at about four o'clock, that's the exact shape of a knight's move."
+     }
+    ]
+   },
+   {
+    "id": "cards",
+    "label": "The postcards",
+    "looks": [
+     {
+      "from": 12,
+      "to": 14,
+      "text": "A lighthouse, a cathedral, a donkey. They all say the same thing on the back."
+     },
+     {
+      "from": 15,
+      "to": 18,
+      "text": "The donkey's gone back. There's an otter there instead. It says *2. NF3*. It's got a proper stamp on."
+     },
+     {
+      "from": 19,
+      "text": "There are eleven of them now, in order, pinned along the top of the wall. It's a good game. Neither of them has mentioned it."
+     }
+    ]
+   }
+  ],
+  "people": [],
+  "activities": [
+   {
+    "id": "cook",
+    "label": "Cook something",
+    "lines": [
+     "It was an egg. It had been going to be an omelette.",
+     "He did beans. He got two plates out, by accident, and stood there and looked at them.",
+     "He rang Gared, to ask how you did potatoes. It took an hour and ten minutes. In the end he had toast."
+    ],
+    "from": 11,
+    "to": 22
+   }
+  ]
+ },
+ {
+  "id": "mikes-house",
+  "from": 1,
+  "training": false,
+  "looks": [
+   {
+    "from": 1,
+    "to": 4,
+    "text": "There's a smell of something with onions in. The board's on the table, between the salt and the post."
+   },
+   {
+    "from": 5,
+    "to": 8,
+    "text": "There are three chairs pulled out. One of them's got a dent in the back, where a jacket goes."
+   },
+   {
+    "from": 9,
+    "to": 14,
+    "text": ""
+   },
+   {
+    "from": 15,
+    "to": 18,
+    "text": "There are four chairs. Over the bread bin there's a postcard, with a donkey on."
+   },
+   {
+    "from": 19,
+    "text": "There are chess books open on every flat thing, including the toaster."
+   }
+  ],
+  "closed": {
+   "from": 9,
+   "to": 14,
+   "text": "Sam got as far as the postbox. You could see the kitchen window from there. He stood for a bit, and then he went home."
+  },
+  "things": [
+   {
+    "id": "fridge",
+    "label": "The fridge",
+    "looks": [
+     {
+      "from": 1,
+      "to": 2,
+      "text": "There's a whiteboard on it. It says MILK, and there's a podium. Mike's at the top. He's drawn himself with muscles."
+     },
+     {
+      "from": 3,
+      "to": 5,
+      "text": "It says MILK. There used to be a drawing."
+     },
+     {
+      "from": 6,
+      "to": 8,
+      "text": "It says MILK. Somebody's written *please* under it, and somebody else has written *who are you, the Queen*."
+     },
+     {
+      "from": 15,
+      "to": 21,
+      "text": "It says MILK. It says TUBA GONE!!! It says PRACTISE, DAD."
+     },
+     {
+      "from": 22,
+      "text": "There's a podium. You aren't allowed to rub it out. They write MILK on an envelope now."
+     }
+    ]
+   },
+   {
+    "id": "pantry",
+    "label": "The pantry door",
+    "looks": [
+     {
+      "from": 1,
+      "to": 6,
+      "text": "There are two columns down the inside, in biro. The one that says M is quite a bit longer."
+     },
+     {
+      "from": 7,
+      "to": 8,
+      "text": "The columns have got down as far as the hinge. They stop there. The biro isn't on its string."
+     },
+     {
+      "from": 15,
+      "text": "The biro's back. They've had to start on the other side of the door."
+     }
+    ]
+   },
+   {
+    "id": "cabinet",
+    "label": "The filing cabinet",
+    "looks": [
+     {
+      "from": 5,
+      "to": 16,
+      "text": "It's in the hall, with a fern on. The bottom drawer says 1990 TO. It doesn't say to what."
+     },
+     {
+      "from": 17,
+      "text": "The bottom drawer sticks. There's an air ticket in there, in a plastic sleeve. The fern's been moved."
+     }
+    ]
+   }
+  ],
+  "people": [
+   {
+    "id": "mike",
+    "lines": [
+     {
+      "from": 1,
+      "to": 4,
+      "text": "\"You've got a face on,\" said Mike. \"Is it a chess face or a dinner face?\""
+     },
+     {
+      "from": 5,
+      "to": 8,
+      "text": "\"I'm being *boring*,\" said Mike. \"I'm working on it. Tell me if I do anything interesting.\""
+     },
+     {
+      "from": 15,
+      "to": 18,
+      "text": "\"High water's at ten past four,\" said Mike. \"I'm only telling you. In case you've got a boat.\""
+     },
+     {
+      "from": 19,
+      "to": 21,
+      "text": "\"You came on the *bus*,\" said Mike, in the voice. Then he said, \"Sorry. It just comes out.\""
+     },
+     {
+      "from": 22,
+      "text": "\"I've got a bit of voice back,\" said Mike. It sounded like a gate. \"I'm saving it.\""
+     }
+    ],
+    "plays": true
+   },
+   {
+    "id": "gared",
+    "lines": [
+     {
+      "from": 1,
+      "to": 4,
+      "text": "\"Have you eaten?\" said Gared. He was already getting a plate down."
+     },
+     {
+      "from": 5,
+      "to": 8,
+      "text": "\"Hm,\" said Gared. He turned his mug a quarter of the way round. \"I was thinking about your knight.\""
+     },
+     {
+      "from": 15,
+      "to": 18,
+      "text": "\"I lost to a man of ninety on Tuesday,\" said Gared. \"In the post office queue. It was *wonderful*.\""
+     },
+     {
+      "from": 19,
+      "to": 21,
+      "text": "\"Ask me something,\" said Gared. \"I've been looking at the same position since breakfast. I've started to dislike the bishop.\""
+     },
+     {
+      "from": 22,
+      "text": "\"I've got it to come back,\" said Gared. He nodded at the wall over the bread bin. \"Your last one. I'm in a certain amount of trouble.\""
+     }
+    ],
+    "plays": true,
+    "days": [
+     "Mon",
+     "Wed",
+     "Fri",
+     "Sat",
+     "Sun"
+    ],
+    "refuses": [
+     {
+      "from": 1,
+      "to": 8,
+      "text": "\"I'd only play you the way I'd play somebody I was teaching,\" said Gared. \"You'd know. Ask me again.\""
+     },
+     {
+      "from": 15,
+      "to": 21,
+      "text": "\"Not yet,\" said Gared. \"I want to be able to do it properly.\""
+     }
+    ]
+   }
+  ],
+  "activities": [
+   {
+    "id": "dishes",
+    "label": "Do the washing-up",
+    "lines": [
+     "Mike washed. Sam dried. Gared put things away, in the wrong places. There were always three of everything, and one over.",
+     "\"What does it want?\" said Mike, holding up the potato masher. They did all the cutlery. The whisk wanted to be left alone."
+    ],
+    "from": 1,
+    "to": 8,
+    "affinity": {
+     "mike": 2,
+     "gared": 2
+    }
+   },
+   {
+    "id": "gutters",
+    "label": "Help with the gutters",
+    "lines": [
+     "There was a tennis ball up there. There was a pawn. \"So *that's* where he got to,\" said Gared.",
+     "Gared held the ladder. He held it with both hands, and he looked up the whole time, and he didn't do any jokes."
+    ],
+    "from": 15,
+    "to": 22,
+    "days": [
+     "Sat",
+     "Sun"
+    ],
+    "affinity": {
+     "gared": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "alterations-shop",
+  "from": 4,
+  "training": false,
+  "looks": [
+   {
+    "from": 4,
+    "to": 15,
+    "text": "There are trousers in cellophane, and an iron that breathes. There are eight squares by eight on the cutting table, in chalk."
+   },
+   {
+    "from": 16,
+    "to": 18,
+    "text": "The chalk squares are still on the cutting table. Nobody's to lean on them, it says, on a bit of card."
+   },
+   {
+    "from": 19,
+    "to": 21,
+    "text": "The chalk squares have been drawn again. They've gone right over the edge, on to the table."
+   },
+   {
+    "from": 22,
+    "text": "There's a small trophy on the shelf. It's got four buttons in."
+   }
+  ],
+  "things": [
+   {
+    "id": "cup",
+    "label": "The cup on the shelf",
+    "looks": [
+     {
+      "from": 4,
+      "to": 15,
+      "text": "BEST GIRL, it says. It's full of zips."
+     },
+     {
+      "from": 16,
+      "text": "There's just a ring in the dust. Priya's got it. She keeps a snail in it."
+     }
+    ]
+   },
+   {
+    "id": "felt",
+    "label": "The bit of grey felt",
+    "looks": [
+     {
+      "from": 4,
+      "to": 15,
+      "text": "There are two cotton reels on it, and four buttons. They're never where they were the last time."
+     },
+     {
+      "from": 16,
+      "to": 18,
+      "text": "She's left it set up. There's a pin through the white reel, so that nobody'll dust it."
+     },
+     {
+      "from": 19,
+      "text": "There's something new on it. It's got a thimble."
+     }
+    ]
+   }
+  ],
+  "people": [
+   {
+    "id": "mary",
+    "lines": [
+     {
+      "from": 4,
+      "to": 8,
+      "text": "\"Don't lean on that,\" said Mary. \"I'm in the middle of losing it.\""
+     },
+     {
+      "from": 9,
+      "to": 14,
+      "text": "Mary looked at him for a second too long. \"There's soup,\" she said. \"It isn't for you. It's only that there's soup.\""
+     },
+     {
+      "from": 15,
+      "to": 15,
+      "text": "\"You're doing the press,\" said Mary. \"You aren't allowed to talk. You can lean, though.\""
+     },
+     {
+      "from": 19,
+      "text": "\"*Jó napot*,\" said Mary. \"It's *good afternoon*. I'm not wasting it.\""
+     }
+    ],
+    "plays": true,
+    "days": [
+     "Mon",
+     "Wed",
+     "Fri",
+     "Sat"
+    ]
+   },
+   {
+    "id": "aunt",
+    "lines": [
+     {
+      "from": 4,
+      "to": 15,
+      "text": "\"She's supposed to be hemming,\" said Mary's aunt, not looking up."
+     },
+     {
+      "from": 16,
+      "to": 18,
+      "text": "\"She rang,\" said Mary's aunt. \"She's lost nine. I've never heard anybody so happy.\""
+     },
+     {
+      "from": 19,
+      "text": "\"That's a button off that jacket,\" said Mary's aunt. \"No, leave it. It's hers to do.\""
+     }
+    ],
+    "plays": false,
+    "days": [
+     "Tue",
+     "Thu",
+     "Sat"
+    ]
+   }
+  ],
+  "activities": [
+   {
+    "id": "sort",
+    "label": "Sort the buttons",
+    "lines": [
+     "There were eleven jars. You did them by colour, and then by holes. Neither of them said anything for an hour. It was one of the best hours there'd been.",
+     "He found one with an anchor on. Mary said that it was off an admiral. Then she said it wasn't, it was off a cushion."
+    ],
+    "from": 4,
+    "to": 15,
+    "days": [
+     "Mon",
+     "Wed",
+     "Fri",
+     "Sat"
+    ],
+    "affinity": {
+     "mary": 2
+    }
+   },
+   {
+    "id": "press",
+    "label": "Do the steam press",
+    "lines": [
+     "He did four pairs of trousers and a wedding. You had to put them down quietly. He was good at that.",
+     "It breathed out, and he breathed out. By about the sixth pair they were doing it at the same time."
+    ],
+    "from": 15,
+    "to": 22,
+    "days": [
+     "Sat"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "chess-club",
+  "from": 5,
+  "training": true,
+  "tournaments": true,
+  "looks": [
+   {
+    "from": 5,
+    "text": "There are strip lights, and radiators you can hear. CHESS CLUB, says the sign, and under it, NOT YOGA."
+   }
+  ],
+  "things": [
+   {
+    "id": "tin",
+    "label": "The biscuit tin",
+    "looks": [
+     {
+      "from": 5,
+      "text": "You press the middle of the lid. It took Jason a year."
+     }
+    ]
+   },
+   {
+    "id": "board",
+    "label": "The noticeboard",
+    "looks": [
+     {
+      "from": 5,
+      "to": 8,
+      "text": "There's a fixture list, with a coffee ring on. There's a card about a lost glove. The glove's pinned next to it."
+     },
+     {
+      "from": 9,
+      "to": 12,
+      "text": "The second team is a name short. Somebody's written *resting* there, in small square writing."
+     },
+     {
+      "from": 13,
+      "to": 17,
+      "text": "There's a photograph from the library green. You can see twenty backs, and Gared's elbow."
+     },
+     {
+      "from": 18,
+      "to": 21,
+      "text": "CITY OPEN. NINE ROUNDS. It's the only thing on there with colour in."
+     },
+     {
+      "from": 22,
+      "text": "There's a cutting from the paper. They've spelled everybody's name right, except for Mike's."
+     }
+    ]
+   },
+   {
+    "id": "chair",
+    "label": "The third chair along",
+    "looks": [
+     {
+      "from": 5,
+      "text": "It's got a walking stick hooked over it. That means it's yours, if you want it."
+     }
+    ]
+   }
+  ],
+  "people": [
+   {
+    "id": "okoro",
+    "lines": [
+     {
+      "from": 5,
+      "to": 10,
+      "text": "\"Good evening,\" said Mr. Okoro. \"I have you down as *present*.\" He seemed to like writing it."
+     },
+     {
+      "from": 11,
+      "to": 14,
+      "text": "\"There's a kettle,\" said Mr. Okoro, \"and I'm here until nine. I'm not asking you anything. I'm only telling you about the kettle.\""
+     },
+     {
+      "from": 15,
+      "to": 21,
+      "text": "\"I've mended the bell,\" said Mr. Okoro. He rang it. They both listened till it had completely finished."
+     },
+     {
+      "from": 22,
+      "text": "\"I've had no reply to my letter,\" said Mr. Okoro, very low. He moved an envelope, and put a book on top of it."
+     }
+    ],
+    "plays": false
+   },
+   {
+    "id": "len",
+    "lines": [
+     {
+      "from": 5,
+      "to": 8,
+      "text": "\"Sit down, son,\" said Len. \"You're making the place look untidy.\""
+     },
+     {
+      "from": 9,
+      "to": 14,
+      "text": "\"I kept your chair,\" said Len. \"I told him it was reserved. I said it was for a councillor.\""
+     },
+     {
+      "from": 15,
+      "text": "\"Rook to the fourth row,\" said Len, to nobody. \"You'd be surprised how often it comes up. I did it with a shopping trolley.\""
+     }
+    ],
+    "plays": true,
+    "days": [
+     "Thu"
+    ]
+   },
+   {
+    "id": "wilf",
+    "lines": [
+     {
+      "from": 5,
+      "to": 15,
+      "text": "\"I've got *two* queens,\" said Wilf. \"One's in my pocket.\""
+     },
+     {
+      "from": 16,
+      "text": "\"I'm not in infants now,\" said Wilf. \"I'm in *juniors*. I only sit there because it's my cushion.\""
+     }
+    ],
+    "plays": true,
+    "days": [
+     "Thu"
+    ]
+   },
+   {
+    "id": "jason",
+    "lines": [
+     {
+      "from": 5,
+      "to": 8,
+      "text": "\"I've been thinking about the biscuit tin,\" said Jason."
+     },
+     {
+      "from": 18,
+      "text": "\"I've brought eleven tubs,\" said Jason. \"In case anybody would like one. That's what they're for.\" He'd gone pink."
+     }
+    ],
+    "plays": true,
+    "days": [
+     "Thu"
+    ]
+   },
+   {
+    "id": "moira",
+    "lines": [
+     {
+      "from": 7,
+      "text": "\"Hold that,\" said Moira. It was wool."
+     }
+    ],
+    "plays": true,
+    "days": [
+     "Thu"
+    ]
+   },
+   {
+    "id": "priya",
+    "lines": [
+     {
+      "from": 16,
+      "text": "\"What do they *want*?\" said Priya. \"You always say that. What if they don't know?\" It was a good question. He's still thinking about it."
+     }
+    ],
+    "plays": true,
+    "days": [
+     "Thu",
+     "Sat"
+    ]
+   },
+   {
+    "id": "gared",
+    "from": 19,
+    "days": [
+     "Thu"
+    ],
+    "plays": true,
+    "lines": [
+     {
+      "from": 19,
+      "to": 21,
+      "text": "\"I left a rook in it again,\" said Gared. All the old men nodded. They'd all been there."
+     },
+     {
+      "from": 22,
+      "text": "\"I've kept you a chair,\" said Gared. He'd slid it out."
+     }
+    ],
+    "refuses": [
+     {
+      "from": 19,
+      "to": 21,
+      "text": "\"I'd rather it was for something,\" said Gared. \"The first time. Would you mind waiting?\""
+     }
+    ]
+   }
+  ],
+  "activities": [
+   {
+    "id": "chairs",
+    "label": "Put the chairs out",
+    "lines": [
+     "You did them in fours. Mr. Okoro came after you and did them again, by about an inch.",
+     "There were thirty-two chairs. He'd never noticed that before. He told Mr. Okoro, and Mr. Okoro had to sit down on one."
+    ],
+    "from": 5,
+    "to": 22
+   },
+   {
+    "id": "infants",
+    "label": "Help with the infants",
+    "lines": [
+     "Somebody was sick on the bishop. Everybody was very nice to the bishop.",
+     "\"What does he want?\" said Sam. \"A *wee*,\" said the boy who only wanted to be the horses. He was right."
+    ],
+    "from": 16,
+    "to": 22,
+    "days": [
+     "Thu",
+     "Sat"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "library-green",
+  "from": 6,
+  "training": false,
+  "looks": [
+   {
+    "from": 6,
+    "to": 8,
+    "text": "There's grass, and a bench. There's a van that does ice cream, whatever the weather."
+   },
+   {
+    "from": 9,
+    "text": "You can still see where the tables were, if you know. The grass came back a different green."
+   }
+  ],
+  "things": [
+   {
+    "id": "bench",
+    "label": "The bench",
+    "looks": [
+     {
+      "from": 6,
+      "text": "IN MEMORY OF DORIS, WHO HATED THIS TOWN, it says, AND ALL THE PEOPLE IN IT. Somebody's left her a daffodil."
+     }
+    ]
+   },
+   {
+    "id": "van",
+    "label": "The ice cream van",
+    "looks": [
+     {
+      "from": 6,
+      "to": 8,
+      "text": "The man's got a list of prices. He's crossed out the summer ones."
+     },
+     {
+      "from": 9,
+      "text": "He remembers the day of the simul. He sold two hundred. He's had his photograph taken with a lolly, and it's up in the window."
+     }
+    ]
+   }
+  ],
+  "people": [],
+  "activities": [
+   {
+    "id": "sit",
+    "label": "Sit for a bit",
+    "lines": [
+     "Two pigeons were having a disagreement about a chip. One of them went backwards every time. Sam found that he was saying *no, go in, go in*, under his breath.",
+     "He had half a sandwich. He looked at it. He tore the other half off for tomorrow, and then a dog came along, and that was that."
+    ],
+    "from": 6,
+    "to": 22
+   }
+  ]
+ },
+ {
+  "id": "college",
+  "from": 10,
+  "to": 13,
+  "training": true,
+  "looks": [
+   {
+    "from": 10,
+    "to": 13,
+    "text": "It's got a glass front, and four floors. You can go the whole day and nobody'll say anything to you. He's done it twice."
+   }
+  ],
+  "things": [
+   {
+    "id": "staircase",
+    "label": "The staircase",
+    "looks": [
+     {
+      "from": 10,
+      "to": 13,
+      "text": "Everybody sits on it. They've all got their own step. He hasn't found out how you get one."
+     }
+    ]
+   },
+   {
+    "id": "machine",
+    "label": "The drinks machine",
+    "looks": [
+     {
+      "from": 10,
+      "to": 13,
+      "text": "If you press soup you get tea. If you press tea you get tea."
+     }
+    ]
+   }
+  ],
+  "people": [
+   {
+    "id": "jason",
+    "lines": [
+     {
+      "from": 10,
+      "to": 13,
+      "text": "\"This one's free,\" said Jason. He moved his bag. It was already on the floor. He moved it anyway."
+     }
+    ],
+    "plays": true,
+    "days": [
+     "Mon",
+     "Tue",
+     "Wed",
+     "Thu",
+     "Fri"
+    ]
+   }
+  ],
+  "activities": [
+   {
+    "id": "history",
+    "label": "Do the history essay",
+    "lines": [
+     "It was about a king who'd gone into a wood and not come out. Sam wrote that he'd had no safe squares. He got a B.",
+     "He read the same page three times. Then he turned it over, and drew eight squares by eight on the back."
+    ],
+    "from": 10,
+    "to": 13
+   }
+  ]
+ },
+ {
+  "id": "services",
+  "from": 12,
+  "to": 13,
+  "training": false,
+  "looks": [
+   {
+    "from": 12,
+    "to": 13,
+    "text": "The belt goes round. It's ten past three. There's nobody in the world who's hungry."
+   }
+  ],
+  "things": [
+   {
+    "id": "belt",
+    "label": "The belt",
+    "looks": [
+     {
+      "from": 12,
+      "to": 13,
+      "text": "You do one side, and then you do the other side. If you put them down quietly, it's like they aren't there."
+     }
+    ]
+   }
+  ],
+  "people": [
+   {
+    "id": "colin",
+    "lines": [
+     {
+      "from": 12,
+      "to": 13,
+      "text": "\"Fancy a quick one?\" said Colin. He'd already moved the rook's pawn."
+     }
+    ],
+    "plays": true
+   }
+  ],
+  "activities": [
+   {
+    "id": "shift",
+    "label": "Do the shift",
+    "lines": [
+     "Four hundred and eleven trays. Somebody had left a whole pudding. Colin said that it was the rules that you had to look sad for a second, and then you could eat it.",
+     "He counted them in German, to stay awake. He only knew up to twelve. He went round thirty-four times."
+    ],
+    "from": 12,
+    "to": 13
+   }
+  ]
+ }
+]

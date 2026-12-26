@@ -50,7 +50,7 @@ Over by the stove Gared had stopped stirring.
 Every night, then, till the end of February, there was Mike in the grey jacket, and he got better at it. He got so good that Sam didn't like it at all. He'd sigh. He'd look at his wrist. He'd murmur something true. And Len was sitting on the other side of the board, with a flask. They'd got him in for it; he could play for hours, at one speed, whatever anybody did.
 "You have never finished anything," Mike whispered, "in your life."
 "Yes," said Sam. "Not much." He moved a pawn.
-! match vs=len level=medium flag=training clock=300 rated=1580
+! match vs=len level=medium flag=training clock=300
   note: He'll say things that are true. You can just say yes.
   note: There's always one piece that's unhappy. See if it would like to be somewhere else.
   note: Before you shake anybody's hand, look at the board.

@@ -141,3 +141,23 @@
   font-variant-numeric: tabular-nums;
 }
 .clock.running { background: #fff; color: #262421; }
+
+.board { position: relative; box-sizing: border-box; }
+.sq.own { touch-action: none; }
+.sq.lifted .piece, .sq.lifted .piece-flat { opacity: 0.25; }
+.dragged {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 12.5%;
+  height: 12.5%;
+  transform: translate(-50%, -58%) scale(1.15);
+  pointer-events: none;
+  z-index: 2;
+}
+[data-marks='strong'] .sq.last { outline: 3px dashed #1d1814; outline-offset: -4px; }
+[data-marks='strong'] .sq.selected { outline: 4px solid #1d1814; outline-offset: -4px; }
+[data-marks='strong'] .sq.check { outline: 5px double #fff; outline-offset: -6px; }
+[data-marks='strong'] .sq.target::after { background: #1d1814; }
+[data-marks='strong'] .sq.target.capture::after { background: transparent; border-color: #1d1814; }
+[data-marks='strong'] .sq:focus-visible { outline: 4px solid #fff; }

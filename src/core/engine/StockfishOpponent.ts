@@ -1,6 +1,8 @@
 import { ChessMatch } from '../chess/ChessMatch'
 import type { MoveInput, PromotionPiece, Square } from '../chess/types'
 import type { Opponent } from './Opponent'
+import { parseCandidates, type Candidate } from './search'
+import { pickByStyle, type Style } from './style'
 
 export interface StockfishLevel {
   id: string
@@ -30,6 +32,8 @@ export interface StockfishOptions {
   /** How long to wait for any single engine reply before giving up. */
   timeoutMs?: number
   rng?: () => number
+  /** Bends the choice between moves of similar value. */
+  style?: Style
 }
 
 const createBrowserWorker = (): EngineWorker =>
@@ -59,6 +63,9 @@ export class StockfishOpponent implements Opponent {
   private readonly minThinkMs: () => number
   private readonly timeoutMs: number
   private readonly rng: () => number
+  private readonly style: Style | undefined
+  /** Engine output since the last request. */
+  private info: string[] = []
 
   private worker: EngineWorker | null = null
   private pending: { prefix: string; resolve: (line: string) => void; reject: (err: Error) => void } | null = null
@@ -74,6 +81,7 @@ export class StockfishOpponent implements Opponent {
     this.minThinkMs = typeof think === 'function' ? think : () => think
     this.timeoutMs = opts.timeoutMs ?? 20_000
     this.rng = opts.rng ?? Math.random
+    this.style = opts.style
   }
 
   async chooseMove(fen: string, signal?: AbortSignal): Promise<MoveInput> {
@@ -87,6 +95,18 @@ export class StockfishOpponent implements Opponent {
     await minThink
     if (signal?.aborted) throw aborted()
     return move
+  }
+
+  /** The engine's best moves at full strength, whatever the level. */
+  async analyse(fen: string, count = 1, limit = 'depth 12', signal?: AbortSignal): Promise<Candidate[]> {
+    const search = this.queue.then(async () => {
+      if (signal?.aborted) throw aborted()
+      if (!this.worker) await this.start()
+      await this.search(fen, limit, count, signal, 20)
+      return parseCandidates(this.info)
+    })
+    this.queue = search.catch(() => {})
+    return search
   }
 
   dispose(): void {
@@ -103,11 +123,18 @@ export class StockfishOpponent implements Opponent {
     if (!this.worker) await this.start()
     if (signal?.aborted) throw aborted()
 
+    const count = this.style ? 5 : 1
+    const line = await this.search(fen, this.level.limit, count, signal, this.level.skill)
+    const move = parseUciMove(line.split(/\s+/)[1] ?? '')
+    return this.style ? pickByStyle(fen, move, parseCandidates(this.info), this.style, this.rng) : move
+  }
+
+  private async search(fen: string, limit: string, count: number, signal: AbortSignal | undefined, skill: number): Promise<string> {
     const stop = () => this.worker?.postMessage('stop')
     signal?.addEventListener('abort', stop)
     try {
-      const line = await this.request([`position fen ${fen}`, `go ${this.level.limit}`], 'bestmove')
-      return parseUciMove(line.split(/\s+/)[1] ?? '')
+      const setup = [`setoption name Skill Level value ${skill}`, `setoption name MultiPV value ${count}`]
+      return await this.request([...setup, `position fen ${fen}`, `go ${limit}`], 'bestmove')
     } finally {
       signal?.removeEventListener('abort', stop)
     }
@@ -119,6 +146,7 @@ export class StockfishOpponent implements Opponent {
     worker.onmessage = (ev: MessageEvent) => {
       const line = String(ev.data)
       const pending = this.pending
+      if (this.worker === worker && line.startsWith('info ')) this.info.push(line)
       if (this.worker !== worker || !pending || !line.startsWith(pending.prefix)) return
       this.pending = null
       pending.resolve(line)
@@ -127,13 +155,14 @@ export class StockfishOpponent implements Opponent {
       if (this.worker === worker) this.fail(new Error(`Chess engine failed: ${ev.message || 'could not load'}`))
     }
     await this.request(['uci'], 'uciok')
-    await this.request([`setoption name Skill Level value ${this.level.skill}`, 'isready'], 'readyok')
+    await this.request(['isready'], 'readyok')
   }
 
   /** Sends commands and resolves with the first reply line starting with `prefix`. */
   private request(commands: string[], prefix: string): Promise<string> {
     const worker = this.worker
     if (!worker) return Promise.reject(aborted())
+    this.info = []
     return new Promise<string>((resolve, reject) => {
       const timer = setTimeout(() => this.fail(new Error('Chess engine did not respond')), this.timeoutMs)
       this.pending = {

@@ -1,0 +1,12 @@
+[
+ {"id": "best_ever", "from": 2, "to": 8, "with": "mike", "place": "mikes-house"},
+ {"id": "whose_go", "from": 5, "to": 10, "days": ["Thu"], "place": "chess-club"},
+ {"id": "rematch", "from": 6, "to": 15, "with": "mary", "affinity": 10, "place": "alterations-shop"},
+ {"id": "pigs", "from": 7, "to": 22, "days": ["Thu"], "place": "chess-club"},
+ {"id": "brick_hat", "from": 7, "to": 22, "days": ["Sat", "Sun"], "place": "library-green"},
+ {"id": "atlases", "from": 10, "to": 12, "with": "jason", "place": "college"},
+ {"id": "odd_sock", "from": 12, "to": 18, "place": "sams-room"},
+ {"id": "umbrella", "from": 15, "to": 22, "place": "mikes-house"},
+ {"id": "washing_up", "from": 16, "to": 22, "with": "mike", "place": "mikes-house"},
+ {"id": "autograph", "from": 17, "to": 22, "place": "library-green"}
+]

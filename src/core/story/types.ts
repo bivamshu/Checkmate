@@ -106,6 +106,8 @@ export interface Story {
   entryPoint: string
   completionEvent: string
   scenes: ReadonlyMap<string, Scene>
+  /** A side scene: finishing it is remembered, but it is not an episode. */
+  side?: boolean
 }
 
 export interface World {

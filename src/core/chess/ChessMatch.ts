@@ -77,6 +77,17 @@ export class ChessMatch {
     return null
   }
 
+  pieces(color: Color): { square: Square; piece: Piece }[] {
+    return this.chess.board().flatMap((row) =>
+      row.flatMap((p) => (p?.color === color ? [{ square: p.square as Square, piece: { type: p.type, color } }] : [])),
+    )
+  }
+
+  /** Squares of `by`'s pieces that attack `square`, or defend it if the piece there is their own. */
+  attackers(square: Square, by: Color): Square[] {
+    return this.chess.attackers(square, by) as Square[]
+  }
+
   legalMoves(): MoveInput[] {
     if (this.isOver()) return []
     return this.chess.moves({ verbose: true }).map((m) => ({
@@ -182,4 +193,18 @@ export function startingPosition({ fen, moves }: { fen?: string; moves?: string 
   const match = new ChessMatch(fen)
   for (const san of moves?.split(' ') ?? []) match.moveSan(san)
   return match
+}
+
+/** Reads a stored game back, with every move played. Null if the text is not a game. */
+export function matchFromPgn(pgn: string): ChessMatch | null {
+  try {
+    const c = new Chess()
+    c.loadPgn(pgn)
+    const fen = c.getHeaders().FEN
+    const match = new ChessMatch(fen || undefined)
+    for (const m of c.history()) if (!match.moveSan(m)) return null
+    return match
+  } catch {
+    return null
+  }
 }

@@ -1,0 +1,9 @@
+.portrait { flex: none; border-radius: 50%; }
+.scenery {
+  display: block;
+  width: 100%;
+  height: 160px;
+  border-radius: 8px;
+  filter: saturate(0.85);
+}
+.scenery.small { height: 84px; }

@@ -26,7 +26,13 @@ describe('migrate', () => {
       relationships: { mike: { affinity: 5, flags: {} } },
       world: { day: 3, unlockedLocations: ['l'] },
     }
-    expect(migrate(structuredClone(v1))).toEqual({ ...v1, version: 2, story: { ...v1.story, checkpoint: null } })
+    expect(migrate(structuredClone(v1))).toEqual({
+      ...v1,
+      version: 3,
+      story: { ...v1.story, checkpoint: null },
+      career: { ...v1.career, tournament: null, results: [] },
+      training: { solved: {} },
+    })
   })
 
   it('applies steps in order up to the target', () => {

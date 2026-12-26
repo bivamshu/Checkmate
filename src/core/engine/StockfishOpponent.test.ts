@@ -58,8 +58,8 @@ describe('StockfishOpponent', () => {
     expect(await opponent.chooseMove(FEN)).toMatchObject({ from: 'e2', to: 'e4' })
     await opponent.chooseMove(FEN)
     expect(workers).toHaveLength(1)
-    expect(workers[0].sent.slice(0, 5)).toEqual([
-      'uci', 'setoption name Skill Level value 5', 'isready', `position fen ${FEN}`, 'go depth 3',
+    expect(workers[0].sent.slice(0, 6)).toEqual([
+      'uci', 'isready', 'setoption name Skill Level value 5', 'setoption name MultiPV value 1', `position fen ${FEN}`, 'go depth 3',
     ])
     expect(searches(workers[0])).toBe(2)
   })

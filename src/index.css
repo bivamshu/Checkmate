@@ -32,3 +32,33 @@ body {
 button {
   font: inherit;
 }
+
+[data-board='club'] {
+  --board-frame: #2f4034;
+  --sq-light: #e8e6d0;
+  --sq-dark: #6f8f6a;
+}
+[data-board='buttons'] {
+  --board-frame: #333c4a;
+  --sq-light: #e4e0dc;
+  --sq-dark: #7f8ea3;
+}
+[data-text='large'] { font-size: 18.5px; }
+[data-text='larger'] { font-size: 21px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion='reduced']) :is(.beat:not(.past), .screen, .scenery) { animation: arrive 0.35s ease-out; }
+}

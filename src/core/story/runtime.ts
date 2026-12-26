@@ -123,6 +123,7 @@ export function applyToSave(story: Story, state: StoryState, save: SaveData): vo
   for (const [id, affinity] of Object.entries(state.affinity)) {
     save.relationships[id] = { ...(save.relationships[id] ?? { flags: {} }), affinity }
   }
+  if (story.side) return
   save.story.currentEpisode = state.done ? null : story.episodeId
   save.story.checkpoint = state.done ? null : state.position
   if (state.done && !save.story.completedEpisodes.includes(story.episodeId)) save.story.completedEpisodes.push(story.episodeId)

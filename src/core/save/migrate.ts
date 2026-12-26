@@ -12,6 +12,13 @@ type Step = (old: Record<string, unknown>) => Record<string, unknown>
 export const MIGRATIONS: Record<number, Step> = {
   // v2 adds the player's place inside the current episode.
   1: (v1) => ({ ...v1, version: 2, story: { ...(v1.story as SaveDataV1['story']), checkpoint: null } }),
+  // v3 adds club tournaments and puzzles.
+  2: (v2) => ({
+    ...v2,
+    version: 3,
+    career: { ...(v2.career as SaveDataV1['career']), tournament: null, results: [] },
+    training: { solved: {} },
+  }),
 }
 
 export function migrate(raw: unknown, migrations: Record<number, Step> = MIGRATIONS, target = CURRENT_SAVE_VERSION): SaveData {
