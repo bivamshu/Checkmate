@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-13",
+  "season": "season-01",
+  "number": 13,
+  "title": "Viktor",
+  "synopsis": "First prize is eleven weeks of trays. There's a man there who doesn't look at the board.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-12"
+  ],
+  "entryPoint": "spring_congress",
+  "completionEvent": "s01e13_completed",
+  "characters": [
+    "sam",
+    "accountant",
+    "viktor"
+  ],
+  "locations": [
+    "hotel"
+  ],
+  "contentVersion": 1
+}

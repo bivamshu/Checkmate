@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-22",
+  "season": "season-01",
+  "number": 22,
+  "title": "The Car Park",
+  "synopsis": "The last sheet goes up. Two fingers go along the same row.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-21"
+  ],
+  "entryPoint": "last_sheet",
+  "completionEvent": "s01e22_completed",
+  "characters": [
+    "sam",
+    "gared",
+    "mary"
+  ],
+  "locations": [
+    "city-hall",
+    "mikes-house",
+    "sams-room"
+  ],
+  "contentVersion": 1
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-16",
+  "season": "season-01",
+  "number": 16,
+  "title": "The Horses",
+  "synopsis": "Twenty-three children, one letter from a long way off, and a cup that needs emptying.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-15"
+  ],
+  "entryPoint": "infants",
+  "completionEvent": "s01e16_completed",
+  "characters": [
+    "sam",
+    "wilf",
+    "priya",
+    "cardigan",
+    "mary"
+  ],
+  "locations": [
+    "chess-club",
+    "alterations-shop",
+    "community-hall",
+    "bus-stop"
+  ],
+  "contentVersion": 1
+}

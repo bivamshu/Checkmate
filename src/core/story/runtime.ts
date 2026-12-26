@@ -12,10 +12,25 @@ export interface StoryState {
 const RATING_FLAG = 'online.rating'
 const NAME_FLAG = 'online.name'
 const START_RATING = 400
+/** Sam's tournament rating. Unset until he has one. */
+const CLUB_FLAG = 'club.rating'
 
 export function onlineRating(state: StoryState): number {
   const r = state.flags[RATING_FLAG]
   return typeof r === 'number' ? r : START_RATING
+}
+
+export function clubRating(state: Pick<StoryState, 'flags'>): number | null {
+  const r = state.flags[CLUB_FLAG]
+  return typeof r === 'number' ? r : null
+}
+
+/** Fills {rating} and {online} in authored text with Sam's current numbers. */
+export function fillText(state: StoryState, text: string): string {
+  return text
+    .replaceAll('{rating}', String(clubRating(state) ?? 'unrated'))
+    .replaceAll('{online}', String(onlineRating(state)))
+    .replaceAll('{username}', onlineName(state))
 }
 
 /** Sam's username on the online site, chosen in the story. */
@@ -40,8 +55,14 @@ function settle(story: Story, state: StoryState): StoryState {
     const scene = story.scenes.get(sceneId)
     if (!scene) throw new Error(`Unknown scene "${sceneId}"`)
     for (; beat < scene.beats.length; beat++) {
-      const cond = scene.beats[beat].if ?? {}
-      if (Object.entries(cond).every(([k, v]) => state.flags[k] === v)) return { ...state, position: { sceneId, beat } }
+      const b = scene.beats[beat]
+      const holds = ([k, v]: [string, FlagValue | FlagValue[]]) =>
+        Array.isArray(v) ? v.includes(state.flags[k]) : state.flags[k] === v
+      if (!Object.entries(b.if ?? {}).every(holds)) continue
+      if (b.type !== 'set') return { ...state, position: { sceneId, beat } }
+      const flags = { ...state.flags, ...b.set }
+      for (const [k, by] of Object.entries(b.add ?? {})) flags[k] = (typeof flags[k] === 'number' ? flags[k] : 0) + by
+      state = { ...state, flags }
     }
     if (!scene.next) {
       return { ...state, position: { sceneId, beat }, done: true, flags: { ...state.flags, [story.completionEvent]: true } }
@@ -91,6 +112,8 @@ export function finishMatch(story: Story, state: StoryState, result: MatchResult
   if (b?.type !== 'match') return state
   const flags = { ...state.flags, [b.flag]: result }
   if (b.online) flags[RATING_FLAG] = ratingAfter(onlineRating(state), b.online.rating, result)
+  const club = clubRating(state)
+  if (b.rated && club !== null) flags[CLUB_FLAG] = ratingAfter(club, b.rated, result)
   return step(story, { ...state, flags })
 }
 

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-14",
+  "season": "season-01",
+  "number": 14,
+  "title": "Zugzwang",
+  "synopsis": "Whoever has to move loses. So Sam doesn't.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-13"
+  ],
+  "entryPoint": "april",
+  "completionEvent": "s01e14_completed",
+  "characters": [
+    "sam",
+    "mike"
+  ],
+  "locations": [
+    "sams-room",
+    "sams-house",
+    "bus-stop"
+  ],
+  "contentVersion": 1
+}

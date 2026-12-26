@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-12",
+  "season": "season-01",
+  "number": 12,
+  "title": "Minimum",
+  "synopsis": "A room with a lock, a belt of trays, and three hours' sleep.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-11"
+  ],
+  "entryPoint": "room",
+  "completionEvent": "s01e12_completed",
+  "characters": [
+    "sam",
+    "colin",
+    "man-in-fleece",
+    "mary",
+    "gared",
+    "jason"
+  ],
+  "locations": [
+    "sams-room",
+    "services",
+    "chess-club",
+    "college"
+  ],
+  "contentVersion": 1
+}

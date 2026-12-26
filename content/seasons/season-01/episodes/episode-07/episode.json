@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-07",
+  "season": "season-01",
+  "number": 7,
+  "title": "The Hinge",
+  "synopsis": "The tally reaches the hinge of the pantry door, and somebody says the wrong thing by the tea.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-06"
+  ],
+  "entryPoint": "hinge",
+  "completionEvent": "s01e07_completed",
+  "characters": [
+    "sam",
+    "mike",
+    "gared"
+  ],
+  "locations": [
+    "mikes-house",
+    "school-hall"
+  ],
+  "contentVersion": 1
+}

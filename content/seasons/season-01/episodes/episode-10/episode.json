@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-10",
+  "season": "season-01",
+  "number": 10,
+  "title": "College",
+  "synopsis": "A glass front, a car in the drive at ten to four, and a postcard with a donkey on it.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-09"
+  ],
+  "entryPoint": "glass",
+  "completionEvent": "s01e10_completed",
+  "characters": [
+    "sam",
+    "atlas-shrugged-off",
+    "jason",
+    "gared"
+  ],
+  "locations": [
+    "college",
+    "sams-house",
+    "chess-club"
+  ],
+  "contentVersion": 1
+}

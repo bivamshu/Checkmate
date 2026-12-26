@@ -2,8 +2,8 @@
 import type { FlagValue } from '../save/schema'
 
 interface BeatBase {
-  /** Beat is skipped unless every listed flag has exactly this value. */
-  if?: Record<string, FlagValue>
+  /** Beat is skipped unless every listed flag has this value, or one of these values. */
+  if?: Record<string, FlagValue | FlagValue[]>
 }
 
 export interface TextBeat extends BeatBase {
@@ -13,16 +13,28 @@ export interface TextBeat extends BeatBase {
   text: string
 }
 
+/** A position reached some way into a game. */
+interface Position {
+  /** Starting position; the normal one if omitted. */
+  fen?: string
+  /** SAN moves already played from there. */
+  moves?: string
+}
+
 export interface ChoiceOption {
   /** What Sam says. */
   text: string
+  /** SAN move that picks this option on the board. */
+  move?: string
   set?: Record<string, FlagValue>
   /** Change in how a character feels about Sam, by character id. */
   affinity?: Record<string, number>
 }
 
-export interface ChoiceBeat extends BeatBase {
+/** With a position, options that have a move can also be picked by playing it. */
+export interface ChoiceBeat extends BeatBase, Position {
   type: 'choice'
+  players?: { w: string; b: string }
   options: ChoiceOption[]
 }
 
@@ -34,15 +46,15 @@ export interface BoardStep {
   /** SAN move the player has to make to go on. Needs a `hint`. */
   expect?: string
   hint?: string
-  /** Lesson added to the "What Gared taught you" list. */
+  /** What happens on particular wrong moves, by SAN; other moves show the hint. */
+  replies?: Record<string, string>
+  /** Lesson added to the "What Sam has learned" list. */
   note?: string
 }
 
 /** A scripted game or position, told one step at a time. */
-export interface BoardBeat extends BeatBase {
+export interface BoardBeat extends BeatBase, Position {
   type: 'board'
-  /** Starting position; the normal one if omitted. */
-  fen?: string
   /** Who is playing, by character id; shown with the pieces they have taken. */
   players?: { w: string; b: string }
   /** Shown on the online chess site instead of a real board. */
@@ -51,7 +63,7 @@ export interface BoardBeat extends BeatBase {
 }
 
 /** A full game. Stores 'win' | 'loss' | 'draw' in `flag`. */
-export interface MatchBeat extends BeatBase {
+export interface MatchBeat extends BeatBase, Position {
   type: 'match'
   opponent: string
   /** Stockfish level id. */
@@ -63,10 +75,22 @@ export interface MatchBeat extends BeatBase {
   book?: string[]
   /** Played on the online chess site, for rating points. */
   online?: { rating: number; minutes: number }
+  /** Seconds on each clock, for games away from the computer. */
+  clock?: { player: number; opponent: number }
+  /** Opponent's tournament rating, if the game counts towards Sam's. */
+  rated?: number
   flag: string
 }
 
-export type Beat = TextBeat | ChoiceBeat | BoardBeat | MatchBeat
+/** Changes flags without showing anything. */
+export interface SetBeat extends BeatBase {
+  type: 'set'
+  set?: Record<string, FlagValue>
+  /** Added to numeric flags; one that is not set yet counts as 0. */
+  add?: Record<string, number>
+}
+
+export type Beat = TextBeat | ChoiceBeat | BoardBeat | MatchBeat | SetBeat
 export type MatchResult = 'win' | 'loss' | 'draw'
 
 export interface Scene {

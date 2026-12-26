@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-09",
+  "season": "season-01",
+  "number": 9,
+  "title": "The Third Chair",
+  "synopsis": "A hot August, a small old box, and something that has been waiting since Mike was six.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-08"
+  ],
+  "entryPoint": "august",
+  "completionEvent": "s01e09_completed",
+  "characters": [
+    "sam",
+    "gared",
+    "mike"
+  ],
+  "locations": [
+    "mikes-house",
+    "sams-house"
+  ],
+  "contentVersion": 1
+}

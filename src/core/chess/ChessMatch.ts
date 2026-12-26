@@ -176,3 +176,10 @@ export class ChessMatch {
     return out.pgn()
   }
 }
+
+/** A game from a set position with some moves already played. */
+export function startingPosition({ fen, moves }: { fen?: string; moves?: string }): ChessMatch {
+  const match = new ChessMatch(fen)
+  for (const san of moves?.split(' ') ?? []) match.moveSan(san)
+  return match
+}

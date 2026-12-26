@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-04",
+  "season": "season-01",
+  "number": 4,
+  "title": "The Aftermath",
+  "synopsis": "Everybody lost something on Saturday. Sam goes back to look for it.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-03"
+  ],
+  "entryPoint": "sunday",
+  "completionEvent": "s01e04_completed",
+  "characters": [
+    "sam",
+    "jason",
+    "mike",
+    "mary",
+    "gared"
+  ],
+  "locations": [
+    "sams-kitchen",
+    "school",
+    "mikes-house",
+    "alterations-shop",
+    "bus-stop",
+    "sams-bedroom"
+  ],
+  "contentVersion": 1
+}

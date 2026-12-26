@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-15",
+  "season": "season-01",
+  "number": 15,
+  "title": "Four Plates",
+  "synopsis": "Pie, a speech that has been cut down, and nothing on the board but pawns.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-14"
+  ],
+  "entryPoint": "counting",
+  "completionEvent": "s01e15_completed",
+  "characters": [
+    "sam",
+    "gared"
+  ],
+  "locations": [
+    "mikes-house"
+  ],
+  "contentVersion": 1
+}

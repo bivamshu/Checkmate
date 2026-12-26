@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-20",
+  "season": "season-01",
+  "number": 20,
+  "title": "Bad Light",
+  "synopsis": "Six hundred people under a glass roof. Mary has seen this position before.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-19"
+  ],
+  "entryPoint": "station",
+  "completionEvent": "s01e20_completed",
+  "characters": [
+    "sam",
+    "brick-girl",
+    "mary",
+    "suit-jacket"
+  ],
+  "locations": [
+    "city-hall"
+  ],
+  "contentVersion": 1
+}

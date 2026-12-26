@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-06",
+  "season": "season-01",
+  "number": 6,
+  "title": "Away Game",
+  "synopsis": "The second team plays in a pantomime forest. Len explains about rain. Mike tries being boring.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-05"
+  ],
+  "entryPoint": "minibus",
+  "completionEvent": "s01e06_completed",
+  "characters": [
+    "sam",
+    "moira",
+    "len",
+    "cold-boy",
+    "mary",
+    "mike"
+  ],
+  "locations": [
+    "road",
+    "village-hall",
+    "mikes-house",
+    "community-hall",
+    "sams-house"
+  ],
+  "contentVersion": 1
+}

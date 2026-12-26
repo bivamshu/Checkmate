@@ -8,10 +8,29 @@ const isFlag = (v: unknown) => ['string', 'number', 'boolean'].includes(typeof v
 const recordOf = (check: (v: unknown) => boolean) => (v: unknown) => isObj(v) && Object.values(v).every(check)
 const optional = (check: (v: unknown) => boolean) => (v: unknown) => v === undefined || check(v)
 const flags = recordOf(isFlag)
+const numbers = recordOf((n) => Number.isFinite(n))
+const conditions = recordOf((v) => isFlag(v) || (Array.isArray(v) && v.length > 0 && v.every(isFlag)))
+
+/** The game a beat starts from, checked. */
+function startOf(src: string, raw: Record<string, unknown>): ChessMatch {
+  req(src, raw, 'fen', optional(str), 'a FEN string')
+  req(src, raw, 'moves', optional(str), 'SAN moves')
+  req(src, raw, 'players', optional((v) => isObj(v) && str(v.w) && str(v.b)), 'an object with "w" and "b" character ids')
+  let game: ChessMatch
+  try {
+    game = new ChessMatch(raw.fen as string | undefined)
+  } catch {
+    throw new ContentError(`${src}: "fen" is not a valid position`)
+  }
+  for (const san of ((raw.moves as string | undefined) ?? '').split(' ').filter(Boolean)) {
+    if (game.moveSan(san)?.san !== san) throw new ContentError(`${src}: "${san}" is not legal in "moves"`)
+  }
+  return game
+}
 
 function checkBeat(src: string, raw: unknown): Beat {
   if (!isObj(raw)) throw new ContentError(`${src}: not an object`)
-  req(src, raw, 'if', optional(flags), 'an object of flag values')
+  req(src, raw, 'if', optional(conditions), 'an object of flag values')
   switch (raw.type) {
     case 'text':
       req(src, raw, 'text', str, 'a non-empty string')
@@ -24,21 +43,18 @@ function checkBeat(src: string, raw: unknown): Beat {
         if (!isObj(o)) throw new ContentError(`${at}: not an object`)
         req(at, o, 'text', str, 'a non-empty string')
         req(at, o, 'set', optional(flags), 'an object of flag values')
-        req(at, o, 'affinity', optional(recordOf((n) => Number.isFinite(n))), 'an object of numbers')
+        req(at, o, 'affinity', optional(numbers), 'an object of numbers')
+        const onBoard = raw.fen !== undefined || raw.moves !== undefined
+        const san = o.move as string | undefined
+        if (san && !onBoard) throw new ContentError(`${at}: a move needs a position to be played in`)
+        if (san && startOf(src, raw).moveSan(san)?.san !== san) throw new ContentError(`${at}: "${san}" is not legal in this position`)
       })
       break
     }
     case 'board': {
-      req(src, raw, 'fen', optional(str), 'a FEN string')
-      req(src, raw, 'players', optional((v) => isObj(v) && str(v.w) && str(v.b)), 'an object with "w" and "b" character ids')
+      const game = startOf(src, raw)
       req(src, raw, 'online', optional((v) => typeof v === 'boolean'), 'true or false')
       const steps = req<unknown[]>(src, raw, 'steps', (v) => Array.isArray(v) && v.length > 0, 'a non-empty array')
-      let game: ChessMatch
-      try {
-        game = new ChessMatch(raw.fen as string | undefined)
-      } catch {
-        throw new ContentError(`${src}: "fen" is not a valid position`)
-      }
       steps.forEach((s, i) => {
         const at = `${src} step ${i}`
         if (!isObj(s)) throw new ContentError(`${at}: not an object`)
@@ -49,6 +65,12 @@ function checkBeat(src: string, raw: unknown): Beat {
           req(at, s, 'hint', str, 'a non-empty string')
           if (i === steps.length - 1) throw new ContentError(`${at}: the last step cannot wait for a move`)
         }
+        req(at, s, 'replies', optional(recordOf(str)), 'an object of texts')
+        for (const wrong of Object.keys((s.replies as object | undefined) ?? {})) {
+          if (!s.expect || wrong === s.expect || new ChessMatch(game.fen).moveSan(wrong)?.san !== wrong) {
+            throw new ContentError(`${at}: "${wrong}" is not another legal move`)
+          }
+        }
         const san = (s.move ?? s.expect) as string | undefined
         if (san && game.moveSan(san)?.san !== san) throw new ContentError(`${at}: "${san}" is not legal in this position`)
       })
@@ -56,6 +78,11 @@ function checkBeat(src: string, raw: unknown): Beat {
     }
     case 'match':
       req(src, raw, 'opponent', str, 'a character id')
+      if (startOf(src, raw).isOver()) throw new ContentError(`${src}: the game is already over`)
+      if (raw.book && (raw.fen || raw.moves)) throw new ContentError(`${src}: "book" only works from the first move`)
+      if (raw.clock && raw.online) throw new ContentError(`${src}: cannot have both "clock" and "online"`)
+      req(src, raw, 'clock', optional((v) => isObj(v) && Number(v.player) > 0 && Number(v.opponent) > 0), 'seconds for "player" and "opponent"')
+      req(src, raw, 'rated', optional((v) => Number.isInteger(v)), 'a rating')
       req(src, raw, 'level', (v) => STOCKFISH_LEVELS.some((l) => l.id === v), 'a Stockfish level id')
       req(src, raw, 'playerColor', (v) => v === 'w' || v === 'b', '"w" or "b"')
       req(src, raw, 'flag', str, 'a flag name')
@@ -71,6 +98,10 @@ function checkBeat(src: string, raw: unknown): Beat {
           if (game.moveSan(san)?.san !== san) throw new ContentError(`${src}: "${san}" is not legal in book line "${line}"`)
         }
       }
+      break
+    case 'set':
+      req(src, raw, 'set', optional(flags), 'an object of flag values')
+      req(src, raw, 'add', optional(numbers), 'an object of numbers')
       break
     default:
       throw new ContentError(`${src}: unknown beat type "${String(raw.type)}"`)
@@ -119,9 +150,9 @@ export function buildStory(ep: EpisodeManifest, list: Scene[], world: World): St
     for (const b of s.beats) {
       const cast: string[] = []
       if (b.type === 'match') cast.push(b.opponent)
-      else if (b.type === 'choice') cast.push(...b.options.flatMap((o) => Object.keys(o.affinity ?? {})))
+      else if (b.type === 'choice') cast.push(...b.options.flatMap((o) => Object.keys(o.affinity ?? {})), ...Object.values(b.players ?? {}))
       else if (b.type === 'board') cast.push(...b.steps.flatMap((st) => st.speaker ?? []), ...Object.values(b.players ?? {}))
-      else if (b.speaker) cast.push(b.speaker)
+      else if (b.type === 'text' && b.speaker) cast.push(b.speaker)
       for (const c of cast) if (!ep.characters.includes(c)) fail(`scene "${s.id}" uses unlisted character "${c}"`)
     }
   }

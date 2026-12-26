@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-17",
+  "season": "season-01",
+  "number": 17,
+  "title": "Two Places at Once",
+  "synopsis": "Mike sells a tuba and finds an air ticket that was never used.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-16"
+  ],
+  "entryPoint": "otter",
+  "completionEvent": "s01e17_completed",
+  "characters": [
+    "sam",
+    "gared",
+    "mike"
+  ],
+  "locations": [
+    "mikes-house"
+  ],
+  "contentVersion": 1
+}

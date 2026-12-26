@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-19",
+  "season": "season-01",
+  "number": 19,
+  "title": "The Form",
+  "synopsis": "Three forms, one pencil, and a question at the bottom that Sam leaves blank.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-18"
+  ],
+  "entryPoint": "forms",
+  "completionEvent": "s01e19_completed",
+  "characters": [
+    "sam",
+    "len",
+    "gared",
+    "mike",
+    "mary"
+  ],
+  "locations": [
+    "mikes-house",
+    "chess-club",
+    "gareds-car"
+  ],
+  "contentVersion": 1
+}

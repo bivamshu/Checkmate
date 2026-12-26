@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { ChessMatch } from '../../core/chess/ChessMatch'
+import { startingPosition } from '../../core/chess/ChessMatch'
 import { opposite, outcomeToPgnResult, type Color, type GameOutcome, type MoveInput } from '../../core/chess/types'
 import { StockfishOpponent, type StockfishLevel } from '../../core/engine/StockfishOpponent'
 import type { GameRecord } from '../../core/save/schema'
@@ -35,6 +35,10 @@ interface ChessGameProps {
   book?: readonly string[]
   /** Online look: ratings, clocks and flat pieces. */
   online?: { minutes: number; playerRating: number; opponentRating: number }
+  /** Position to start from, with any moves already played. */
+  start?: { fen?: string; moves?: string }
+  /** Seconds on each clock, for games over a real board. */
+  clock?: { player: number; opponent: number }
   eventName: string
   allowUndo?: boolean
   /** Called once when the game ends. May return a message to show the player. */
@@ -48,21 +52,27 @@ interface ChessGameProps {
 
 /** One game against Stockfish. Give it a new `key` to start another. */
 export function ChessGame(props: ChessGameProps) {
-  const { level, human, opponentName, playerName = 'Sam', book, online, eventName } = props
+  const { level, human, opponentName, playerName = 'Sam', book, online, start, clock, eventName } = props
   const { allowUndo = true, onRecord, settings, actions, afterGame } = props
   const isOnline = !!online
   const opponent = useMemo(
     () => new StockfishOpponent(level, isOnline ? { minThinkMs: onlineThinkMs } : {}),
     [level, isOnline],
   )
-  const [match] = useState(() => new ChessMatch())
+  const [match] = useState(() => startingPosition(start ?? {}))
+  const [openingMoves] = useState(match.history.length)
   const [, setVersion] = useState(0)
   const [engineError, setEngineError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
   const [saveNotice, setSaveNotice] = useState<string | null>(null)
-  const startMs = (online?.minutes ?? 0) * 60_000
-  const [clocks, setClocks] = useState({ w: startMs, b: startMs })
-  const remaining = useRef({ w: startMs, b: startMs })
+  const timed = !!online || !!clock
+  const [startMs] = useState(() => {
+    const mine = online ? online.minutes * 60_000 : (clock?.player ?? 0) * 1000
+    const theirs = online ? mine : (clock?.opponent ?? 0) * 1000
+    return human === 'w' ? { w: mine, b: theirs } : { w: theirs, b: mine }
+  })
+  const [clocks, setClocks] = useState(startMs)
+  const remaining = useRef({ ...startMs })
   const recorded = useRef(false)
   const rerender = useCallback(() => setVersion((v) => v + 1), [])
 
@@ -96,8 +106,8 @@ export function ChessGame(props: ChessGameProps) {
     // match.history.length changes on every move/undo, re-arming the effect.
   }, [thinking, match, opponent, book, rerender, match.history.length, attempt])
 
-  // Run the clock of whoever is to move, once both sides have made a move.
-  const clockRunning = isOnline && !over && !engineError && match.history.length >= 2
+  // Run the clock of whoever is to move, once both sides have made a move here.
+  const clockRunning = timed && !over && !engineError && match.history.length >= openingMoves + 2
   const turn = match.turn
   useEffect(() => {
     if (!clockRunning) return
@@ -173,7 +183,7 @@ export function ChessGame(props: ChessGameProps) {
       color={color}
       name={color === human ? playerName : opponentName}
       rating={color === human ? online?.playerRating : online?.opponentRating}
-      clockMs={online && clocks[color]}
+      clockMs={timed ? clocks[color] : undefined}
       pieces={isOnline ? 'flat' : 'classic'}
     />
   )

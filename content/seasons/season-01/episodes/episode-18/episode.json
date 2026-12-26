@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-18",
+  "season": "season-01",
+  "number": 18,
+  "title": "Move Eleven",
+  "synopsis": "Jason would like something for Christmas. It isn't a nice thing to ask.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-17"
+  ],
+  "entryPoint": "party",
+  "completionEvent": "s01e18_completed",
+  "characters": [
+    "sam",
+    "jason",
+    "gared"
+  ],
+  "locations": [
+    "chess-club"
+  ],
+  "contentVersion": 1
+}

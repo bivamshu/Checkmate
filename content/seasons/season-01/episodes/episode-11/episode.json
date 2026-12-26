@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-11",
+  "season": "season-01",
+  "number": 11,
+  "title": "The Third Step",
+  "synopsis": "Sam has always known how he'd leave. He'd had it all worked out.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-10"
+  ],
+  "entryPoint": "november",
+  "completionEvent": "s01e11_completed",
+  "characters": [
+    "sam",
+    "second-breakfast",
+    "mike",
+    "jason"
+  ],
+  "locations": [
+    "sams-house",
+    "sams-bedroom",
+    "sams-kitchen",
+    "road",
+    "chess-club"
+  ],
+  "contentVersion": 1
+}

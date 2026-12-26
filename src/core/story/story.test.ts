@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { loadCatalog, loadStory } from '../content/loadContent'
-import { newSave } from '../save/schema'
+import { newSave, type FlagValue } from '../save/schema'
 import { buildStory, parseScene } from './parse'
 import { advance, applyToSave, begin, choose, currentBeat, finishMatch, onlineRating, ratingAfter, type StoryState } from './runtime'
 import type { EpisodeManifest } from '../content/types'
@@ -89,6 +89,32 @@ describe('story runtime', () => {
 
 describe('shipped episodes', () => {
   const episodes = [...loadCatalog().episodesById.values()]
+  const beatsOf = (s: Story) => [...s.scenes.values()].flatMap((sc) => sc.beats)
+
+  /** Every value each flag can be given in a story. */
+  function settable(s: Story): Map<string, Set<FlagValue>> {
+    const out = new Map<string, Set<FlagValue>>()
+    const add = (k: string, v: FlagValue) => out.set(k, (out.get(k) ?? new Set()).add(v))
+    for (const b of beatsOf(s)) {
+      if (b.type === 'match') for (const r of ['win', 'loss', 'draw']) add(b.flag, r)
+      const sets = b.type === 'choice' ? b.options.map((o) => o.set ?? {}) : b.type === 'set' ? [b.set ?? {}] : []
+      for (const set of sets) Object.entries(set).forEach(([k, v]) => add(k, v))
+    }
+    return out
+  }
+
+  /** Every combination of the earlier episodes' flags that this one looks at. */
+  function carriedFlags(s: Story): Record<string, FlagValue>[] {
+    const own = settable(s)
+    const number = (id: string) => loadCatalog().episodesById.get(id)!.number
+    const earlier = episodes.filter((e) => e.number < number(s.episodeId)).map((e) => settable(loadStory(e.id)))
+    const checked = new Set(beatsOf(s).flatMap((b) => Object.keys(b.if ?? {})).filter((k) => !own.has(k)))
+    return [...checked].reduce<Record<string, FlagValue>[]>((all, k) => {
+      const values = new Set(earlier.flatMap((m) => [...(m.get(k) ?? [])]))
+      expect(values.size, `${s.episodeId} checks "${k}", which nothing sets`).toBeGreaterThan(0)
+      return all.flatMap((flags) => [...values].map((v) => ({ ...flags, [k]: v })))
+    }, [{}])
+  }
 
   it.each(episodes.map((e) => [e.id]))('%s can be finished with every choice and result', (id) => {
     const s = loadStory(id)
@@ -106,7 +132,11 @@ describe('shipped episodes', () => {
       return [...flags]
     }
     const visited = new Set<string>()
-    const todo = [begin(s, newSave())]
+    const todo = carriedFlags(s).map((flags) => {
+      const save = newSave()
+      Object.assign(save.story.flags, flags)
+      return begin(s, save)
+    })
     let endings = 0
     while (todo.length > 0) {
       const st = todo.pop()!
@@ -125,7 +155,7 @@ describe('shipped episodes', () => {
     }
     expect(endings).toBeGreaterThan(0)
     // Every written beat is reachable: catches typos in flag names and orphaned scenes.
-    const all = [...s.scenes.values()].flatMap((sc) => sc.beats.map((_, i) => `${sc.id}:${i}`))
+    const all = [...s.scenes.values()].flatMap((sc) => sc.beats.flatMap((b, i) => (b.type === 'set' ? [] : `${sc.id}:${i}`)))
     expect(all.filter((k) => !seen.has(k))).toEqual([])
   })
 })

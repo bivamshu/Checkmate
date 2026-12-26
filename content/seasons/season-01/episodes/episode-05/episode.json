@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-05",
+  "season": "season-01",
+  "number": 5,
+  "title": "The Rival",
+  "synopsis": "A red exercise book, a light on the landing, and what the dot was for.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-04"
+  ],
+  "entryPoint": "december",
+  "completionEvent": "s01e05_completed",
+  "characters": [
+    "sam",
+    "pasta-weather",
+    "mike",
+    "len",
+    "jason",
+    "gared"
+  ],
+  "locations": [
+    "sams-bedroom",
+    "sams-house",
+    "school",
+    "chess-club",
+    "mikes-house",
+    "leisure-centre",
+    "gareds-car"
+  ],
+  "contentVersion": 1
+}

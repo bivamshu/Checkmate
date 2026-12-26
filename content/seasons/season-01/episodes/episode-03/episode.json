@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "season-01-episode-03",
+  "season": "season-01",
+  "number": 3,
+  "title": "The Tournament",
+  "synopsis": "Under-18s, twelve boards, one bell. Sam meets a girl under a table and a boy who asks him a question he can't answer.",
+  "status": "in-development",
+  "requires": [
+    "season-01-episode-02"
+  ],
+  "entryPoint": "before_dawn",
+  "completionEvent": "s01e03_completed",
+  "characters": [
+    "sam",
+    "jason",
+    "wilf",
+    "mike",
+    "mary",
+    "gared"
+  ],
+  "locations": [
+    "mikes-house",
+    "community-hall",
+    "gareds-car",
+    "sams-bedroom"
+  ],
+  "contentVersion": 1
+}
