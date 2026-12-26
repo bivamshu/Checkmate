@@ -4,6 +4,7 @@ import type { SaveStore } from '../../core/save/SaveStore'
 import { readSave } from '../../core/save/updateSave'
 import { BOARD_UNLOCK, type BoardTheme, type Difficulty, type Settings } from '../../core/settings/settings'
 import { periodOf } from '../../core/town/town'
+import { downloadSave } from './downloadSave'
 import { useSettings } from './useSettings'
 
 const DIFFICULTY: [Difficulty, string, string][] = [
@@ -30,12 +31,7 @@ export function SettingsScreen({ store }: { store: SaveStore }) {
   const file = useRef<HTMLInputElement>(null)
 
   function exportSave() {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(readSave(store), null, 1)], { type: 'application/json' }))
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `checkmate-save-${new Date().toISOString().slice(0, 10)}.json`
-    a.click()
-    URL.revokeObjectURL(url)
+    downloadSave(store)
     setMessage('Saved to a file.')
   }
 
@@ -44,6 +40,7 @@ export function SettingsScreen({ store }: { store: SaveStore }) {
       const save = migrate(JSON.parse(await f.text()))
       if (!Array.isArray(save.story?.completedEpisodes) || !Array.isArray(save.career?.games)) throw new Error('Not a Checkmate save')
       store.save(save)
+      store.games.clear()
       setPeriod(periodOf(save))
       setMessage('That’s loaded.')
     } catch (err) {

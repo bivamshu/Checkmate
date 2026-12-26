@@ -1,4 +1,4 @@
-import { CURRENT_SAVE_VERSION, type SaveData, type SaveDataV1 } from './schema'
+import { CURRENT_SAVE_VERSION, type SaveData, type SaveDataV1, type SaveDataV3 } from './schema'
 
 export class SaveError extends Error {}
 
@@ -19,6 +19,22 @@ export const MIGRATIONS: Record<number, Step> = {
     career: { ...(v2.career as SaveDataV1['career']), tournament: null, results: [] },
     training: { solved: {} },
   }),
+  // v4 adds everything in a tournament that isn't the pairings.
+  3: (v3) => {
+    const career = v3.career as SaveDataV3['career']
+    const t = career.tournament
+    return {
+      ...v3,
+      version: 4,
+      career: {
+        ...career,
+        tournament: t && {
+          ...t, id: 'v3', stage: 'wall', seed: 1, bye: null, minutes: 0, done: [], ready: { guards: 0, hints: 0, scouted: null }, games: [], playoff: null,
+        },
+        results: career.results.map((r) => ({ ...r, prizes: [] })),
+      },
+    }
+  },
 }
 
 export function migrate(raw: unknown, migrations: Record<number, Step> = MIGRATIONS, target = CURRENT_SAVE_VERSION): SaveData {

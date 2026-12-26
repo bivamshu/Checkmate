@@ -1,3 +1,4 @@
+import { KeptGames } from './KeptGames'
 import { migrate } from './migrate'
 import type { SaveData } from './schema'
 
@@ -22,10 +23,13 @@ export type LoadResult =
 export class SaveStore {
   private readonly storage: KeyValueStorage
   private readonly slot: string
+  /** Games that aren't finished. */
+  readonly games: KeptGames
 
   constructor(storage: KeyValueStorage, slot = 'main') {
     this.storage = storage
     this.slot = slot
+    this.games = new KeptGames(storage, slot)
   }
 
   private get key() {
@@ -86,5 +90,6 @@ export class SaveStore {
   clear(): void {
     this.storage.removeItem(this.key)
     this.storage.removeItem(this.backupKey)
+    this.games.clear()
   }
 }

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { startingPosition } from '../../core/chess/ChessMatch'
-import { opposite, outcomeToPgnResult, type Color, type GameOutcome, type MoveInput } from '../../core/chess/types'
+import { opposite, outcomeToPgnResult, type Color, type GameOutcome, type MoveInput, type MoveRecord } from '../../core/chess/types'
 import { StockfishOpponent, type StockfishLevel } from '../../core/engine/StockfishOpponent'
+import type { KeptGames } from '../../core/save/KeptGames'
 import type { GameRecord } from '../../core/save/schema'
 import { bookMove } from '../../core/engine/book'
 import { hintFor, ideaOf } from '../../core/engine/ideas'
@@ -50,8 +51,16 @@ interface ChessGameProps {
   /** Moves that may be taken back; no limit if omitted. */
   takebacks?: number
   hints?: number
+  /** Mistakes that Sam's hand will stop over, once each. */
+  guards?: number
   /** A friendly game: the opponent may resign, and draws can be offered. */
   casual?: boolean
+  /** Draws can be offered in a game that counts. The number is how much the opponent would like one, from 0 to 1. */
+  drawish?: number
+  /** Where to keep the game while it isn't finished, so that it can be gone on with. */
+  keep?: { games: KeptGames; key: string }
+  /** Called when the game starts or goes on, and after every move. */
+  onPly?: (ply: number, lastMove?: MoveRecord) => void
   /** Called once when the game ends. May return a message to show the player. */
   onRecord?: (game: GameRecord) => string | null
   settings?: ReactNode
@@ -64,28 +73,44 @@ interface ChessGameProps {
 /** One game against Stockfish. Give it a new `key` to start another. */
 export function ChessGame(props: ChessGameProps) {
   const { level, human, opponentName, playerName = 'Sam', book, online, start, clock, eventName } = props
-  const { opponentId, style, takebacks = Infinity, hints = 0, casual, onRecord, settings, actions, afterGame } = props
+  const { opponentId, style, takebacks = Infinity, hints = 0, guards = 0, casual, drawish, keep, onPly, onRecord, settings, actions, afterGame } = props
   const { settings: look } = useSettings()
   const isOnline = !!online
   const opponent = useMemo(
     () => new StockfishOpponent(level, { style, ...(isOnline && { minThinkMs: onlineThinkMs }) }),
     [level, isOnline, style],
   )
-  const [match] = useState(() => startingPosition(start ?? {}))
-  const [openingMoves] = useState(match.history.length)
+  const [openingMoves] = useState(() => startingPosition(start ?? {}).history.length)
+  const [{ match, kept }] = useState(() => {
+    const fresh = startingPosition(start ?? {})
+    const found = keep?.games.get(keep.key)
+    if (!found || found.human !== human) return { match: fresh, kept: null }
+    const going = startingPosition(start ?? {})
+    // If the game itself has changed since, the moves may not fit any more.
+    const fits = found.moves.every((san) => going.moveSan(san)) && !going.isOver()
+    return fits ? { match: going, kept: found } : { match: fresh, kept: null }
+  })
   const [, setVersion] = useState(0)
   const [engineError, setEngineError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
-  const [undone, setUndone] = useState(0)
+  const [undone, setUndone] = useState(kept?.undone ?? 0)
   const [hint, setHint] = useState<{ text: string; ply: number } | null>(null)
-  const [hintsUsed, setHintsUsed] = useState(0)
+  const [hintsUsed, setHintsUsed] = useState(kept?.hintsUsed ?? 0)
+  const [guardsUsed, setGuardsUsed] = useState(kept?.guardsUsed ?? 0)
+  /** Set after Sam's hand has stopped over a move, or while he looks at one. */
+  const [stopped, setStopped] = useState<{ san: string; ply: number } | null>(null)
+  const [checking, setChecking] = useState(false)
+  /** The ply at which the opponent last offered a draw. */
+  const [offeredAt, setOfferedAt] = useState<number | null>(null)
   const [asking, setAsking] = useState<'hint' | 'draw' | null>(null)
   const [refusedAt, setRefusedAt] = useState<number | null>(null)
   /** How many turns running the opponent has thought it was lost. */
   const hopeless = useRef(0)
+  const lastOffer = useRef<number | null>(null)
   const [saveNotice, setSaveNotice] = useState<string | null>(null)
   const timed = !!online || !!clock
   const [startMs] = useState(() => {
+    if (kept?.clocks) return kept.clocks
     const mine = online ? online.minutes * 60_000 : (clock?.player ?? 0) * 1000
     const theirs = online ? mine : (clock?.opponent ?? 0) * 1000
     return human === 'w' ? { w: mine, b: theirs } : { w: theirs, b: mine }
@@ -94,6 +119,33 @@ export function ChessGame(props: ChessGameProps) {
   const remaining = useRef({ ...startMs })
   const recorded = useRef(false)
   const rerender = useCallback(() => setVersion((v) => v + 1), [])
+
+  // Keep the game after every move, and when the page is closed or left.
+  const plies = match.history.length
+  useEffect(() => {
+    if (!keep) return
+    const { games, key } = keep
+    const write = () => {
+      if (match.isOver()) return
+      if (match.history.length <= openingMoves) return games.drop(key)
+      games.keep(key, {
+        human,
+        moves: match.history.slice(openingMoves).map((m) => m.san),
+        clocks: timed ? { ...remaining.current } : undefined,
+        undone,
+        hintsUsed,
+        guardsUsed,
+        level: level.id,
+      })
+    }
+    write()
+    window.addEventListener('pagehide', write)
+    return () => {
+      window.removeEventListener('pagehide', write)
+      write()
+    }
+  }, [keep, match, plies, openingMoves, human, timed, undone, hintsUsed, guardsUsed, level])
+  useEffect(() => onPly?.(plies, match.lastMove), [onPly, plies, match])
 
   const outcome = match.outcome()
   const over = outcome.status !== 'ongoing'
@@ -124,15 +176,25 @@ export function ChessGame(props: ChessGameProps) {
         if (ctrl.signal.aborted) return
         makeMove()
         rerender()
+        void considerDraw()
       })
       .catch((err) => {
         if (ctrl.signal.aborted || (err as Error).name === 'AbortError') return
         console.error(err)
         setEngineError((err as Error).message)
       })
+    /** After a quiet spell in a level game, somebody may have had enough. */
+    async function considerDraw() {
+      const ply = match.history.length
+      if (!drawish || match.isOver() || ply < 40 || ply - (lastOffer.current ?? 0) < 16 || Math.random() > drawish) return
+      const [best] = await opponent.analyse(match.fen, 1, 'depth 11').catch(() => [])
+      if (!best || Math.abs(best.score) > 40 || match.history.length !== ply || match.isOver()) return
+      lastOffer.current = ply
+      setOfferedAt(ply)
+    }
     return () => ctrl.abort()
     // match.history.length changes on every move/undo, re-arming the effect.
-  }, [thinking, match, opponent, book, rerender, match.history.length, attempt, casual, level, human])
+  }, [thinking, match, opponent, book, rerender, match.history.length, attempt, casual, level, human, drawish])
 
   // Run the clock of whoever is to move, once both sides have made a move here.
   const clockRunning = timed && !over && !engineError && match.history.length >= openingMoves + 2
@@ -154,7 +216,6 @@ export function ChessGame(props: ChessGameProps) {
     }
   }, [clockRunning, turn, match])
 
-  const plies = match.history.length
   const seen = useRef(plies)
   useEffect(() => {
     if (plies > seen.current) playSound(match.inCheck ? 'check' : match.lastMove?.captured ? 'capture' : 'move')
@@ -172,6 +233,7 @@ export function ChessGame(props: ChessGameProps) {
   useEffect(() => {
     if (!over || recorded.current) return
     recorded.current = true
+    keep?.games.drop(keep.key)
     const white = human === 'w' ? playerName : opponentName
     const black = human === 'b' ? playerName : opponentName
     const playedAt = new Date().toISOString()
@@ -188,10 +250,44 @@ export function ChessGame(props: ChessGameProps) {
     // Runs once per finished game, reporting the result of the storage write.
     // oxlint-disable-next-line react/set-state-in-effect
     if (notice) setSaveNotice(notice)
-  }, [over, outcome, match, human, playerName, opponentName, eventName, onRecord, opponentId])
+  }, [over, outcome, match, human, playerName, opponentName, eventName, onRecord, opponentId, keep])
 
   function handleMove(mv: MoveInput) {
+    if (guardsUsed < guards) return void lookTwice(mv)
     if (match.move(mv)) rerender()
+  }
+
+  /** Before a bad mistake is made, Sam's hand stops over it. */
+  async function lookTwice(mv: MoveInput) {
+    if (checking) return
+    const { fen } = match
+    const ply = match.history.length
+    const after = startingPosition({ fen })
+    const played = after.move(mv)
+    if (!played) return
+    setChecking(true)
+    let bad = false
+    try {
+      if (!after.isOver()) {
+        const cap = (n: number) => Math.max(-900, Math.min(900, n))
+        const [best] = await opponent.analyse(fen, 1, 'depth 10')
+        const [reply] = await opponent.analyse(after.fen, 1, 'depth 10')
+        bad = !!best && !!reply && best.score > -500 && cap(best.score) + cap(reply.score) >= 250
+      }
+    } catch (err) {
+      if ((err as Error).name === 'AbortError') return
+      console.warn('Could not look twice', err)
+    }
+    setChecking(false)
+    // The clock may have run out while he looked.
+    if (match.fen !== fen || match.isOver()) return rerender()
+    if (bad) {
+      setGuardsUsed((n) => n + 1)
+      setStopped({ san: played.san, ply })
+      return
+    }
+    match.move(mv)
+    rerender()
   }
 
   function undo() {
@@ -240,6 +336,11 @@ export function ChessGame(props: ChessGameProps) {
     rerender()
   }
 
+  function takeDraw() {
+    match.agreeDraw()
+    rerender()
+  }
+
   function retryEngine() {
     setEngineError(null)
     setAttempt((n) => n + 1)
@@ -273,7 +374,7 @@ export function ChessGame(props: ChessGameProps) {
         <Board
           match={match}
           orientation={human}
-          interactive={over || thinking ? 'none' : human}
+          interactive={over || thinking || checking ? 'none' : human}
           onMove={handleMove}
           pieces={isOnline ? 'flat' : look.pieces}
         />
@@ -310,6 +411,21 @@ export function ChessGame(props: ChessGameProps) {
           </p>
         )}
 
+        {stopped && !over && stopped.ply === history.length && (
+          <p className="hint" role="status">
+            He’d got hold of it. {stopped.san}. Then his hand stopped, all by itself, and he sat on it. “What do they want?”
+          </p>
+        )}
+        {offeredAt === history.length && !over && (
+          <div className="offer" role="status">
+            <p>{opponentName} looked up. “Would you like a draw?”</p>
+            <div className="choices">
+              <button onClick={takeDraw}>Shake hands on it</button>
+              <button onClick={() => setOfferedAt(null)}>Play on</button>
+            </div>
+          </div>
+        )}
+
         {settings}
 
         <ol className="moves" aria-label="Move list">
@@ -334,7 +450,7 @@ export function ChessGame(props: ChessGameProps) {
               {hints < Infinity && ` (${hints - hintsUsed})`}
             </button>
           )}
-          {casual && (
+          {(casual || drawish !== undefined) && (
             <button onClick={offerDraw} disabled={over || thinking || !!asking || refusedAt === history.length}>
               Offer a draw
             </button>

@@ -84,9 +84,10 @@ interface PuzzleViewProps {
   onSolved: (mistakes: number) => void
   onNext: (() => void) | null
   onBack: () => void
+  backLabel?: string
 }
 
-function PuzzleView({ puzzle, title, onSolved, onNext, onBack }: PuzzleViewProps) {
+export function PuzzleView({ puzzle, title, onSolved, onNext, onBack, backLabel = 'Back to the list' }: PuzzleViewProps) {
   const { settings } = useSettings()
   const [done, setDone] = useState(0)
   const [mistakes, setMistakes] = useState(0)
@@ -148,7 +149,7 @@ function PuzzleView({ puzzle, title, onSolved, onNext, onBack }: PuzzleViewProps
             </button>
           )}
           {!finished && !wrong && puzzle.hint && <button onClick={() => { setWrong(true); setMistakes((n) => n + 1) }}>Hint</button>}
-          <button onClick={onBack}>Back to the list</button>
+          <button onClick={onBack}>{backLabel}</button>
         </div>
       </aside>
     </div>

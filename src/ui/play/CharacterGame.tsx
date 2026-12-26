@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react'
-import type { Color, GameOutcome } from '../../core/chess/types'
+import { useMemo, useState, type ReactNode } from 'react'
+import type { Color, GameOutcome, MoveRecord } from '../../core/chess/types'
 import { stepAt } from '../../core/content/ranges'
 import type { Person } from '../../core/people/people'
 import type { GameRecord } from '../../core/save/schema'
@@ -22,13 +22,27 @@ interface CharacterGameProps {
   clock?: { player: number; opponent: number }
   /** A game that counts: limited help, and nobody gives up early. */
   serious?: boolean
+  /** What the unfinished game is kept under. */
+  keepAs?: string
+  /** On top of the help the difficulty gives. */
+  extra?: { hints: number; guards: number }
+  drawish?: number
+  /** Knows how they play without having played them. */
+  scouted?: boolean
+  onPly?: (ply: number, lastMove?: MoveRecord) => void
+  /** What's going on in the rest of the room. */
+  room?: ReactNode
   onRecord: (game: GameRecord) => string | null
   actions?: ReactNode
   afterGame?: (outcome: GameOutcome) => ReactNode
 }
 
 /** A game against someone Sam knows, who plays the way they play and has something to say about it. */
-export function CharacterGame({ id, name, person, period, human, store, eventName, clock, serious, onRecord, actions, afterGame }: CharacterGameProps) {
+export function CharacterGame(props: CharacterGameProps) {
+  const { id, name, person, period, store, eventName, clock, serious, keepAs, extra, drawish, scouted, onPly, room, onRecord, actions, afterGame } = props
+  const keep = useMemo(() => (keepAs ? { games: store.games, key: keepAs } : undefined), [store, keepAs])
+  // A game that is gone on with keeps its colours, whatever day it is.
+  const [human] = useState(() => keep?.games.get(keep.key)?.human ?? props.human)
   const { settings } = useSettings()
   const [face, setFace] = useState<Face>('calm')
   const [said, setSaid] = useState(person.say.start)
@@ -45,7 +59,11 @@ export function CharacterGame({ id, name, person, period, human, store, eventNam
       eventName={eventName}
       casual={!serious}
       takebacks={serious ? (clock ? 0 : help.takebacks) : Infinity}
-      hints={serious ? help.hints : settings.difficulty === 'challenge' ? 0 : Infinity}
+      hints={serious ? help.hints + (extra?.hints ?? 0) : settings.difficulty === 'challenge' ? 0 : Infinity}
+      guards={extra?.guards}
+      drawish={drawish}
+      keep={keep}
+      onPly={onPly}
       onRecord={(g) => {
         const drawn = g.result === '1/2-1/2'
         const won = !drawn && (g.result === '1-0') === (human === 'w')
@@ -61,7 +79,8 @@ export function CharacterGame({ id, name, person, period, human, store, eventNam
               <Prose text={said} />
             </p>
           </div>
-          <KnownFacts id={id} person={person} period={period} store={store} />
+          {room}
+          <KnownFacts id={id} person={person} period={period} store={store} scouted={scouted} open={scouted} />
         </>
       }
       actions={actions}

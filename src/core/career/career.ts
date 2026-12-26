@@ -74,7 +74,14 @@ export function achievements(save: SaveData, names: Record<string, string>): Ach
   const solved = Object.values(save.training.solved)
   if (solved.length >= 10) has.add('ten')
   if (solved.filter((s) => s.mistakes === 0).length >= 10) has.add('clean')
-  if (save.career.results.some((r) => r.place === 1)) has.add('cup')
+  const { results } = save.career
+  const took = (title: string) => results.some((r) => r.prizes.some((p) => p.startsWith(title)))
+  if (results.some((r) => r.place === 1 && !r.team)) has.add('cup')
+  if (results.some((r) => r.place === 1 && r.eventId === 'station')) has.add('station')
+  if (results.some((r) => r.team && r.team[0] > r.team[1])) has.add('team')
+  if (took('Giant-killer')) has.add('giant')
+  if (took('Best game')) has.add('best')
+  if (new Set(results.filter((r) => !r.team).map((r) => r.eventId)).size >= 4) has.add('entered')
   return [
     ['first', 'Won', 'Win a game. Any game.'],
     ['mate', 'It’s got a word', 'Finish somebody with checkmate.'],
@@ -87,6 +94,11 @@ export function achievements(save: SaveData, names: Record<string, string>): Ach
     ['gared', 'Half each', 'Draw with Gared.'],
     ['ten', 'Dog-eared', 'Finish ten puzzles.'],
     ['clean', 'Sat on his hands', 'Finish ten puzzles without a wrong try.'],
-    ['cup', 'It’ll hold buttons', 'Win a club tournament.'],
+    ['cup', 'It’ll hold buttons', 'Win a tournament.'],
+    ['giant', 'Giant-killer', 'Win the prize for beating somebody you shouldn’t have.'],
+    ['best', 'On the wall', 'Win the prize for the best game.'],
+    ['team', 'Thirty-one stops', 'Win a team match.'],
+    ['entered', 'A pencil of his own', 'Play in four different tournaments.'],
+    ['station', 'Platform one', 'Win the Station Open.'],
   ].map(([id, title, text]) => ({ id, title, text, earned: has.has(id) }))
 }

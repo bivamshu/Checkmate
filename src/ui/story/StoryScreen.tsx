@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { GameOutcome } from '../../core/chess/types'
 import type { EpisodeManifest } from '../../core/content/types'
 import type { Recap } from '../../core/content/loadContent'
@@ -62,6 +62,7 @@ export function StoryScreen({ episode, story, world, people, store, previously, 
   const beat = currentBeat(story, state)
   const { sceneId, beat: beatIndex } = state.position
   const beatKey = `${sceneId}:${beatIndex}`
+  const keep = useMemo(() => ({ games: store.games, key: `${replay ? 'again' : 'story'}:${story.episodeId}:${beatKey}` }), [store, replay, story, beatKey])
 
   useEffect(() => {
     latest.current?.scrollIntoView({ block: 'nearest' })
@@ -185,6 +186,7 @@ export function StoryScreen({ episode, story, world, people, store, previously, 
         clock={beat.clock}
         online={beat.online && { minutes: beat.online.minutes, playerRating: rating, opponentRating: beat.online.rating }}
         eventName={episode?.title ?? world.locations[location]}
+        keep={keep}
         settings={
           <>
             {beat.notes && <Notes notes={beat.notes} />}
@@ -203,7 +205,11 @@ export function StoryScreen({ episode, story, world, people, store, previously, 
                   : beat.rated && club !== null
                     ? { kind: 'club' as const, after: club }
                     : undefined
-                return updateSave(store, (s) => void s.career.games.push({ ...record, episodeId: episode?.id, rating: counted }))
+                // The story moves on with the result, so closing the page can't undo a loss.
+                return updateSave(store, (s) => {
+                  s.career.games.push({ ...record, episodeId: episode?.id, rating: counted })
+                  applyToSave(story, after, s)
+                })
               }
         }
         afterGame={(outcome) => {

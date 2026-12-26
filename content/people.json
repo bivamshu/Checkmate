@@ -926,5 +926,543 @@
    ]
   },
   "metBy": "enc.umbrella"
+ },
+ "thermos": {
+  "met": 5,
+  "metBy": "met.thermos",
+  "kind": "Defender",
+  "rating": [
+   [
+    5,
+    1420
+   ]
+  ],
+  "level": [
+   [
+    5,
+    "medium"
+   ]
+  ],
+  "style": {
+   "attack": 0.1,
+   "safety": 0.9,
+   "trades": 0.4,
+   "tricks": 0.1,
+   "leeway": 30
+  },
+  "openings": {
+   "w": [
+    "c4 e5 Nc3 Nf6 g3",
+    "c4 Nf6 Nc3 e6"
+   ],
+   "b": [
+    "e4 e6 d4 d5",
+    "d4 Nf6 c4 e6 Nf3 b6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 5,
+    "text": "She's got a thermos the size of a shell. She pours you one before she beats you."
+   }
+  ],
+  "weakness": "She doesn't mind being squashed. She minds being hurried. Open something up while she's pouring.",
+  "say": {
+   "start": "\"Sugar?\" said the woman with the thermos.",
+   "win": "\"There,\" she said, and screwed the lid back on.",
+   "lose": "\"Well, that's gone cold,\" she said. She meant the game."
+  },
+  "look": {
+   "hair": "#6b4a35",
+   "hairStyle": "tied",
+   "skin": "#e3b594",
+   "top": "#4f6b5c",
+   "extra": []
+  }
+ },
+ "dentist": {
+  "met": 5,
+  "metBy": "met.dentist",
+  "kind": "Technician",
+  "rating": [
+   [
+    5,
+    1550
+   ]
+  ],
+  "level": [
+   [
+    5,
+    "hard"
+   ]
+  ],
+  "style": {
+   "attack": 0.2,
+   "safety": 0.6,
+   "trades": 0.7,
+   "tricks": 0.1,
+   "leeway": 20
+  },
+  "openings": {
+   "w": [
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3"
+   ],
+   "b": [
+    "e4 c6 d4 d5",
+    "d4 d5 c4 c6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 5,
+    "text": "He's a real dentist. He looks at your position with his head on one side."
+   }
+  ],
+  "weakness": "He'll take one little thing at a time. If you give him something big to think about, he puts it off.",
+  "say": {
+   "start": "\"This won't take long,\" said the dentist.",
+   "win": "\"All done,\" said the dentist. \"You were very brave.\"",
+   "lose": "\"Ah,\" said the dentist. \"I should have caught that one earlier.\""
+  },
+  "look": {
+   "hair": "#3d3a38",
+   "hairStyle": "neat",
+   "skin": "#b98560",
+   "top": "#7fa0a8",
+   "extra": [
+    "glasses"
+   ]
+  }
+ },
+ "lorry": {
+  "met": 5,
+  "metBy": "met.lorry",
+  "kind": "Aggressor",
+  "rating": [
+   [
+    5,
+    1240
+   ]
+  ],
+  "level": [
+   [
+    5,
+    "medium"
+   ]
+  ],
+  "style": {
+   "attack": 0.9,
+   "safety": 0.1,
+   "trades": 0.2,
+   "tricks": 0.3,
+   "leeway": 50
+  },
+  "openings": {
+   "w": [
+    "e4 e5 f4 exf4 Nf3"
+   ],
+   "b": [
+    "e4 e5 Nf3 Nc6",
+    "d4 f5"
+   ]
+  },
+  "notes": [
+   {
+    "after": 5,
+    "text": "He parks round the back. He's only ever played in lay-bys, and it shows, and it works."
+   }
+  ],
+  "weakness": "He sets off before he's shut the doors. Look at what he's left behind him.",
+  "say": {
+   "start": "\"Right,\" said the lorry driver. \"I've got till ten.\"",
+   "win": "\"Coming through,\" he said. He had, too.",
+   "lose": "\"Jackknifed,\" said the lorry driver. He shook hands with both of his."
+  },
+  "look": {
+   "hair": "#7b5a3a",
+   "hairStyle": "crop",
+   "skin": "#dba384",
+   "top": "#c2553f",
+   "extra": [
+    "ears"
+   ]
+  }
+ },
+ "vicar": {
+  "met": 5,
+  "metBy": "met.vicar",
+  "kind": "Strategist",
+  "rating": [
+   [
+    5,
+    1180
+   ]
+  ],
+  "level": [
+   [
+    5,
+    "easy"
+   ]
+  ],
+  "style": {
+   "attack": 0.2,
+   "safety": 0.5,
+   "trades": 0.3,
+   "tricks": 0.2,
+   "leeway": 35
+  },
+  "openings": {
+   "w": [
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3"
+   ],
+   "b": [
+    "e4 e5 Nf3 Nc6",
+    "d4 d5 c4 e6 Nc3 Nf6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 5,
+    "text": "She brings her own bishops. They're a bit bigger than everybody else's."
+   }
+  ],
+  "weakness": "She can't bear to part with a bishop. She'll give you nearly anything else.",
+  "say": {
+   "start": "\"May I say something first?\" said the vicar. She didn't say it out loud.",
+   "win": "\"I'm so sorry,\" said the vicar. She was thrilled.",
+   "lose": "\"I expect that's good for me,\" said the vicar."
+  },
+  "look": {
+   "hair": "#a7683a",
+   "hairStyle": "crop",
+   "skin": "#eec3a5",
+   "top": "#2f2f36",
+   "extra": [
+    "glasses"
+   ]
+  }
+ },
+ "big-coat": {
+  "met": 5,
+  "metBy": "met.big-coat",
+  "kind": "Beginner",
+  "rating": [
+   [
+    5,
+    890
+   ]
+  ],
+  "level": [
+   [
+    5,
+    "easy"
+   ]
+  ],
+  "style": {
+   "attack": 0.7,
+   "safety": 0.1,
+   "trades": 0.2,
+   "tricks": 0.4,
+   "leeway": 60
+  },
+  "openings": {
+   "w": [
+    "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3"
+   ],
+   "b": [
+    "e4 e5 Nf3 Nc6",
+    "d4 d5 c4 e6 Nc3 Nf6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 5,
+    "text": "The coat's his brother's. You can see about four of his fingers."
+   }
+  ],
+  "weakness": "His sleeve knocks things over, and then he has to put them back, and then he's forgotten what he was doing.",
+  "say": {
+   "start": "\"My brother's good,\" said the boy in the big coat. \"I'm not him.\"",
+   "win": "\"I'm telling my *brother*,\" he said.",
+   "lose": "He put his whole face in the coat. After a bit he came out."
+  },
+  "look": {
+   "hair": "#201a18",
+   "hairStyle": "mess",
+   "skin": "#8a5a3c",
+   "top": "#54677a",
+   "extra": [
+    "small"
+   ]
+  }
+ },
+ "baby": {
+  "met": 5,
+  "metBy": "met.baby",
+  "kind": "Strategist",
+  "rating": [
+   [
+    5,
+    1630
+   ]
+  ],
+  "level": [
+   [
+    5,
+    "hard"
+   ]
+  ],
+  "style": {
+   "attack": 0.4,
+   "safety": 0.4,
+   "trades": 0.4,
+   "tricks": 0.3,
+   "leeway": 25
+  },
+  "openings": {
+   "w": [
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3",
+    "e4 e5 Nf3 Nc6 Bb5 a6"
+   ],
+   "b": [
+    "e4 c5 Nf3 d6",
+    "d4 Nf6 c4 g6 Nc3 Bg7"
+   ]
+  },
+  "notes": [
+   {
+    "after": 5,
+    "text": "The baby's asleep on her the whole time. She does everything with the other hand."
+   }
+  ],
+  "weakness": "When it wakes up she's got about four moves before she has to go. She plays them very fast.",
+  "say": {
+   "start": "\"If she cries, it's not you,\" said the woman with the baby.",
+   "win": "\"*Shh*,\" she said. She'd won. She was rocking.",
+   "lose": "\"Did you see that?\" she said, to the baby. \"That's what we *don't* do.\""
+  },
+  "look": {
+   "hair": "#2a201c",
+   "hairStyle": "bun",
+   "skin": "#a56b46",
+   "top": "#b98a55",
+   "extra": []
+  }
+ },
+ "lift": {
+  "met": 5,
+  "metBy": "met.lift",
+  "kind": "Trickster",
+  "rating": [
+   [
+    5,
+    1120
+   ]
+  ],
+  "level": [
+   [
+    5,
+    "easy"
+   ]
+  ],
+  "style": {
+   "attack": 0.4,
+   "safety": 0.2,
+   "trades": 0.1,
+   "tricks": 0.9,
+   "leeway": 60
+  },
+  "openings": {
+   "w": [
+    "e4 e5 f4 exf4 Nf3"
+   ],
+   "b": [
+    "e4 e5 Nf3 Nc6",
+    "d4 f5"
+   ]
+  },
+  "notes": [
+   {
+    "after": 5,
+    "text": "He met Bobby Fischer in a lift. Fischer said, \"Which floor?\""
+   }
+  ],
+  "weakness": "He'll tell you what Fischer would have done. It's never what he does.",
+  "say": {
+   "start": "\"I met Bobby Fischer once,\" he said. \"In a lift.\"",
+   "win": "\"*Which floor?*\" he said, very happily.",
+   "lose": "\"He'd have seen that,\" he said. He meant Fischer."
+  },
+  "look": {
+   "hair": "#cfcac2",
+   "hairStyle": "long",
+   "skin": "#e0b394",
+   "top": "#7d5360",
+   "extra": [
+    "old"
+   ]
+  }
+ },
+ "harold": {
+  "met": 5,
+  "metBy": "met.harold",
+  "kind": "Defender",
+  "rating": [
+   [
+    5,
+    1210
+   ]
+  ],
+  "level": [
+   [
+    5,
+    "easy"
+   ]
+  ],
+  "style": {
+   "attack": 0.1,
+   "safety": 0.8,
+   "trades": 0.6,
+   "tricks": 0,
+   "leeway": 35
+  },
+  "openings": {
+   "w": [
+    "d4 d5 Bf4 Nf6 e3 e6 Nf3 c5 c3"
+   ],
+   "b": [
+    "e4 c6 d4 d5",
+    "d4 d5 c4 c6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 5,
+    "text": "He's got a new knee. He tells you what it can do. It used to be his chair."
+   }
+  ],
+  "weakness": "He'll swap the lot, and then he'll have to get up, for the knee. Leave something on.",
+  "say": {
+   "start": "\"Mind the knee,\" said Harold.",
+   "win": "\"It could happen to anybody,\" said Harold.",
+   "lose": "\"Hm,\" said Harold. \"I blame the knee.\""
+  },
+  "look": {
+   "hair": "#dcd8d0",
+   "hairStyle": "bald",
+   "skin": "#e2b497",
+   "top": "#6a5a3f",
+   "extra": [
+    "tie"
+   ]
+  }
+ },
+ "headphones": {
+  "met": 5,
+  "metBy": "met.headphones",
+  "kind": "Universal player",
+  "rating": [
+   [
+    5,
+    1760
+   ]
+  ],
+  "level": [
+   [
+    5,
+    "hard"
+   ]
+  ],
+  "style": {
+   "attack": 0.6,
+   "safety": 0.3,
+   "trades": 0.3,
+   "tricks": 0.5,
+   "leeway": 25
+  },
+  "openings": {
+   "w": [
+    "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3",
+    "e4 e5 Nf3 Nc6 Bb5 a6"
+   ],
+   "b": [
+    "e4 c5 Nf3 d6",
+    "d4 Nf6 c4 g6 Nc3 Bg7"
+   ]
+  },
+  "notes": [
+   {
+    "after": 5,
+    "text": "There's nothing in the headphones. She just doesn't want to be asked."
+   }
+  ],
+  "weakness": "She's had an answer to everything since she was nine. Ask her something that hasn't got one.",
+  "say": {
+   "start": "She lifted one side of the headphones, nodded, and put it back.",
+   "win": "\"Good game,\" she said. It was the first thing she'd said all day.",
+   "lose": "She took the headphones right off. \"Do that again,\" she said."
+  },
+  "look": {
+   "hair": "#5b3a68",
+   "hairStyle": "long",
+   "skin": "#edc4a8",
+   "top": "#2f3238",
+   "extra": []
+  }
+ },
+ "council": {
+  "met": 5,
+  "metBy": "met.council",
+  "kind": "Technician",
+  "rating": [
+   [
+    5,
+    1330
+   ]
+  ],
+  "level": [
+   [
+    5,
+    "medium"
+   ]
+  ],
+  "style": {
+   "attack": 0.1,
+   "safety": 0.7,
+   "trades": 0.5,
+   "tricks": 0.1,
+   "leeway": 30
+  },
+  "openings": {
+   "w": [
+    "c4 e5 Nc3 Nf6 g3",
+    "c4 Nf6 Nc3 e6"
+   ],
+   "b": [
+    "e4 e6 d4 d5",
+    "d4 Nf6 c4 e6 Nf3 b6"
+   ]
+  },
+  "notes": [
+   {
+    "after": 5,
+    "text": "He's here in a personal capacity. He's said so twice."
+   }
+  ],
+  "weakness": "He won't do anything until he's sure it's his turn to. Give him a deadline.",
+  "say": {
+   "start": "\"In a personal capacity,\" said the man from the council, and shook hands.",
+   "win": "\"I'll put that in writing,\" he said.",
+   "lose": "\"That'll have to go to committee,\" he said. He'd gone a bit pale."
+  },
+  "look": {
+   "hair": "#8a7a68",
+   "hairStyle": "neat",
+   "skin": "#dcae8a",
+   "top": "#4b5a68",
+   "extra": [
+    "tie"
+   ]
+  }
  }
 }

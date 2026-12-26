@@ -1,6 +1,6 @@
 // Every sound is made here with the Web Audio API, so there are no recordings to load or license.
 
-export type Effect = 'move' | 'capture' | 'check' | 'tick' | 'end' | 'wrong' | 'right'
+export type Effect = 'move' | 'capture' | 'check' | 'tick' | 'end' | 'wrong' | 'right' | 'bell' | 'clap'
 /** What a place sounds like. */
 export type Mood = 'home' | 'kitchen' | 'club' | 'outside' | 'hall' | 'night' | 'none'
 
@@ -78,6 +78,14 @@ export function playSound(effect: Effect): void {
       return note(c, t, 196, 0.07, 0.25, 'triangle')
     case 'right':
       return note(c, t, 587, 0.07, 0.35)
+    case 'bell':
+      note(c, t, 1568, 0.07, 1.6)
+      note(c, t, 3140, 0.03, 0.9)
+      return note(c, t + 0.22, 1568, 0.05, 1.8)
+    case 'clap':
+      // A couple of dozen people who aren't quite together.
+      for (let i = 0; i < 70; i++) knock(c, t + Math.random() * 1.8, 1000 + Math.random() * 1400, 0.1 * (1 - i / 90), 0.05)
+      return
   }
 }
 

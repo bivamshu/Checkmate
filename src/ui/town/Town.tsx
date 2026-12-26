@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react'
-import { fieldFor, type ClubEvent } from '../../core/career/events'
-import { isFinished, startTournament } from '../../core/career/tournament'
+import { fieldFor, isOn, teamsFor, type ClubEvent } from '../../core/career/events'
+import { startTournament } from '../../core/career/tournament'
 import { loadEncounters, loadEncounterStories, loadEvents, loadPeople, loadTown, loadWorld } from '../../core/content/loadContent'
-import { during } from '../../core/content/ranges'
 import type { SaveData } from '../../core/save/schema'
 import type { SaveStore } from '../../core/save/SaveStore'
 import { readSave, updateSave } from '../../core/save/updateSave'
@@ -15,7 +14,7 @@ import { CharacterGame } from '../play/CharacterGame'
 import { setMood } from '../sound/audio'
 import { Prose } from '../story/Prose'
 import { StoryScreen } from '../story/StoryScreen'
-import { TournamentScreen } from './TournamentScreen'
+import { TournamentDay } from '../tournament/TournamentDay'
 
 type View = { name: 'map' } | { name: 'place'; id: string } | { name: 'game'; id: string; place: string } | { name: 'scene'; id: string; place: string } | { name: 'event'; place: string }
 
@@ -23,7 +22,8 @@ const affinityOf = (save: SaveData) => (id: string) => save.relationships[id]?.a
 
 export function Town({ store, onTraining }: { store: SaveStore; onTraining: () => void }) {
   const [save, setSave] = useState(() => readSave(store))
-  const [view, setView] = useState<View>({ name: 'map' })
+  // A tournament that's going on is where Sam is.
+  const [view, setView] = useState<View>(() => (save.career.tournament ? { name: 'event', place: 'chess-club' } : { name: 'map' }))
   const [notice, setNotice] = useState<string | null>(null)
   /** What just happened, told on the map after the day moves on. */
   const [passed, setPassed] = useState<string | null>(null)
@@ -69,7 +69,8 @@ export function Town({ store, onTraining }: { store: SaveStore; onTraining: () =
 
   function enter(event: ClubEvent, place: string) {
     change((s) => {
-      s.career.tournament = startTournament(event.id, fieldFor(event, people, period, s.story.flags, clubRating(s.story) ?? 1000))
+      const seed = Math.floor(Math.random() * 1e9)
+      s.career.tournament = startTournament(event.id, fieldFor(event, people, period, s.story.flags, clubRating(s.story) ?? 1000), { seed, teams: teamsFor(event, period) })
     })
     setView({ name: 'event', place })
   }
@@ -111,8 +112,9 @@ export function Town({ store, onTraining }: { store: SaveStore; onTraining: () =
         human={save.world.day % 2 === 0 ? 'b' : 'w'}
         store={store}
         eventName={world.locations[back]}
+        keepAs={`town:${view.id}`}
         onRecord={(g) => updateSave(store, (s) => void s.career.games.push(g))}
-        actions={<button onClick={() => setView({ name: 'place', id: back })}>Leave</button>}
+        actions={<button onClick={() => setView({ name: 'place', id: back })}>Leave it for now</button>}
         afterGame={() => (
           <button className="primary" autoFocus onClick={() => endDay('That was the evening gone.')}>
             Go home
@@ -124,14 +126,7 @@ export function Town({ store, onTraining }: { store: SaveStore; onTraining: () =
 
   if (view.name === 'event' && save.career.tournament) {
     return (
-      <TournamentScreen
-        store={store}
-        onLeave={() => {
-          setSave(readSave(store))
-          setView({ name: 'place', id: view.place })
-        }}
-        onDone={() => endDay('He walked home with the scoresheets in his top pocket.')}
-      />
+      <TournamentDay store={store} onDone={endDay} />
     )
   }
 
@@ -145,8 +140,8 @@ export function Town({ store, onTraining }: { store: SaveStore; onTraining: () =
     const place = town.find((p) => p.id === here)!
     const now = placeNow(place, period, day)
     const scene = waiting(place)
-    const running = save.career.tournament
-    const events = loadEvents().filter((e) => e.place === place.id && during(e, period) && (day === 'Thu' || running?.eventId === e.id))
+    const events = now.closed ? [] : loadEvents().filter((e) => e.place === place.id && isOn(e, period))
+    const lastWinner = (id: string) => save.career.results.findLast((r) => r.eventId === id)?.winner
     return (
       <div className="screen">
         <Scenery location={place.id} />
@@ -182,7 +177,7 @@ export function Town({ store, onTraining }: { store: SaveStore; onTraining: () =
                   </p>
                 </details>
               )}
-              {p.plays && <button onClick={() => setView({ name: 'game', id: p.id, place: place.id })}>Ask for a game</button>}
+              {p.plays && <button onClick={() => setView({ name: 'game', id: p.id, place: place.id })}>{store.games.get(`town:${p.id}`) ? 'Finish your game' : 'Ask for a game'}</button>}
             </div>
           </article>
         ))}
@@ -200,20 +195,29 @@ export function Town({ store, onTraining }: { store: SaveStore; onTraining: () =
             ))}
           </section>
         )}
-        {events.map((e) => {
-          const current = running?.eventId === e.id && !isFinished(running, e.rounds)
-          return (
-            <section key={e.id} className="panel">
-              <h3>{e.title}</h3>
-              <p>
-                {e.text} {e.prize}
-              </p>
-              <button className="primary" disabled={!!running && !current} onClick={() => (current ? setView({ name: 'event', place: place.id }) : enter(e, place.id))}>
-                {current ? 'Next round' : 'Put his name down'}
-              </button>
-            </section>
-          )
-        })}
+        {events.length > 0 && (
+          <section>
+            <h3>On the noticeboard</h3>
+            {[...events].sort((a, b) => Number((b.day ?? 'Thu') === day) - Number((a.day ?? 'Thu') === day)).map((e) => {
+              const on = e.day ?? 'Thu'
+              const winner = lastWinner(e.id)
+              return (
+                <section key={e.id} className={on === day ? 'panel' : 'later'}>
+                  <h4>
+                    {e.title} <span className="dim">{on === day ? 'Today' : `${DAY_NAMES[on]}s`}</span>
+                  </h4>
+                  <p>{e.text}</p>
+                  {winner && <p className="dim">{winner} won the last one.</p>}
+                  {on === day && (
+                    <button className="primary" onClick={() => enter(e, place.id)}>
+                      Put his name down
+                    </button>
+                  )}
+                </section>
+              )
+            })}
+          </section>
+        )}
         {(now.activities.length > 0 || (place.training && !now.closed)) && (
           <section>
             <h3>Things to do</h3>

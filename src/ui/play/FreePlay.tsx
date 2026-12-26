@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { opposite, type Color } from '../../core/chess/types'
 import { loadPeople, loadWorld } from '../../core/content/loadContent'
 import { stepAt } from '../../core/content/ranges'
@@ -24,7 +24,21 @@ export function FreePlay({ store }: { store: SaveStore }) {
   const met = Object.keys(people).filter((id) => hasMet(people[id], period, flags))
   const [who, setWho] = useState<string | null>(null)
   const [game, setGame] = useState({ number: 0, level: STOCKFISH_LEVELS[0], human: 'w' as Color })
-  const start = (change: Partial<typeof game> = {}) => setGame((g) => ({ ...g, ...change, number: g.number + 1 }))
+  const keepAs = `free:${who}`
+  const engineKeep = useMemo(() => ({ games: store.games, key: `free:${ENGINE}` }), [store])
+  /** A new game, in place of any that was going on. */
+  function start(change: Partial<typeof game> = {}) {
+    // The old game is kept once more as it goes away, so forget it again after that.
+    store.games.drop(keepAs)
+    setGame((g) => ({ ...g, ...change, number: g.number + 1 }))
+    setTimeout(() => store.games.drop(keepAs))
+  }
+  function sitDown(id: string) {
+    const kept = store.games.get(`free:${id}`)
+    setGame((g) => ({ number: g.number + 1, human: kept?.human ?? g.human, level: STOCKFISH_LEVELS.find((l) => l.id === kept?.level) ?? g.level }))
+    setWho(id)
+  }
+  const unfinished = (id: string) => (store.games.get(`free:${id}`) ? 'Not finished yet' : null)
   const record = useCallback((g: GameRecord) => updateSave(store, (s) => void s.career.games.push(g)), [store])
 
   if (!who) {
@@ -35,21 +49,21 @@ export function FreePlay({ store }: { store: SaveStore }) {
         <ul className="cards">
           {met.map((id) => (
             <li key={id}>
-              <button className="card" onClick={() => setWho(id)}>
+              <button className="card" onClick={() => sitDown(id)}>
                 <Portrait look={people[id].look} period={period} />
                 <span>
                   <strong>{characters[id]}</strong>
-                  <small>About {stepAt(people[id].rating, period)}</small>
+                  <small>{unfinished(id) ?? `About ${stepAt(people[id].rating, period)}`}</small>
                 </span>
               </button>
             </li>
           ))}
           <li>
-            <button className="card" onClick={() => setWho(ENGINE)}>
+            <button className="card" onClick={() => sitDown(ENGINE)}>
               <span className="chip" aria-hidden="true">♚</span>
               <span>
                 <strong>The computer</strong>
-                <small>Beginner to master</small>
+                <small>{unfinished(ENGINE) ?? 'Beginner to master'}</small>
               </span>
             </button>
           </li>
@@ -76,6 +90,7 @@ export function FreePlay({ store }: { store: SaveStore }) {
         human={game.human}
         store={store}
         eventName="Friendly game"
+        keepAs={keepAs}
         onRecord={record}
         actions={actions}
       />
@@ -91,6 +106,7 @@ export function FreePlay({ store }: { store: SaveStore }) {
       eventName="Casual game"
       hints={Infinity}
       casual
+      keep={engineKeep}
       onRecord={record}
       settings={
         <label className="level">

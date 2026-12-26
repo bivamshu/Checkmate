@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { PLACES } from '../../ui/art/places'
-import { fieldFor } from '../career/events'
+import { fieldFor, isOn, teamsFor } from '../career/events'
+import { SAM } from '../career/tournament'
 import { ChessMatch, startingPosition } from '../chess/ChessMatch'
 import { STOCKFISH_LEVELS } from '../engine/StockfishOpponent'
 import { newSave } from '../save/schema'
 import { advance, applyToSave, begin, choose, currentBeat, finishMatch, type StoryState } from '../story/runtime'
 import { DAYS, encounterAt, placeNow, placesAt } from '../town/town'
+import { current } from './ranges'
 import { lineLength, puzzleAt } from '../training/training'
 import { lessonsFrom, loadCatalog, loadEncounters, loadEncounterStories, loadEvents, loadPeople, loadPuzzles, loadRecaps, loadTown, loadWorld } from './loadContent'
 
@@ -23,7 +25,9 @@ describe('people', () => {
     const after = p.notes.map((n) => n.after)
     expect(after).toEqual([...after].sort((a, b) => a - b))
     expect(after[0]).toBeLessThanOrEqual(p.met)
-    if (p.metBy) expect(loadEncounterStories().has(p.metBy.replace('enc.', ''))).toBe(true)
+    // Met in a side scene, or across a board at a tournament.
+    if (p.metBy?.startsWith('met.')) expect(loadEvents().some((e) => e.visitors?.includes(id) || e.against?.team.includes(id))).toBe(true)
+    else if (p.metBy) expect(loadEncounterStories().has(p.metBy.replace('enc.', ''))).toBe(true)
   })
 })
 
@@ -94,9 +98,19 @@ describe('events', () => {
   it('have enough different players in every period, all of them people Sam can play', () => {
     for (const e of loadEvents()) {
       expect(town.some((p) => p.id === e.place)).toBe(true)
-      for (const period of periods.filter((n) => n >= (e.from ?? 0))) {
+      if (e.venue) expect(world.locations[e.venue]).toBeTruthy()
+      expect(periods.some((n) => isOn(e, n))).toBe(true)
+      for (const period of periods.filter((n) => isOn(e, n))) {
         const field = fieldFor(e, people, period, {}, 1000).map((p) => p.id)
         unique(field)
+        for (const id of field) expect(world.characters[id], id).toBeTruthy()
+        expect(current(e.arrive, period)?.text, `${e.id} in ${period}`).toBeTruthy()
+        const teams = teamsFor(e, period)
+        if (teams) {
+          expect(teams[0]).toHaveLength(teams[1].length)
+          expect(teams[0]).toContain(SAM)
+          continue
+        }
         expect(field.length, `${e.id} in ${period}`).toBeGreaterThanOrEqual(e.rounds + 2)
       }
     }

@@ -3,6 +3,7 @@ import { loadCatalog, loadPeople, loadRecaps, loadStory, loadWorld } from './cor
 import type { EpisodeManifest } from './core/content/types'
 import { SaveStore } from './core/save/SaveStore'
 import { readSave } from './core/save/updateSave'
+import { CrashScreen } from './ui/CrashScreen'
 import { Home } from './ui/home/Home'
 import { Notebook } from './ui/notebook/Notebook'
 import { FreePlay } from './ui/play/FreePlay'
@@ -71,6 +72,7 @@ function Game() {
         )}
       </header>
 
+      <CrashScreen key={visit} store={store} onMenu={() => open({ name: 'home' })}>
       {screen.name === 'home' && <Home catalog={loadCatalog()} save={readSave(store)} onEpisode={(episode) => open({ name: 'episode', episode })} />}
       {screen.name === 'town' && <Town key={visit} store={store} onTraining={() => open({ name: 'training' })} />}
       {screen.name === 'notebook' && <Notebook key={visit} store={store} />}
@@ -89,6 +91,7 @@ function Game() {
           onExit={() => open({ name: 'home' })}
         />
       )}
+      </CrashScreen>
     </main>
   )
 }

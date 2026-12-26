@@ -1,5 +1,6 @@
 .screen {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   max-width: 720px;
   margin: 0 auto;
@@ -7,7 +8,7 @@
 .screen > * { margin: 0; min-width: 0; }
 .screen > button { justify-self: start; }
 .screen :is(h2, h3) { margin: 0; font-family: var(--serif); }
-.screen section { display: grid; gap: 10px; }
+.screen section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .screen section :is(p, ul, ol) { margin: 0; }
 .dim { color: var(--muted); font-size: 0.9rem; margin: 0; }
 .prose { margin: 0; font-family: var(--serif); font-size: 1.1rem; line-height: 1.6; }
@@ -87,6 +88,9 @@ summary { cursor: pointer; color: var(--accent); }
 .settings .off { opacity: 0.6; cursor: default; }
 
 :is(button, summary, input, select):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.offer { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 6px; font-family: var(--serif); }
+.offer p { margin: 0; }
 
 @media (max-width: 640px) {
   .app { padding: 14px 10px 40px; }

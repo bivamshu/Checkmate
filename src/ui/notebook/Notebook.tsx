@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { achievements, colorOf, resultOf, tallies, total } from '../../core/career/career'
+import { half } from '../../core/career/day'
 import { lessonsFrom, loadCatalog, loadEvents, loadPeople, loadRecaps, loadWorld } from '../../core/content/loadContent'
 import { stepAt } from '../../core/content/ranges'
 import { hasMet } from '../../core/people/people'
@@ -144,6 +145,7 @@ function Career({ store }: { store: SaveStore }) {
   const all = byOpponent.reduce((n, [, t]) => ({ win: n.win + t.win, draw: n.draw + t.draw, loss: n.loss + t.loss }), { win: 0, draw: 0, loss: 0 })
   const milestones = [...loadRecaps()].filter(([id, r]) => r.milestone && save.story.completedEpisodes.includes(id))
   const feats = achievements(save, characters)
+  const shelf = [...save.career.results].reverse().flatMap((r) => r.prizes)
   return (
     <>
       <dl className="figures">
@@ -176,11 +178,25 @@ function Career({ store }: { store: SaveStore }) {
       )}
       {save.career.results.length > 0 && (
         <section>
-          <h3>Club tournaments</h3>
+          <h3>Tournaments</h3>
           <ul>
             {[...save.career.results].reverse().map((r) => (
               <li key={r.playedAt}>
-                {loadEvents().find((e) => e.id === r.eventId)?.title}: place {r.place} of {r.of}, with {r.score} points
+                {loadEvents().find((e) => e.id === r.eventId)?.title}: {' '}
+                {r.team ? `${half(r.team[0])}–${half(r.team[1])}` : `place ${r.place} of ${r.of}, with ${half(r.score)}`}
+                {r.performance !== undefined && <span className="dim"> He played like a {r.performance}.</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {shelf.length > 0 && (
+        <section>
+          <h3>On the shelf</h3>
+          <ul className="shelf">
+            {shelf.map((p, i) => (
+              <li key={i}>
+                <Prose text={p} />
               </li>
             ))}
           </ul>

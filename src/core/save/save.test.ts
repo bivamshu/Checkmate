@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { migrate, SaveError } from './migrate'
-import { newSave } from './schema'
+import { newSave, type SaveDataV3 } from './schema'
 import { SaveStore, type KeyValueStorage } from './SaveStore'
 
 class MemoryStorage implements KeyValueStorage {
@@ -28,11 +28,21 @@ describe('migrate', () => {
     }
     expect(migrate(structuredClone(v1))).toEqual({
       ...v1,
-      version: 3,
+      version: 4,
       story: { ...v1.story, checkpoint: null },
       career: { ...v1.career, tournament: null, results: [] },
       training: { solved: {} },
     })
+  })
+
+  it('keeps a tournament that was going on in version 3', () => {
+    const v3 = { ...structuredClone(newSave()), version: 3 } as unknown as SaveDataV3
+    const rounds = [[{ white: 'sam', black: 'len', result: '*' as const }]]
+    v3.career.tournament = { eventId: 'thursday', players: [{ id: 'sam', rating: 1000 }, { id: 'len', rating: 1100 }], rounds }
+    v3.career.results = [{ eventId: 'thursday', playedAt: 'p', place: 2, of: 8, score: 3 }]
+    const { tournament, results } = migrate(structuredClone(v3)).career
+    expect(tournament).toMatchObject({ eventId: 'thursday', rounds, stage: 'wall', ready: { guards: 0 } })
+    expect(results).toEqual([{ eventId: 'thursday', playedAt: 'p', place: 2, of: 8, score: 3, prizes: [] }])
   })
 
   it('applies steps in order up to the target', () => {
@@ -48,6 +58,34 @@ describe('migrate', () => {
     expect(() => migrate({ version: 'x' })).toThrow(SaveError)
     expect(() => migrate(null)).toThrow(SaveError)
     expect(() => migrate({ version: 1 }, {}, 2)).toThrow(/No migration/)
+  })
+})
+
+describe('KeptGames', () => {
+  it('brings a game back as it was, and forgets it when told', () => {
+    const mem = new MemoryStorage()
+    const { games } = new SaveStore(mem)
+    games.keep('a', { human: 'b', moves: ['e4', 'e5'], clocks: { w: 5, b: 6 } })
+    games.keep('a', { human: 'b', hintsUsed: 1 })
+    expect(new SaveStore(mem).games.get('a')).toMatchObject({ human: 'b', moves: ['e4', 'e5'], clocks: { w: 5, b: 6 }, hintsUsed: 1, undone: 0 })
+    games.drop('a')
+    expect(games.get('a')).toBeNull()
+  })
+
+  it('survives damaged storage, and goes when the save is erased', () => {
+    const mem = new MemoryStorage()
+    const store = new SaveStore(mem)
+    mem.setItem('checkmate.games.main', '{oops')
+    expect(store.games.get('a')).toBeNull()
+    store.games.keep('a', { human: 'w' })
+    store.clear()
+    expect(store.games.get('a')).toBeNull()
+  })
+
+  it('keeps only the newest', () => {
+    const store = new SaveStore(new MemoryStorage())
+    for (let i = 0; i < 40; i++) store.games.keep(`g${i}`, { human: 'w' })
+    expect(Array.from({ length: 40 }, (_, i) => store.games.get(`g${i}`)).filter(Boolean)).toHaveLength(20)
   })
 })
 

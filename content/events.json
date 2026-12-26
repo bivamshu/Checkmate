@@ -7,7 +7,58 @@
   "from": 5,
   "rounds": 4,
   "minutes": 10,
-  "prize": "First prize is the good chair.",
+  "interval": 35,
+  "rated": true,
+  "prizes": {
+   "first": "The good chair, for a week. It's got both arms.",
+   "second": "The other chair.",
+   "rating": "A pencil. Mr. Okoro's sharpened it.",
+   "upset": "A tin of peaches. Nobody knows who started it.",
+   "game": "Mr. Okoro writes it out by hand, and puts it on the wall.",
+   "long": "He gets to turn off the lights."
+  },
+  "arrive": [
+   {
+    "text": "The chairs were out in fours. Mr. Okoro had the clipboard. He ticked Sam off on it as if he'd been worried."
+   }
+  ],
+  "food": {
+   "there": "There were biscuits, and there was still a pink one. Sam ate it by the radiator, and nobody talked to him about chess. His shoulders came down by about an inch.",
+   "gone": "There was a plate with a doily on it. There'd been biscuits. You could see where."
+  },
+  "air": [
+   {
+    "id": "mike",
+    "to": 8,
+    "text": "Mike was outside, being a football crowd, on his own. \"Sam comes *out*,\" he said. \"He looks at the *bins*. What does he see in them?\""
+   },
+   {
+    "id": "len",
+    "text": "Len was on the step. He had a cough sweet for each of them. \"You know what I like about it?\" he said. \"Nobody's ever once asked me for change.\""
+   },
+   {
+    "id": "okoro",
+    "text": "Mr. Okoro was holding the door open with his foot, to let the heat out. \"I'm not here,\" he said. \"I'm checking a hinge.\" They checked it."
+   },
+   {
+    "text": "It had been raining, and it had stopped. You could hear the radiators from out here. He stood there till his ears were cold."
+   },
+   {
+    "id": "mike",
+    "from": 15,
+    "text": "\"Right,\" said Mike. \"What do they *want*?\" He'd brought half a sandwich out in his pocket for him. He'd only sat on it once."
+   },
+   {
+    "id": "mary",
+    "from": 19,
+    "text": "Mary was on the wall, with a button in her hand. \"I lost, and I don't know why yet,\" she said. She budged up. \"It's the best bit.\""
+   }
+  ],
+  "end": {
+   "won": "Mr. Okoro rang the bell for him. He rang it twice.",
+   "placed": "People walked at the list without running. Sam found his name on it. It was spelled right.",
+   "last": "\"Somebody has to hold the wall up,\" said Mr. Okoro, very kindly."
+  },
   "players": [
    {
     "id": "len"
@@ -59,6 +110,250 @@
     "from": 14,
     "to": 18
    }
+  ],
+  "visitors": [
+   "harold"
+  ]
+ },
+ {
+  "id": "kettle",
+  "title": "The Kettle",
+  "text": "Five rounds, and three minutes each. You've got to be finished before the kettle's boiled.",
+  "place": "chess-club",
+  "day": "Mon",
+  "from": 6,
+  "rounds": 5,
+  "minutes": 3,
+  "interval": 10,
+  "rated": false,
+  "playoff": true,
+  "prizes": {
+   "first": "First cup. It's the only one that's hot.",
+   "second": "Second cup.",
+   "upset": "He gets to press the switch.",
+   "game": "A teaspoon, with a rook on the end of it."
+  },
+  "arrive": [
+   {
+    "text": "\"Three minutes,\" said Mr. Okoro. \"All your moves. If your flag goes, it's gone, and I don't want to hear about it.\" He put the kettle on. Everybody in the room sat forward."
+   }
+  ],
+  "food": {
+   "there": "He got a biscuit in, whole. There wasn't time to do it any other way.",
+   "gone": "Wilf had a biscuit in each hand and one in his mouth. That was the biscuits."
+  },
+  "air": [
+   {
+    "text": "He put his head out of the door, breathed once, and came back in."
+   },
+   {
+    "id": "len",
+    "text": "\"I don't hold with it,\" said Len. He'd played eleven moves in three minutes. He'd liked all of them."
+   }
+  ],
+  "end": {
+   "won": "The kettle clicked off, and there was a cheer. It was hard to tell which was for him.",
+   "placed": "The kettle clicked off. All the clocks stopped. Everybody's hands were shaking, and nobody minded.",
+   "last": "\"You were thinking,\" said Mr. Okoro. \"It's a common mistake, on a Monday.\""
+  },
+  "players": [
+   {
+    "id": "len"
+   },
+   {
+    "id": "wilf"
+   },
+   {
+    "id": "moira"
+   },
+   {
+    "id": "cold-boy"
+   },
+   {
+    "id": "jason",
+    "to": 8
+   },
+   {
+    "id": "jason",
+    "from": 18
+   },
+   {
+    "id": "mike",
+    "to": 8
+   },
+   {
+    "id": "mike",
+    "from": 15
+   },
+   {
+    "id": "mary",
+    "from": 19
+   },
+   {
+    "id": "priya",
+    "from": 16
+   }
+  ],
+  "visitors": [
+   "harold",
+   "lift"
+  ]
+ },
+ {
+  "id": "damp",
+  "title": "Away to the Damp",
+  "text": "A team match. Four boards, and one game each. Sam's on board three. They play behind a pub.",
+  "place": "chess-club",
+  "venue": "village-hall",
+  "day": "Wed",
+  "from": 6,
+  "except": [
+   {
+    "from": 9,
+    "to": 14
+   }
+  ],
+  "rounds": 1,
+  "minutes": 20,
+  "interval": 0,
+  "rated": true,
+  "against": {
+   "name": "The Damp",
+   "team": [
+    "thermos",
+    "council",
+    "moira",
+    "vicar"
+   ]
+  },
+  "prizes": {},
+  "arrive": [
+   {
+    "text": "Len drove. All the old men leaned at the corners. It was the same hall, behind the same pub, and the forest was still up on the stage. Somebody'd put a bucket under one of the trees."
+   },
+   {
+    "from": 15,
+    "text": "Len drove. \"Room for one more inside,\" he said, though there wasn't. The Damp were putting the boards out between the trees. They'd got a second bucket."
+   }
+  ],
+  "food": {
+   "there": "",
+   "gone": ""
+  },
+  "air": [],
+  "end": {
+   "won": "They sang on the way home. It was a song about a bus. It had thirty-one stops in it, and Len knew them all.",
+   "placed": "Two all. They shook hands with everybody, and then they shook hands with some of them again. Nobody had to be sorry. It was a very quiet minibus, in a nice way.",
+   "last": "Nobody said anything till the ring road. \"Damp,\" said Harold. They all laughed till Len had to pull over."
+  },
+  "players": [
+   {
+    "id": "len"
+   },
+   {
+    "id": "harold"
+   },
+   {
+    "id": "cold-boy"
+   }
+  ]
+ },
+ {
+  "id": "pantomime",
+  "title": "The Pantomime Congress",
+  "text": "Five rounds, and fifteen minutes each, in the hall with the forest in it. Everybody comes. There's soup.",
+  "place": "chess-club",
+  "venue": "village-hall",
+  "day": "Sat",
+  "from": 7,
+  "except": [
+   {
+    "from": 9,
+    "to": 14
+   }
+  ],
+  "rounds": 5,
+  "minutes": 15,
+  "interval": 45,
+  "rated": true,
+  "prizes": {
+   "first": "A cheque, for forty pounds, and the back half of the horse.",
+   "second": "The front half of the horse.",
+   "third": "A jar of chutney, with a date on it. It's best not to look at the date.",
+   "rating": "A book token. It's for a shop that shut.",
+   "upset": "The beanstalk. You have to take it with you.",
+   "game": "They read the moves out, and somebody does the voices.",
+   "long": "The key. He has to lock up."
+  },
+  "arrive": [
+   {
+    "text": "There were wet coats three deep on the hooks. There was a queue for the pencils, and a smell of soup. A dragon's head was looking out of a cupboard. Mr. Okoro was up on the stage, in front of the forest, with a list, and he'd never looked happier."
+   }
+  ],
+  "food": {
+   "there": "It was leek and something. He had it in a mug, on the edge of the stage, with his feet in the forest. For ten minutes he didn't think about anything at all.",
+   "gone": "There was a ladle, and a pan with a ring round it. \"You want to come first thing, love,\" said the soup lady. \"It's chess players. They can smell it.\""
+  },
+  "air": [
+   {
+    "text": "There was a bookstall in the porch: one table, and a man asleep. All the books were about openings. Somebody had written *no* in one of them, in pencil, on every page."
+   },
+   {
+    "id": "mike",
+    "text": "Mike was doing the commentary for the car park. \"And the Volvo's *stuck*,\" he said. \"He'll be kicking himself. He should have parked it on move four.\""
+   },
+   {
+    "id": "gared",
+    "from": 15,
+    "text": "Gared was in the car, with a needle, doing a cuff. He wound the window down. \"Has anybody asked you what you wanted, today?\" he said. \"No? Would you like a bread roll?\""
+   },
+   {
+    "id": "gared",
+    "to": 8,
+    "text": "Gared was by the door with his bread bag. He didn't ask how it was going. \"They've got a very good radiator in there,\" he said. \"Did you see it?\""
+   },
+   {
+    "id": "moira",
+    "text": "Moira was leaning on the wall, turning a heel. \"I've left him to stew,\" she said. It was her move, inside. She finished the row."
+   },
+   {
+    "text": "Two men were having an argument about a rook. They'd been having it since 1994. They let Sam have a go."
+   }
+  ],
+  "end": {
+   "won": "They clapped with their coats on. Somebody put the horse on his shoulders. It was the back half. He wore it all the way to the car.",
+   "placed": "He stayed to the end. You're supposed to. He clapped till his hands were warm, and he knew nearly half of the names.",
+   "last": "The soup lady gave him what was at the bottom of the pan. It was the best bit. She'd been keeping it for whoever was last."
+  },
+  "players": [
+   {
+    "id": "moira"
+   },
+   {
+    "id": "mike"
+   },
+   {
+    "id": "wilf"
+   },
+   {
+    "id": "cold-boy"
+   },
+   {
+    "id": "mary"
+   },
+   {
+    "id": "priya"
+   }
+  ],
+  "visitors": [
+   "thermos",
+   "dentist",
+   "lorry",
+   "vicar",
+   "big-coat",
+   "baby",
+   "lift",
+   "council"
   ]
  },
  {
@@ -69,7 +364,60 @@
   "from": 18,
   "rounds": 5,
   "minutes": 15,
-  "prize": "The cup is a tin. There's a list of names on the bottom.",
+  "interval": 40,
+  "rated": true,
+  "playoff": true,
+  "prizes": {
+   "first": "The cup. It's a tin. There's a list of names on the bottom, and there's room for one more.",
+   "second": "The lid.",
+   "third": "A biscuit. It's a good one.",
+   "rating": "A packet of custard creams, opened.",
+   "upset": "The broken ones, in a bag. There are more than you'd think.",
+   "game": "A biscuit with a horse on it. Moira iced it. It might be a pig.",
+   "long": "The crumbs, and a dustpan."
+  },
+  "arrive": [
+   {
+    "text": "They'd got the cup out. It was on a doily, in the middle of the front table, and everybody walked round it. Len had polished it. You could see your nose."
+   }
+  ],
+  "food": {
+   "there": "There was a whole table of biscuits. That was the point of it. He had one of each, in order, and by the end he was very calm.",
+   "gone": "It was the Biscuit Cup, and there weren't any biscuits. Mr. Okoro had written it down as an incident."
+  },
+  "air": [
+   {
+    "id": "mike",
+    "to": 8,
+    "text": "Mike was outside, being a football crowd, on his own. \"Sam comes *out*,\" he said. \"He looks at the *bins*. What does he see in them?\""
+   },
+   {
+    "id": "len",
+    "text": "Len was on the step. He had a cough sweet for each of them. \"You know what I like about it?\" he said. \"Nobody's ever once asked me for change.\""
+   },
+   {
+    "id": "okoro",
+    "text": "Mr. Okoro was holding the door open with his foot, to let the heat out. \"I'm not here,\" he said. \"I'm checking a hinge.\" They checked it."
+   },
+   {
+    "text": "It had been raining, and it had stopped. You could hear the radiators from out here. He stood there till his ears were cold."
+   },
+   {
+    "id": "mike",
+    "from": 15,
+    "text": "\"Right,\" said Mike. \"What do they *want*?\" He'd brought half a sandwich out in his pocket for him. He'd only sat on it once."
+   },
+   {
+    "id": "mary",
+    "from": 19,
+    "text": "Mary was on the wall, with a button in her hand. \"I lost, and I don't know why yet,\" she said. She budged up. \"It's the best bit.\""
+   }
+  ],
+  "end": {
+   "won": "Mr. Okoro turned the tin over, and gave him the pen. There were thirty-one names on there. Sam wrote very small, to leave room.",
+   "placed": "They all looked at the names on the bottom. Len was on there. It was from 1988. He made sure that you saw it.",
+   "last": "\"It's a very old cup,\" said Mr. Okoro. \"It's seen everybody lose, that cup. It thinks no less of them.\""
+  },
   "players": [
    {
     "id": "len"
@@ -105,6 +453,110 @@
     "id": "priya",
     "from": 18
    }
+  ],
+  "visitors": [
+   "lorry",
+   "dentist"
+  ]
+ },
+ {
+  "id": "station",
+  "title": "The Station Open",
+  "text": "Seven rounds, under the glass roof. Everybody he's ever played, and a proper microphone.",
+  "place": "chess-club",
+  "venue": "city-hall",
+  "day": "Sun",
+  "from": 22,
+  "rounds": 7,
+  "minutes": 15,
+  "interval": 45,
+  "rated": true,
+  "playoff": true,
+  "commentary": true,
+  "prizes": {
+   "first": "It's made of actual metal. It's heavier than it looks, and he nearly dropped it.",
+   "second": "A chess clock. It ticks, if you want it to.",
+   "third": "A chess clock. It ticks whether you want it to or not.",
+   "rating": "An envelope. There's twenty-five pounds in it.",
+   "upset": "A sling, and five smooth stones. Somebody'd been to a lot of trouble.",
+   "game": "It goes in the paper, with a diagram. They get the diagram wrong.",
+   "long": "The night porter's torch."
+  },
+  "arrive": [
+   {
+    "text": "The pigeons were still up there. There were fewer tables than last time, and more light. Mike was in the glass box, blowing on the microphone. He saw Sam. \"And he's got his *shoes* on the right feet,\" said the whole of the roof."
+   }
+  ],
+  "food": {
+   "there": "He had a hot potato, on a bench, on platform two. There hadn't been a train since 1971. He found that he was looking up the line for it.",
+   "gone": "The potato man had gone home. He'd left a chalk board, with *SORRY* on it and a drawing of a potato."
+  },
+  "air": [
+   {
+    "id": "mary",
+    "text": "Mary was on platform two with her feet over the edge. \"I was up,\" she said. \"I was up, and I *thought* about being up.\" She gave him half of an orange."
+   },
+   {
+    "id": "gared",
+    "text": "Gared was reading the old timetable. \"There used to be a four-fifteen,\" he said. He looked as if he'd have liked to catch it. \"What did you want, in that last one? About halfway?\""
+   },
+   {
+    "id": "jason",
+    "text": "Jason was eating out of R4. There was another tub next to it. It had SAM on the lid, and a rabbit. \"I had some over,\" said Jason. He hadn't. You could see the label was new."
+   },
+   {
+    "id": "mike",
+    "text": "Mike had come out of the box for a wee. \"You're doing *great*,\" he said. \"I can't tell you why. I'm impartial.\" He'd got both his thumbs up."
+   },
+   {
+    "text": "A pigeon walked across board nine. It took its time. The arbiter wrote something down."
+   }
+  ],
+  "end": {
+   "won": "They put him on a box to give it to him. Up in the glass one, Mike opened his mouth, with the microphone on, and for the first time in his life nothing came out.",
+   "placed": "The sun came through the roof in long squares. They clapped everybody, one at a time, right down to the last name. It took ages. He'd not have missed it.",
+   "last": "\"And in *last place*,\" said the roof, very warmly, \"a man who has played seven games of chess today, and got up for all of them.\""
+  },
+  "players": [
+   {
+    "id": "jason"
+   },
+   {
+    "id": "mary"
+   },
+   {
+    "id": "ilse"
+   },
+   {
+    "id": "brick-girl"
+   },
+   {
+    "id": "cold-boy"
+   },
+   {
+    "id": "moira"
+   },
+   {
+    "id": "priya"
+   },
+   {
+    "id": "accountant"
+   },
+   {
+    "id": "len"
+   }
+  ],
+  "visitors": [
+   "headphones",
+   "baby",
+   "dentist",
+   "thermos",
+   "council",
+   "lorry",
+   "vicar",
+   "lift",
+   "big-coat",
+   "harold"
   ]
  }
 ]

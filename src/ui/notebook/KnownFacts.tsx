@@ -22,13 +22,15 @@ interface KnownFactsProps {
   period: number
   store: SaveStore
   open?: boolean
+  /** Somebody has told him. */
+  scouted?: boolean
 }
 
 /** What Sam has worked out about somebody by playing them. More games, more facts. */
-export function KnownFacts({ id, person, period, store, open }: KnownFactsProps) {
+export function KnownFacts({ id, person, period, store, open, scouted }: KnownFactsProps) {
   const record = useMemo(() => tallies(readSave(store).career.games, loadWorld().characters).get(id), [id, store])
   const games = record ? total(record) : 0
-  const known = knowledge(games)
+  const known = knowledge(scouted ? 3 : games)
   const note = person.notes.findLast((n) => n.after <= period)
   const openings = [...person.openings.w.slice(0, 2), ...person.openings.b.slice(0, 1)]
   return (
